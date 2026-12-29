@@ -101,11 +101,20 @@ pip install pyinstaller
 
 ## 💛 Apoiar o Projeto
 
-O **PoE2 Nexus** é mantido de forma independente e **100% gratuito** para a comunidade de Path of Exile 2.  
-Se a ferramenta te ajudou a montar sua build, economizar tempo ou farmar mais Divines:
+O **PoE2 Nexus** é mantido de forma independente e **100% gratuito** para toda a comunidade de Path of Exile 2.  
+Se a ferramenta te ajudou a montar sua build, economizar tempo ou farmar mais Divines, considere apoiar o desenvolvimento contínuo:
 
+### 🇧🇷 Apoio no Brasil (Pix & Recorrente)
+* ⚡ **LivePix (Pix Instantâneo):** [livepix.gg/glennmarch](https://livepix.gg/glennmarch)
+* 🔁 **LivePix Assinatura (Mensal via Pix):** [livepix.gg/glennmarch/assinatura](https://livepix.gg/glennmarch/assinatura)
+* 🧡 **Apoia.se (Clube de Apoiadores):** [apoia.se/poe2-nexus](https://apoia.se/poe2-nexus)
+
+### 🌎 Apoio Internacional (USD / Card / PayPal)
+* ☕ **Ko-fi:** [ko-fi.com/poe2nexus](https://ko-fi.com/poe2nexus)
+* 💖 **GitHub Sponsors:** [github.com/sponsors/FallenGod666](https://github.com/sponsors/FallenGod666)
+
+### Outras formas gratuitas de ajudar
 * ⭐ Deixe uma **Star** aqui no GitHub para ajudar mais exilados a descobrirem o projeto!
-* ☕ Considere apoiar o desenvolvimento contínuo em **[GitHub Sponsors](https://github.com/sponsors/FallenGod666)**.
 * 💬 Encontrou um bug ou quer sugerir uma build/melhoria? Abra uma **[Issue](https://github.com/FallenGod666/PoE2-Nexus/issues)**!
 
 ---

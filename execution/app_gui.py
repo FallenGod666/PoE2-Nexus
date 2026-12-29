@@ -53,6 +53,7 @@ try:
         APP_VERSION,
         GITHUB_ISSUES_URL,
         GITHUB_REPO_URL,
+        SUPPORT_LINKS,
         SUPPORT_URL,
     )
 except ImportError:
@@ -82,6 +83,7 @@ except ImportError:
         APP_VERSION,
         GITHUB_ISSUES_URL,
         GITHUB_REPO_URL,
+        SUPPORT_LINKS,
         SUPPORT_URL,
     )
 
@@ -649,7 +651,7 @@ class PoE2NexusGUI(ctk.CTk):
             fg_color="#b45309",
             hover_color="#92400e",
             font=ctk.CTkFont(size=12, weight="bold"),
-            command=lambda: webbrowser.open(SUPPORT_URL, new=2),
+            command=self.open_support_dialog,
         ).pack(fill="x", padx=12, pady=(0, 6))
 
         comm_row = ctk.CTkFrame(comm_card, fg_color="transparent")
@@ -982,6 +984,63 @@ class PoE2NexusGUI(ctk.CTk):
         self._apply_preset_to_ui()
         self._sync_pob2_with_active_profile()
         self._set_status(f"Perfil '{active}' excluído.", "#f59e0b")
+
+    def open_support_dialog(self):
+        """Abre modal elegante com todas as opções de apoio (LivePix, Apoia.se, Ko-fi, GitHub Sponsors)."""
+        win = ctk.CTkToplevel(self)
+        win.title(f"💛 Apoiar o {APP_NAME}")
+        win.configure(fg_color="#090d16")
+        win.resizable(False, False)
+        win.transient(self)
+        win.grab_set()
+
+        card = ctk.CTkFrame(
+            win,
+            fg_color="#111827",
+            corner_radius=12,
+            border_width=1,
+            border_color="#78350f",
+        )
+        card.pack(fill="both", expand=True, padx=16, pady=16)
+
+        ctk.CTkLabel(
+            card,
+            text=f"💛 Apoie o desenvolvimento do {APP_NAME}",
+            font=ctk.CTkFont(size=15, weight="bold"),
+            text_color="#fde68a",
+        ).pack(padx=18, pady=(14, 4))
+
+        ctk.CTkLabel(
+            card,
+            text="100% gratuito e open-source! Escolha sua forma preferida de apoio:",
+            font=ctk.CTkFont(size=11),
+            text_color="#cbd5e1",
+        ).pack(padx=18, pady=(0, 12))
+
+        for label, url, fg, hover in SUPPORT_LINKS:
+            ctk.CTkButton(
+                card,
+                text=label,
+                height=36,
+                corner_radius=9,
+                fg_color=fg,
+                hover_color=hover,
+                font=ctk.CTkFont(size=12, weight="bold"),
+                command=lambda u=url: webbrowser.open(u, new=2),
+            ).pack(fill="x", padx=18, pady=4)
+
+        ctk.CTkButton(
+            card,
+            text="Fechar",
+            height=30,
+            corner_radius=8,
+            fg_color="#1e293b",
+            hover_color="#334155",
+            font=ctk.CTkFont(size=11, weight="bold"),
+            command=win.destroy,
+        ).pack(fill="x", padx=18, pady=(10, 14))
+
+        auto_fit_window(win, min_w=390, min_h=340, pad_w=20, pad_h=20, center=True)
 
     # ------------------------------------------------------------------
     # BUILD URL HELPERS
