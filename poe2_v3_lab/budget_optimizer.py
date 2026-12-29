@@ -245,6 +245,41 @@ _TRADE2_SLOT_CATEGORY: Dict[str, str] = {
 
 _LIVE_TRADE_URL_CACHE: Dict[Tuple[str, str, str, int], str] = {}
 _LIVE_TRADE_URL_LOCK = threading.Lock()
+_LIVE_RAW_ITEMS: Dict[str, Tuple[str, Dict[str, Any], str]] = {}
+_LIVE_RAW_ITEMS_LOCK = threading.Lock()
+
+
+def _register_live_raw_item(league: str, raw_up: Dict[str, Any], fallback_url: str) -> str:
+    """Register a real Trade2 item so clicking 'Ir para Hideout' resolves its EXACT 1-item URL on demand."""
+    key = uuid.uuid4().hex[:14]
+    with _LIVE_RAW_ITEMS_LOCK:
+        if len(_LIVE_RAW_ITEMS) >= 256:
+            # Drop oldest half
+            for old_k in list(_LIVE_RAW_ITEMS.keys())[:128]:
+                _LIVE_RAW_ITEMS.pop(old_k, None)
+        _LIVE_RAW_ITEMS[key] = (league, raw_up, fallback_url)
+    return key
+
+
+def resolve_direct_url_by_key(live_item_key: str, fallback_url: str = "") -> str:
+    """Resolve the EXACT 1-item Trade2 URL (seller + base + iLvl + price + mods) on demand when clicked."""
+    key = str(live_item_key or "").strip()
+    if not key:
+        return fallback_url
+    with _LIVE_RAW_ITEMS_LOCK:
+        entry = _LIVE_RAW_ITEMS.get(key)
+    if not entry:
+        return fallback_url
+    league, raw_up, stored_fallback = entry
+    fb = fallback_url or stored_fallback
+    if _HAS_UPGRADE_FINDER and resolve_direct_item_trade2_url is not None:
+        try:
+            direct = resolve_direct_item_trade2_url(league, raw_up, fallback_url=fb)
+            if direct:
+                return direct
+        except Exception:
+            pass
+    return fb
 
 
 def _build_trade2_query_payload(
@@ -1344,16 +1379,30 @@ def _normalize_candidate_item(raw: Dict[str, Any], slot: str, rates: Dict[str, A
         }
 
     league = str(rates.get("league") or _DEFAULT_LEAGUE)
-    trade_url = str(raw.get("trade_url") or "").strip() or _build_trade2_search_url(league, f"{item_name} {base_type}")
+    is_simulated = bool(raw.get("is_simulated", False))
+    rarity = str(raw.get("rarity") or "RARE").strip().upper()
+    live_item_key = str(raw.get("live_item_key") or "").strip()
+    seller = str(raw.get("seller") or "").strip()
+    trade_url = str(raw.get("trade_url") or "").strip() or _build_trade2_search_url(
+        league,
+        slot=slot,
+        base_type=base_type,
+        max_price_div=price_div,
+        rarity=rarity,
+    )
     price_text = str(raw.get("price_text") or "").strip() or _format_price_text(price_div, rates)
-    whisper = str(raw.get("whisper") or "").strip() or (
+    raw_whisper = str(raw.get("whisper") or "").strip()
+    whisper = raw_whisper or (
         f"@PoE2Trader Hi, I would like to buy your {item_name} {base_type} listed for {price_text} in {league}"
+        if is_simulated
+        else ""
     )
 
     return {
         "slot": slot,
         "item_name": item_name,
         "base_type": base_type,
+        "rarity": rarity,
         "price_div": price_div,
         "price_text": price_text,
         "dps_delta_pct": round(float(raw.get("dps_delta_pct") or 0.0), 2),
@@ -1371,6 +1420,9 @@ def _normalize_candidate_item(raw: Dict[str, Any], slot: str, rates: Dict[str, A
         },
         "spirit_delta": int(raw.get("spirit_delta") or 0),
         "trade_url": trade_url,
+        "is_simulated": is_simulated,
+        "live_item_key": live_item_key,
+        "seller": seller,
         "whisper": whisper,
         "buy_vs_craft": bvc,
         "mods": mods,
@@ -2524,6 +2576,7 @@ def _fetch_live_trade_candidates(
                 mods = cand_det.get("mods") or []
                 bvc = evaluate_buy_vs_craft(slot_key, item_name, base_type, price_div, mods, rarity=rarity, materials=materials)
 
+                live_key = _register_live_raw_item(league, up, slot_trade_url)
                 slot_cands.append({
                     "slot": slot_key,
                     "item_name": item_name,
@@ -2548,6 +2601,8 @@ def _fetch_live_trade_candidates(
                     "es_delta": int(cand_det["es"] - int(eq_det.get("es") or 0)),
                     "trade_url": slot_trade_url,
                     "is_simulated": False,
+                    "live_item_key": live_key,
+                    "seller": str(up.get("seller") or ""),
                     "whisper": str(up.get("whisper") or ""),
                     "buy_vs_craft": bvc,
                     "mods": mods[:6],
@@ -2810,13 +2865,8 @@ def _run_optimization_worker(job_id: str, norm_params: Dict[str, Any], started_p
                 used_sigs.add(sig)
                 alt_carts.append(cart)
 
-        # Resolve exact 1-item Trade2 URLs for live winners
-        if mode_used == "live" and raw_live_lookup:
-            _set_stage(94, "Resolvendo links diretos de Instant Buyout na Trade2...")
-            league = _get_economy_rates()["league"]
-            _resolve_direct_urls_for_cart(best_cart, raw_live_lookup, league)
-            for ac in alt_carts:
-                _resolve_direct_urls_for_cart(ac, raw_live_lookup, league)
+        # Live items resolve their EXACT 1-item Trade2 listing on-demand when clicked
+        # (via live_item_key -> resolve_direct_item_trade2_url), avoiding burst 429 rate-limits!
 
         buy_vs_craft_tips = _collect_buy_vs_craft_tips(best_cart, alt_carts)
         elapsed_ms = int((time.perf_counter() - started_perf) * 1000)

@@ -735,10 +735,19 @@ class V3LabRequestHandler(BaseHTTPRequestHandler):
 
     def _handle_open_external(self, body: dict) -> None:
         raw_url = body.get("url")
+        live_item_key = str(body.get("live_item_key") or "").strip()
         is_simulated = bool(body.get("is_simulated", False))
         slot = str(body.get("slot") or "").strip()
 
-        if is_simulated and slot:
+        if live_item_key:
+            try:
+                opt = _import_sibling("budget_optimizer")
+                direct = opt.resolve_direct_url_by_key(live_item_key, fallback_url=str(raw_url or ""))
+                if direct:
+                    raw_url = direct
+            except Exception:
+                pass
+        elif is_simulated and slot:
             try:
                 opt = _import_sibling("budget_optimizer")
                 league = str(body.get("league") or "").strip()

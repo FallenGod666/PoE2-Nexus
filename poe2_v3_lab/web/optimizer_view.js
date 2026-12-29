@@ -24,7 +24,7 @@
     selectedBuildPath: '',
     currentAudit: null,
     goal: 'balanced',
-    useLiveTrade: false,
+    useLiveTrade: true,
     slotsAuto: true,
     selectedSlots: new Set(),
     activeJobId: null,
@@ -125,12 +125,23 @@
       e.preventDefault();
       const payload = {
         url: href,
+        live_item_key: link.dataset.liveKey || '',
         slot: link.dataset.slot || '',
         base_type: link.dataset.base || '',
         price_div: link.dataset.priceDiv ? Number(link.dataset.priceDiv) : null,
         rarity: link.dataset.rarity || 'RARE',
         is_simulated: link.dataset.simulated === 'true',
       };
+      if (lab() && typeof lab().toast === 'function') {
+        lab().toast(
+          payload.live_item_key
+            ? '🎯 Resolvendo anúncio exato deste item no Trade2...'
+            : (payload.is_simulated
+              ? '🔍 Abrindo busca equivalente no Trade2 no seu navegador...'
+              : '🌐 Abrindo Trade2 no seu navegador padrão...'),
+          'info'
+        );
+      }
       fetch('/api/open-external', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -138,14 +149,6 @@
       })
         .then((res) => {
           if (!res.ok) throw new Error('HTTP ' + res.status);
-          if (lab() && typeof lab().toast === 'function') {
-            lab().toast(
-              payload.is_simulated
-                ? '🔍 Abrindo busca real equivalente no Trade2 no seu navegador...'
-                : '🌐 Abrindo anúncio no Trade2 no seu navegador padrão...',
-              'info'
-            );
-          }
         })
         .catch(() => {
           window.open(href, '_blank', 'noopener,noreferrer');
@@ -786,11 +789,17 @@
       item.trade_url && /^https?:\/\//i.test(item.trade_url)
         ? item.trade_url
         : 'https://www.pathofexile.com/trade2/search/poe2';
-    const isSimulated = Boolean(item.is_simulated) || !String(item.whisper || '').trim();
+    const isSimulated = Boolean(item.is_simulated);
+    const liveKey = String(item.live_item_key || '');
+    const sellerLine = item.seller
+      ? `<div class="item-base">Vendedor: <strong>${esc(item.seller)}</strong></div>`
+      : (isSimulated ? `<div class="item-base" style="color:#fbbf24;">⚡ Simulação offline (item hipotético)</div>` : '');
     const tradeBtnLabel = isSimulated ? '🔍 Buscar Equivalente no Trade2' : '🛒 Ir para Hideout (Trade2)';
     const secondBtnHtml = isSimulated
-      ? `<button type="button" class="btn-ghost btn-sm" data-switch-live="true" title="Ativar Busca Real Trade2 para anúncios e whispers reais">🌐 Usar Busca Real</button>`
-      : `<button type="button" class="btn-ghost btn-sm" data-copy-whisper="${esc(item.whisper || '')}">📋 Copiar Whisper</button>`;
+      ? `<button type="button" class="btn-ghost btn-sm" data-switch-live="true" title="Ativar Busca Real Trade2 para anúncios reais">🌐 Usar Busca Real</button>`
+      : (String(item.whisper || '').trim()
+        ? `<button type="button" class="btn-ghost btn-sm" data-copy-whisper="${esc(item.whisper || '')}">📋 Copiar Whisper</button>`
+        : `<span class="badge badge-emerald" style="font-size:11px;padding:6px 10px;">⚡ Instant Buyout</span>`);
 
     return `
       <article class="item-card">
@@ -799,6 +808,7 @@
             <span class="item-slot-pill">${esc(item.slot)}</span>
             <h4 class="item-name">${esc(item.item_name)}</h4>
             <div class="item-base">${esc(item.base_type)}</div>
+            ${sellerLine}
           </div>
           <div class="item-price-badge tabular">${esc(item.price_text || `${Number(item.price_div || 0).toFixed(2)} Div`)}</div>
         </div>
@@ -833,6 +843,7 @@
         <div class="item-actions">
           <a class="btn-trade-link"
              href="${esc(safeUrl)}"
+             data-live-key="${esc(liveKey)}"
              data-slot="${esc(item.slot || '')}"
              data-base="${esc(item.base_type || '')}"
              data-price-div="${esc(String(item.price_div || ''))}"
