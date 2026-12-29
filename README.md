@@ -10,7 +10,8 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/FallenGod666/PoE2-Nexus/releases/latest"><strong>⬇️ Download PoE2-Nexus.exe (Última Release)</strong></a> •
+  <a href="https://github.com/FallenGod666/PoE2-Nexus/releases/latest"><strong>⬇️ Download PoE2-Nexus.exe (v1.0.0)</strong></a> •
+  <a href="https://www.virustotal.com/gui/file/fe52fa61613738a140d6351729eb585f4b0bfc066e407c6b01d2d687ae5fef74/detection"><strong>🔍 VirusTotal Scan</strong></a> •
   <a href="#-segurança--100-ggg-tos-safe">🛡️ Garantia GGG ToS-Safe</a> •
   <a href="#-apoiar-o-projeto">💛 Apoiar o Projeto</a> •
   <a href="LICENSE">📄 Licença MIT</a>
@@ -66,7 +67,7 @@ O **PoE2 Nexus** foi desenhado do zero para seguir estritamente os Termos de Ser
 2. Execute o **`PoE2-Nexus.exe`** *(executável portátil único — não precisa instalar Python nem dependências)*.
 3. *(Opcional)* Clique em **📦 PoB2 & EE2** no topo do app para instalar/abrir o Path of Building 2 em 1 clique.
 
-> **Nota sobre Windows SmartScreen:** Por ser um projeto gratuito e open-source sem certificado comercial pago, o Windows pode exibir o aviso azul na 1ª execução (*"Mais informações → Executar assim mesmo"*). Você pode conferir o hash **SHA-256** publicado em cada Release no [VirusTotal](https://www.virustotal.com/) ou compilar seu próprio executável abaixo.
+> **Nota sobre Windows SmartScreen:** Por ser um projeto gratuito e open-source sem certificado comercial pago, o Windows pode exibir o aviso azul na 1ª execução (*"Mais informações → Executar assim mesmo"*). Confira o **[relatório oficial no VirusTotal (v1.0.0)](https://www.virustotal.com/gui/file/fe52fa61613738a140d6351729eb585f4b0bfc066e407c6b01d2d687ae5fef74/detection)** e o arquivo `SHA256SUMS.txt` da Release, ou compile seu próprio executável abaixo.
 
 ---
 
