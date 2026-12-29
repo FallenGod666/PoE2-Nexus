@@ -1,0 +1,124 @@
+{
+  "checklists": {
+    "abyss": {
+      "abyss_1": false,
+      "abyss_2": false,
+      "abyss_3": false,
+      "abyss_4": false,
+      "abyss_5": false
+    },
+    "ritual": {
+      "ritual_1": true
+    }
+  },
+  "favorite_mechanic": "ritual",
+  "budget_filter": "all",
+  "temple": {
+    "mode": "fast_route",
+    "hand": [
+      "spymaster",
+      "garrison",
+      "armoury"
+    ],
+    "tiles": [
+      {
+        "r": 0,
+        "c": 4,
+        "room_id": "atziri",
+        "locked": true,
+        "manual_tier": 0
+      },
+      {
+        "r": 1,
+        "c": 4,
+        "room_id": "royal_access",
+        "locked": true,
+        "manual_tier": 0
+      },
+      {
+        "r": 2,
+        "c": 4,
+        "room_id": "corruption",
+        "locked": true,
+        "manual_tier": 0
+      },
+      {
+        "r": 3,
+        "c": 4,
+        "room_id": "thaumaturge",
+        "locked": false,
+        "manual_tier": 0
+      },
+      {
+        "r": 3,
+        "c": 6,
+        "room_id": "architect",
+        "locked": true,
+        "manual_tier": 0
+      },
+      {
+        "r": 4,
+        "c": 4,
+        "room_id": "golem_works",
+        "locked": false,
+        "manual_tier": 0
+      },
+      {
+        "r": 4,
+        "c": 5,
+        "room_id": "generator",
+        "locked": true,
+        "manual_tier": 0
+      },
+      {
+        "r": 4,
+        "c": 6,
+        "room_id": "smithy",
+        "locked": false,
+        "manual_tier": 0
+      },
+      {
+        "r": 5,
+        "c": 6,
+        "room_id": "armoury",
+        "locked": false,
+        "manual_tier": 0
+      },
+      {
+        "r": 6,
+        "c": 6,
+        "room_id": "garrison",
+        "locked": false,
+        "manual_tier": 0
+      },
+      {
+        "r": 7,
+        "c": 6,
+        "room_id": "spymaster",
+        "locked": true,
+        "manual_tier": 0
+      },
+      {
+        "r": 8,
+        "c": 4,
+        "room_id": "entrance",
+        "locked": true,
+        "manual_tier": 0
+      },
+      {
+        "r": 8,
+        "c": 5,
+        "room_id": "armoury",
+        "locked": false,
+        "manual_tier": 0
+      },
+      {
+        "r": 8,
+        "c": 6,
+        "room_id": "garrison",
+        "locked": false,
+        "manual_tier": 0
+      }
+    ]
+  }
+}

@@ -1,0 +1,6 @@
+customtkinter
+requests
+Pillow
+numpy
+keyboard
+pywin32

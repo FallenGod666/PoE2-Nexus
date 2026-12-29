@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.venv/
+build/
+dist/
+.tmp/
+.env
+poe2_build_architect/architect_state.json
+poe2_build_architect/imported_xmls/
+poe2_farm_hub/checklist_state.json
+poe2_v3_lab/lab_state.json

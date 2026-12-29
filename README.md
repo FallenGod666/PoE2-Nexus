@@ -1,0 +1,112 @@
+<p align="center">
+  <img src="assets/poe2_nexus_banner.jpg" alt="PoE2 Nexus — Companion Hub for Path of Exile 2" width="100%" />
+</p>
+
+<h1 align="center">⚡ PoE2 Nexus</h1>
+
+<p align="center">
+  <strong>O Hub All-in-One 100% Gratuito, Open-Source e GGG ToS-Safe para Path of Exile 2</strong><br/>
+  Build Architect (Lvl 1 → 100) • Passive Tree 60 FPS • Farm Hub Live (Div/h) • Templo Vaal 9×9 • Otimizador Multi-Slot • Comparador PoB2 + Trade2
+</p>
+
+<p align="center">
+  <a href="https://github.com/FallenGod666/PoE2-Nexus/releases/latest"><strong>⬇️ Download PoE2-Nexus.exe (Última Release)</strong></a> •
+  <a href="#-segurança--100-ggg-tos-safe">🛡️ Garantia GGG ToS-Safe</a> •
+  <a href="#-apoiar-o-projeto">💛 Apoiar o Projeto</a> •
+  <a href="LICENSE">📄 Licença MIT</a>
+</p>
+
+---
+
+## 🛡️ Segurança & 100% GGG ToS-Safe
+
+O **PoE2 Nexus** foi desenhado do zero para seguir estritamente os Termos de Serviço da Grinding Gear Games — no mesmo padrão de confiança de ferramentas consagradas como **Path of Building 2** e **Exiled Exchange 2**:
+
+| Auditoria Técnica | Status | Detalhe Transparente |
+|---|---|---|
+| **Leitura/Escrita de Memória** | ✅ **ZERO** | Nunca usa `ReadProcessMemory`, hooks de processo ou injeção de DLL. |
+| **Automação de Gameplay / Macros** | ✅ **ZERO** | Nenhuma auto-poção, nenhuma auto-skill, nenhum clique automático. 100% passivo e informativo. |
+| **Comparador Instantâneo (`.`)** | ✅ **ToS-Safe** | Lê apenas o texto do item copiado pela área de transferência (`Ctrl+C`) quando você aperta `.` manualmente — idêntico ao Exiled Exchange 2. |
+| **Co-Piloto de Sessão** | ✅ **ToS-Safe** | Apenas leitura passiva do arquivo de log oficial `Client.txt` do jogo. |
+| **Código-Fonte & Executável** | ✅ **100% Open-Source** | Licença **MIT**. Toda release acompanha hash **SHA-256** para verificação no VirusTotal, ou você pode rodar/compilar direto pelo código-fonte abaixo. |
+
+---
+
+## ✨ Os 5 Pilares do PoE2 Nexus
+
+### 🏛️ 1. Build Architect (`Lvl 1 → 100`)
+* **34 Builds Verificadas (PoE 2 Patch 1.0)** cobrindo todas as **27 Ascendâncias**, com links integrados ao **Mobalytics** e **Maxroll**.
+* **Passive Skill Tree Oficial em 60 FPS** (5.023 nós em HTML5 Canvas) com slider de progressão do Lvl 1 ao 100, comparação visual contra seu XML do PoB2 e exportação em 1 clique.
+* **Progressão Profissional de Gemas em 6 Estágios** (`Lvl 1–10` até `Lvl 66–100`): cada suporte validado contra o motor real `Gems.lua` do PoB2 1.0 (zero suportes incompatíveis!).
+* **Sets Twink Completos (10 Slots)** para Caster, Archer e Melee + **Vendor Regex por Build** (cole direto nos NPCs dos Atos 1–4 para encontrar os melhores itens SSF/League Start).
+* **Busca Direta no Trade2 Oficial** abrindo no seu navegador padrão (preservando sua sessão logada).
+
+### 💰 2. Farm Hub Live (`Div/h`) & Templo Vaal 9×9
+* **Ranking Ao Vivo de Lucro (`Div/h`)** sincronizado com a cotação real da liga via `poe.ninja`.
+* **Guias Mastigados por Mecânica** (Ritual, Abyss, Breach, Delirium, Expedition, Trials, Boss Rush, Vaal Temple): Atlas, Tablets, Waystones T15/T16 e itens mais valiosos.
+* **Solver Determinístico de Templo Vaal 9×9**: recomenda o melhor posicionamento de salas para chegar à Architect's Chamber e Atziri's Chamber maximizando salas T3.
+
+### 🚀 3. Nexus Lab — Otimizador Multi-Slot & Co-Piloto (`Client.txt`)
+* **Otimizador "Tenho X Divines"**: calcula a melhor combinação de upgrades entre múltiplos slots do personagem usando simulações reais no seu PoB2.
+* **Co-Piloto Passivo via `Client.txt`**: rastreia mapas completados, lucro/hora da sessão, alertas de whisper/scam e zona atual em um Mini-HUD pop-out opcional.
+
+### ⚖️ 4. Comparador Instantâneo PoB2 (`.`) + Buscador de Upgrades Trade2
+* **Pressione `.` em qualquer item no jogo** para ver na hora o ganho real de `+Full DPS`, `+EHP` e defesas na sua build do **Path of Building 2**, além de **alertas de mods letais em Waystones (mapas raros)**.
+* **Buscador de Upgrades (PoB2 + Trade2)**: pesquisa equipamentos e joias (sockets) no Trade2 oficial dentro do seu orçamento e ranqueia pelo ganho real na sua build, com botão direto para o anúncio exato.
+
+### 🧰 5. Perfis Multi-Personagem, Instalador PoB2/EE2 & Auto-Update
+* Cada perfil lembra sua build no PoB2, última mecânica aberta no Farm Hub e última build no Build Architect.
+* Detecta, instala e monitora **Path of Building 2** e **Exiled Exchange 2** em 1 clique, além de atualizar o próprio **PoE2 Nexus** automaticamente.
+
+---
+
+## 🚀 Como Usar (Jogadores)
+
+1. Acesse a aba **[Releases](https://github.com/FallenGod666/PoE2-Nexus/releases/latest)** e baixe o **`PoE2-Nexus.exe`**.
+2. Execute o **`PoE2-Nexus.exe`** *(executável portátil único — não precisa instalar Python nem dependências)*.
+3. *(Opcional)* Clique em **📦 PoB2 & EE2** no topo do app para instalar/abrir o Path of Building 2 em 1 clique.
+
+> **Nota sobre Windows SmartScreen:** Por ser um projeto gratuito e open-source sem certificado comercial pago, o Windows pode exibir o aviso azul na 1ª execução (*"Mais informações → Executar assim mesmo"*). Você pode conferir o hash **SHA-256** publicado em cada Release no [VirusTotal](https://www.virustotal.com/) ou compilar seu próprio executável abaixo.
+
+---
+
+## 🛠️ Rodar ou Compilar a partir do Código-Fonte
+
+Requisitos: **Windows 10/11** e **Python 3.11+**.
+
+```powershell
+# 1. Clone o repositório
+git clone https://github.com/FallenGod666/PoE2-Nexus.git
+cd PoE2-Nexus
+
+# 2. Crie e ative o ambiente virtual
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+
+# 3. Instale as dependências
+pip install -r requirements.txt
+
+# 4. Execute o PoE2 Nexus
+.\.venv\Scripts\python.exe execution\app_gui.py
+```
+
+### Gerar o executável portátil (`PoE2-Nexus.exe`)
+```powershell
+pip install pyinstaller
+.\.venv\Scripts\pyinstaller.exe --clean --noconfirm PoE2-Nexus.spec
+```
+
+---
+
+## 💛 Apoiar o Projeto
+
+O **PoE2 Nexus** é mantido de forma independente e **100% gratuito** para a comunidade de Path of Exile 2.  
+Se a ferramenta te ajudou a montar sua build, economizar tempo ou farmar mais Divines:
+
+* ⭐ Deixe uma **Star** aqui no GitHub para ajudar mais exilados a descobrirem o projeto!
+* ☕ Considere apoiar o desenvolvimento contínuo em **[GitHub Sponsors](https://github.com/sponsors/FallenGod666)**.
+* 💬 Encontrou um bug ou quer sugerir uma build/melhoria? Abra uma **[Issue](https://github.com/FallenGod666/PoE2-Nexus/issues)**!
+
+---
+
+> **Aviso Legal:** *PoE2 Nexus é um projeto independente da comunidade sob Licença MIT e não é afiliado nem endossado pela Grinding Gear Games. Path of Exile 2 é marca registrada da Grinding Gear Games.*

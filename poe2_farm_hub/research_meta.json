@@ -1,0 +1,1823 @@
+{
+  "meta_version": "PoE 2 — 1.0 Conquerors of Wraeclast (Atlas 1.0 + Masters of the Atlas)",
+  "last_verified": "2026-12-27",
+  "global_endgame_notes_pt": "No Path of Exile 2 1.0 (Conquerors of Wraeclast), o Atlas foi totalmente reformulado: (1) A Árvore Principal (Core Atlas) foi comprimida para 75 pontos de alto impacto conquistados nos mapas do Precursor Fortress, áreas com Ancient Modifiers (+1 pt) e derrotas do Arbiter (+3 pts cada). (2) Masters of the Atlas (Doryani's Science, Hilda's Hunting e Jado's Spycraft) funcionam como Ascendancies do Atlas: cada Mestre tem 12 nós em 4 tiers e você ativa até 4 nós simultâneos, trocáveis grátis entre mapas. (3) Cada mecânica (Abyss, Ritual, Breach, Delirium, Vaal Temple e Expedition) tem sua própria sub-árvore independente de 24 a 36 pontos, conquistados completando mapas perto do Hub da mecânica no Atlas + 3 pontos a cada kill do Pinnacle Boss dela. (4) Precursor Tablets e Towers são desacoplados: Tablets vão direto no Map Device (Waystone com 6+ mods libera 3 Tablets; Divine Power / Environment of the Exceptional libera crafting de Tablets Raros com +1 Mod). Towers limpam Fog of War, garantem drop de Tablet e (com Spires of the Precursors) aplicam 3 Ancient Modifiers em mapas próximos.",
+  "mechanics": [
+    {
+      "id": "abyss",
+      "name": "Abyss (Abismo, Desecration & Gazes)",
+      "subtitle": "Well of Souls, Abyssal Depths, Omens de Desecração, Gazes e Vessel of Kulemak",
+      "icon": "🕳️",
+      "accent_color": "#22c55e",
+      "category_tag": "S+ Tier • Max Juice, Gazes & Omens",
+      "base_div_per_hour": 22.0,
+      "div_per_hour_min": 14.0,
+      "div_per_hour_max": 36.0,
+      "budget_tier": "high",
+      "budget_label": "Alto Investimento (Endgame Juiced)",
+      "investment_per_10_maps_div": 4.2,
+      "build_profile": {
+        "clear_rating": 5,
+        "boss_rating": 4,
+        "tank_rating": 4,
+        "ideal_builds_pt": "Builds de alto clear explosivo e boa mitigação contra Degens/Chaos e monstros Raros com múltiplos modificadores Abyssal/Lichborn (ex.: Spark Archmage, Lightning Arrow Deadeye, Herald Invoker, Blade of Night Assassin, Minion Infernalist)."
+      },
+      "why_profitable_pt": "Abyss segue no topo do PoE 2 1.0 (Conquerors of Wraeclast). Além de multiplicar monstros Raros com mods Abyssal e Lichborn (gerando explosões de moeda bruta e itens T5 desecrados), os Abyssal Troves e Abyssal Depths dropam itens líquidos de altíssimo valor na economia atual como Tecrod's Gaze, Omen of Light, Amanamu's Gaze, Ulaman's Gaze, Ancient Jawbone e Kulemak's Invitation.",
+      "unlock_bosses": [
+        {
+          "stage": "Hub (Well of Souls)",
+          "boss_name": "Mapas perto de The Well of Souls",
+          "how_to_find": "No PoE 2 1.0, você ganha os pontos iniciais da árvore de Abyss (35 pts alocáveis) completando mapas localizados ao redor de The Well of Souls no Atlas.",
+          "tip_pt": "Comece alocando Balance of Power (escolha Amanamu para Omens/Armour ou Ulaman para Currency) e From Below (+1 Pit por Abyss)."
+        },
+        {
+          "stage": "Abyssal Depths",
+          "boss_name": "Boss de Abyssal Depths (Lv 78+)",
+          "how_to_find": "Com Abyssal Ire alocado, Abyssal Depths em áreas Lv 78+ têm 25% de chance de conter um Boss (além de 25% de chance de Incubator Queen em Pits Ulaman perto do Map Boss), dropando Kulemak's Invitation.",
+          "tip_pt": "Aloque Close to the Surface assim que possível para que os mods do seu Waystone e Abyss Tablets também escalem o loot dentro das Abyssal Depths."
+        },
+        {
+          "stage": "Pinnacle (+3 pts)",
+          "boss_name": "Vessel of Kulemak (Abyss Pinnacle Boss)",
+          "how_to_find": "Use Kulemak's Invitation sendo o dono da área (Area Owner) — cada derrota do Abyss Pinnacle Boss concede +3 pontos diretos na árvore de Abyss!",
+          "tip_pt": "Garanta 75% Chaos Resistance antes de puxar Vessel of Kulemak; o lucro em Ancient Bones e Gazes paga a Invitation."
+        },
+        {
+          "stage": "Árvore Full (35 pts)",
+          "boss_name": "Cadeia Overrun by the Abyssal",
+          "how_to_find": "Combine Stir the Swarm + Endless War (50% de chance ao completar mapas Overrun de espalhar Overrun by the Abyssal para um mapa adjacente) para manter o farm infinito.",
+          "tip_pt": "Com 30–35 pontos na árvore de Abyss + Masters (Doryani/Hilda), você atinge o teto de Div/h da liga."
+        }
+      ],
+      "atlas_main_tree": [
+        {
+          "node_name": "Eons of Escalation",
+          "priority": "Obrigatório",
+          "effect_pt": "+75% Rare Monsters, duplica 1 Rare Monster por área, +10% Waystones de Map Bosses e faz Tablets darem +10% Rarity nos monstros da sua mecânica."
+        },
+        {
+          "node_name": "Adaptive Biology + Mutating Monsters",
+          "priority": "Obrigatório",
+          "effect_pt": "Cada um dá +1 máximo de Monster Modifiers em Raros (cada mod garante ≥100% Rarity!), +65% chance de mods, +10% Waystones e +10% Quantity de Tablets."
+        },
+        {
+          "node_name": "Divine Power / Environment of the Exceptional",
+          "priority": "Obrigatório",
+          "effect_pt": "Libera upgrade dos seus Precursor Tablets para Raro (+1 Max Modifier). Divine Power ainda dá 8% de chance de não gastar usos do Tablet ao abrir o mapa."
+        },
+        {
+          "node_name": "Matriarch's Power + Patriarch's Power",
+          "priority": "Obrigatório",
+          "effect_pt": "Matriarch's Power aumenta +5% o efeito dos Explicit Mods nos Tablets por Tablet ativo; Patriarch's Power aumenta +3% o efeito dos Explicit Mods do Waystone por Tablet ativo."
+        },
+        {
+          "node_name": "The Journey Ahead + Nemesis Rising (Keystones)",
+          "priority": "Recomendado",
+          "effect_pt": "Keystones multi-escolha da Core Tree 1.0: selecione '+10% Pack Size' (ou '+25% Monster Effectiveness') em The Journey Ahead e '+50% chance de Mods em Raros' ou '+75% Additional Rare Monster' em Nemesis Rising."
+        },
+        {
+          "node_name": "Masters of the Atlas: Doryani / Hilda",
+          "priority": "Recomendado",
+          "effect_pt": "Doryani: Improved Calibration (+25% more effect nos Prefixos/Sufixos do Waystone) + Disengaged Safeties (todas as áreas são Irradiated +1 Lv!). Alternativa Hilda: Breeding Season (+15% Rares, +25% Rare Mods) + Ancient Inscriptions (+8% efeito de Tablet por tipo de Tablet)."
+        }
+      ],
+      "atlas_mechanic_tree": [
+        {
+          "points_tier": "Fase 1 (Início)",
+          "node_name": "Balance of Power + From Below + Sprawling Rupture",
+          "effect_pt": "Balance of Power (Keystone): selecione Amanamu (foca Omens/Armour) ou Ulaman (Currency). From Below garante +1 Pit por Abyss e Sprawling Rupture dá +25% monstros nos Abismos."
+        },
+        {
+          "points_tier": "Fase 2 (Core)",
+          "node_name": "Lord of the Pit + Dark Depths + Dark Bloodlines",
+          "effect_pt": "Lord of the Pit (Keystone): escolha '+10% Effectiveness por Pit fechado (até 100%)' ou '20% chance de Abyss extra'. Dark Depths dá 30%/20%/10% de +2/+3/+4 Pits extras e Dark Bloodlines eleva packs para Magic+."
+        },
+        {
+          "points_tier": "Fase 3 (Endgame)",
+          "node_name": "Vile Treasures + Rotting Bones + Unholy Influence + Strange Aversions",
+          "effect_pt": "Vile Treasures (Keystone): escolha '+50% chance de Omens' (ou Abyssal Eyes). Rotting Bones dá +25% Ancient Desecrated Currency; Unholy Influence dá +100% chance de Abyssal/Lichborn Mods; Strange Aversions foca os baús da facção escolhida."
+        },
+        {
+          "points_tier": "Fase 4 (Max)",
+          "node_name": "Close to the Surface + Abyssal Ire + Ghastly Relics + Endless War",
+          "effect_pt": "Close to the Surface aplica mods do Waystone e Abyss Tablets dentro das Abyssal Depths! Abyssal Ire libera Boss nas Depths Lv 78+, Ghastly Relics transforma baús grandes em Abyssal Strongboxes e Endless War espalha mapas Overrun (50%)."
+        }
+      ],
+      "tablets_guide": {
+        "tablet_type": "Abyss Precursor Tablet (Raro 4-mods via Divine Power) + Irradiated / Delirium",
+        "quantity_needed": "3 Tablets no Map Device (Waystone 6+ mods)",
+        "prefix_mods": [
+          "Area contains additional Abysses",
+          "Abysses have increased Monster Pack Size",
+          "Increased Quantity / Rarity of Items found in your Maps"
+        ],
+        "suffix_mods": [
+          "Abyssal Monsters have increased chance to spawn as Rare Monsters",
+          "Increased chance for Abysses to lead to Abyssal Depths",
+          "Abyssal Troves have increased chance to contain Omens / Desecration Bones"
+        ],
+        "avoid_mods": [
+          "Tablets mágicos (sem dar upgrade para Raro após alocar Divine Power / Environment of the Exceptional)",
+          "Mods sem escalar Rare Monsters, Pits ou Quantidade/Raridade"
+        ],
+        "buying_tip_pt": "No PoE 2 1.0, assim que você alocar Divine Power ou Environment of the Exceptional na Core Tree (75 pts), você pode transformar Tablets em Raros com +1 Mod máximo! Equipe 2 Abyss Tablets Raros + 1 Delirium ou Irradiated Tablet no Map Device (se usar Doryani: Disengaged Safeties, suas áreas já são Irradiated grátis — aí você pode usar 3 Abyss Tablets ou 2 Abyss + 1 Delirium!)."
+      },
+      "tower_setup": {
+        "overlap_target": "Map Device: 3 Slots de Tablet (Waystone 6+ mods) + Doryani (Disengaged Safeties) + Cadeia Overrun",
+        "ideal_biomes": [
+          "Mapas abertos (Savannah, Steppe, Sandspit, Creek) para os Pits extras de Dark Depths se espalharem sem bater em parede",
+          "Swamp (Swamp Mastery: +8% Pack Size) ou Forest (Forest Mastery: +18% Rare Monsters / +60% Lineage Supports)"
+        ],
+        "positioning_steps_pt": [
+          "Tablets NÃO vão mais em Torres: insira até 3 Precursor Tablets direto no Map Device junto com um Waystone T15/T16 de 6+ mods.",
+          "Complete Precursor Towers no caminho para limpar Fog of War, dropar Tablets e (com Spires of the Precursors) injetar 3 Ancient Modifiers em mapas vizinhos.",
+          "Ative Doryani (Disengaged Safeties) nos Masters of the Atlas para garantir +1 Area Level (Irradiated) em TODOS os mapas sem gastar slot de Tablet.",
+          "Com Stir the Swarm + Endless War, siga a cadeia de nós marcados como 'Overrun by the Abyssal' no Atlas."
+        ],
+        "pro_tip_pt": "Evite mapas de corredor estreito (Mire, Vaal Factory) com Dark Depths alocado — fissuras perdem Pits quando batem em paredes. Em mapas abertos, Close to the Surface + Abyssal Depths Lv 80–82 imprime Gazes e Ancient Bones!"
+      },
+      "waystone_t15_t16": {
+        "recommended_tier": "T15 6-Mod (Area Lv 80+ com Disengaged Safeties / Irradiated) ou T16 Corrupted",
+        "craft_steps_pt": [
+          "1. Role Waystones T15 até fechar 6 modificadores (obrigatório para liberar todos os 3 slots de Precursor Tablet no Map Device).",
+          "2. Priorize +Rare Monsters, +Pack Size e +Item Rarity (que escalam ainda mais com Doryani: Improved Calibration e Patriarch's Power).",
+          "3. Aplique Liquid Emotions (Delirium) ANTES de corromper com Vaal Orb se sua build aguentar a névoa.",
+          "4. Guarde os Waystones T16 corrompidos para mapas Overrun by the Abyssal ou com Ancient Modifiers bons."
+        ],
+        "distilled_anoint": "3x Liquid Emotions (foco em Rare Monsters / Pack Size — ver preços ao vivo na aba Delirium antes de aplicar)",
+        "good_mods": [
+          "+% increased number of Rare Monsters",
+          "+% increased Pack Size",
+          "+% increased Item Rarity & Quantity",
+          "Additional Packs of Monsters"
+        ],
+        "deadly_mods": [
+          "Players have -% maximum Elemental Resistances (letal com Raros Abyssal/Lichborn)",
+          "Monsters deal % Extra Chaos Damage + Penetrate Resistances",
+          "Less Recovery Rate of Life and Energy Shield",
+          "Temporal Chains + Burning/Chilled Ground em mapas Overrun"
+        ]
+      },
+      "valuable_drops": [
+        {
+          "item_name": "Tecrod's Gaze",
+          "poe_ninja_name": "Tecrod's Gaze",
+          "category": "Abyss Chase Drop",
+          "estimated_price_text": "~24 Div",
+          "action_pt": "Vender na hora",
+          "drop_source_pt": "Abyssal Depths / encontros endgame de Abyss (T15+)."
+        },
+        {
+          "item_name": "Omen of Light",
+          "poe_ninja_name": "Omen of Light",
+          "category": "Omen (Desecration)",
+          "estimated_price_text": "~17 Div",
+          "action_pt": "Vender na hora",
+          "drop_source_pt": "Abyssal Troves (Amanamu + Vile Treasures: Omens) e Abyssal Depths."
+        },
+        {
+          "item_name": "Amanamu's Gaze",
+          "poe_ninja_name": "Amanamu's Gaze",
+          "category": "Abyss Chase Drop",
+          "estimated_price_text": "~6.5 Div",
+          "action_pt": "Vender na hora",
+          "drop_source_pt": "Facção Amanamu (Balance of Power) e Vessel of Kulemak."
+        },
+        {
+          "item_name": "Ulaman's Gaze",
+          "poe_ninja_name": "Ulaman's Gaze",
+          "category": "Abyss Chase Drop",
+          "estimated_price_text": "~6.4 Div",
+          "action_pt": "Vender na hora",
+          "drop_source_pt": "Facção Ulaman / Incubator Queen (Abyssal Ire)."
+        },
+        {
+          "item_name": "Ancient Jawbone",
+          "poe_ninja_name": "Ancient Jawbone",
+          "category": "Desecration Material",
+          "estimated_price_text": "~5.8 Div",
+          "action_pt": "Vender na hora",
+          "drop_source_pt": "Abyssal Troves (Rotting Bones) e Vessel of Kulemak em Area Lv 80+."
+        },
+        {
+          "item_name": "Kulemak's Invitation",
+          "poe_ninja_name": "Kulemak's Invitation",
+          "category": "Pinnacle Boss Key",
+          "estimated_price_text": "~2.8 Div",
+          "action_pt": "Usar no Farm",
+          "drop_source_pt": "Bosses de Abyssal Depths Lv 78+ (cada kill dá +3 pts na árvore de Abyss!)."
+        },
+        {
+          "item_name": "Ancient Collarbone",
+          "poe_ninja_name": "Ancient Collarbone",
+          "category": "Desecration Material",
+          "estimated_price_text": "~2.2 Div",
+          "action_pt": "Vender na hora",
+          "drop_source_pt": "Abyssal Troves com Rotting Bones alocado."
+        },
+        {
+          "item_name": "Omen of Abyssal Echoes",
+          "poe_ninja_name": "Omen of Abyssal Echoes",
+          "category": "Omen (Desecration)",
+          "estimated_price_text": "~2.0 Div",
+          "action_pt": "Vender na hora",
+          "drop_source_pt": "Abyssal Troves (Amanamu / Vile Treasures: Omens)."
+        }
+      ],
+      "step_by_step_strategy": [
+        "Selecione sua facção em Balance of Power (Amanamu para Omens/Armour ou Ulaman para Currency) e marque Omens em Vile Treasures.",
+        "Nos Masters of the Atlas, ative Doryani (Improved Calibration + Disengaged Safeties) ou Hilda (Breeding Season + Ancient Inscriptions) conforme sua sobrevivência.",
+        "Prepare 10 Waystones T15/T16 de 6 mods (sem mods mortais de Chaos/-Max Res) e insira 2–3 Abyss Precursor Tablets Raros (4 mods) no Map Device.",
+        "Escolha mapas de layout aberto (Savannah, Steppe, Sandspit, Creek) ou mapas marcados como Overrun by the Abyssal / com Ancient Modifiers.",
+        "Limpe todos os Pits da fissura até o final — com Ghastly Relics, abra todos os Abyssal Strongboxes e Troves de Amanamu/Ulaman.",
+        "Entre em TODAS as Abyssal Depths (com Close to the Surface e Abyssal Ire): mate o boss interno para farmar Kulemak's Invitation, Gazes e Ancient Bones.",
+        "Ao finalizar o lote de 10 mapas, liquide Gazes, Omens e Ancient Bones na Currency Exchange e siga a cadeia de mapas Overrun gerada por Endless War."
+      ],
+      "quick_checklist": [
+        "Balance of Power (Amanamu/Ulaman) + Vile Treasures (Omens) + Close to the Surface alocados",
+        "Divine Power / Environment of the Exceptional ativos para usar Tablets Raros (4 mods)",
+        "Waystone T15/T16 de 6 mods liberando os 3 slots de Tablet no Map Device",
+        "Resistência a Chaos 75% (obrigatório contra Raros Lichborn e Vessel of Kulemak)",
+        "Masters of the Atlas configurados (Doryani: Disengaged Safeties + Improved Calibration ou Hilda)"
+      ],
+      "calc_defaults": {
+        "maps_count": 10,
+        "tablet_cost_div": 2.4,
+        "waystone_cost_div": 1.8,
+        "expected_gross_div": 18.2,
+        "avg_minutes_per_map": 3.8
+      },
+      "has_temple_widget": false
+    },
+    {
+      "id": "ritual",
+      "name": "Ritual (Caer Tarth, Queen's Ritual & Omens)",
+      "subtitle": "Tribute, Queen's Ritual (+10 Omens), Free Rerolls, Chaotic Omens e King in the Mists",
+      "icon": "🩸",
+      "accent_color": "#ef4444",
+      "category_tag": "S+ Tier • Jackpot de Chaotic & Crafting Omens",
+      "base_div_per_hour": 21.0,
+      "div_per_hour_min": 13.0,
+      "div_per_hour_max": 35.0,
+      "budget_tier": "high",
+      "budget_label": "Médio-Alto (Escalável com Tablets)",
+      "investment_per_10_maps_div": 3.6,
+      "build_profile": {
+        "clear_rating": 4,
+        "boss_rating": 4,
+        "tank_rating": 5,
+        "ideal_builds_pt": "Builds que sobrevivem dentro da arena fechada do altar com monstros revividos bufados por Invigorated Sacrifices e derretem waves rapidamente (ex.: Spark/Arc Stormweaver, Minion Infernalist, Blade of Night Assassin, Invoker, Warbringer/Titan)."
+      },
+      "why_profitable_pt": "Ritual é a maior fábrica de jackpots da liga Conquerors of Wraeclast: Omen of Chaotic Rarity (~68 Div!), Omen of Chaotic Quantity (~26 Div), Omen of Chaotic Monsters (~18 Div), Omen of the Hunt (~13 Div), Sinistral/Dextral Erasure & Annulment e Whittling caem direto na loja de Favours. O novo nó 1.0 Mysterious Rites ainda adiciona 8% de chance da Queen's Ritual (+10 Omens extras na 1ª página!).",
+      "unlock_bosses": [
+        {
+          "stage": "Hub (Caer Tarth)",
+          "boss_name": "Mapas perto de Caer Tarth",
+          "how_to_find": "No PoE 2 1.0, complete mapas próximos a Caer Tarth no Atlas para desbloquear os pontos iniciais da árvore de Ritual (36 pts alocáveis).",
+          "tip_pt": "Priorize imediatamente Tempting Offers (+1 Reroll), Magnanimous Offerings (20% Free Reroll) e Patient Devotion (-50% custo de Deferral)."
+        },
+        {
+          "stage": "Offer to the King",
+          "boss_name": "An Audience with the King",
+          "how_to_find": "Com Prayer and Pledge (10% do Tribute GASTO conta para Audience!) e Royal Tithe (+15% progresso ao ofertar Tribute), você gera Audiences rapidamente sem depender só da loja.",
+          "tip_pt": "Sempre dê 'Offer to the King' com o Tribute restante após esgotar seus rerolls no mapa."
+        },
+        {
+          "stage": "Pinnacle (+3 pts)",
+          "boss_name": "The King in the Mists (Ritual Pinnacle Boss)",
+          "how_to_find": "Insira An Audience with the King no Realmgate sendo o dono da área — cada derrota do Ritual Pinnacle Boss concede +3 pontos diretos na árvore de Ritual!",
+          "tip_pt": "Fique atento às fases de labirinto com Wisp e debuffs de 'continue se movendo / fique parado'."
+        },
+        {
+          "stage": "Árvore Full (36 pts)",
+          "boss_name": "Queen's Ritual + Rite of the Nameless",
+          "how_to_find": "Aloque Mysterious Rites (8% chance de Queen's Ritual com +10 Omens na 1ª página!), Invigorated Sacrifices e Royal Lenience para nunca perder um Omen de 20–68 Div.",
+          "tip_pt": "Combine com Traveller's Woe (escolha o tipo de Ritual desejado, que também aumenta a chance de Queen's Ritual)."
+        }
+      ],
+      "atlas_main_tree": [
+        {
+          "node_name": "The Journey Ahead (Keystone: +10% Pack Size)",
+          "priority": "Obrigatório",
+          "effect_pt": "No Ritual, quantidade de monstros dentro do círculo importa muito mais que Rarity: selecione '+10% increased Pack Size' neste Keystone da Core Tree 1.0."
+        },
+        {
+          "node_name": "Eons of Escalation",
+          "priority": "Obrigatório",
+          "effect_pt": "+75% Rare Monsters e 1 Rare duplicado por área — monstros Raros mortos dentro do altar explodem seu Tribute total."
+        },
+        {
+          "node_name": "Divine Power / Environment of the Exceptional",
+          "priority": "Obrigatório",
+          "effect_pt": "Habilita Ritual Precursor Tablets Raros (4 mods) e Divine Power dá 8% de chance de não gastar uso do Tablet."
+        },
+        {
+          "node_name": "Matriarch's Power + Patriarch's Power",
+          "priority": "Obrigatório",
+          "effect_pt": "Escalam os Explicit Mods dos seus Ritual Tablets (+5%/Tablet) e do Waystone (+3%/Tablet), multiplicando Tribute e Pack Size."
+        },
+        {
+          "node_name": "Masters of the Atlas: Jado / Doryani",
+          "priority": "Recomendado",
+          "effect_pt": "Jado: Partial Translations (0–40% mais efeito em Tablets!) + Long Days (+20% Extra Content). Doryani: Improved Calibration (+25% more Pack Size/Mods) + Disengaged Safeties (Irradiated Lv 80+ garantido para Omens top-tier!)."
+        }
+      ],
+      "atlas_mechanic_tree": [
+        {
+          "points_tier": "Fase 1 (Início)",
+          "node_name": "Tempting Offers + Magnanimous Offerings + Patient Devotion",
+          "effect_pt": "Tempting Offers dá +1 Reroll extra; Magnanimous Offerings dá 20% de chance de cada Reroll ser GRÁTIS; Patient Devotion corta em 50% o custo de Defer e faz itens voltarem 50% mais rápido!"
+        },
+        {
+          "points_tier": "Fase 2 (Core)",
+          "node_name": "Mysterious Rites + Reborn in Shadow + Traveller's Woe",
+          "effect_pt": "Mysterious Rites dá 8% de chance da Queen's Ritual (+10 Omens na 1ª página + Idol da Rainha!). Reborn in Shadow dá +40% Magic e +40% Rare nos revividos. Traveller's Woe (Keystone) aumenta chance da Queen's Ritual e foca o tipo de Ritual."
+        },
+        {
+          "points_tier": "Fase 3 (Endgame)",
+          "node_name": "Invigorated Sacrifices + Royal Lenience + From the Mists",
+          "effect_pt": "Invigorated Sacrifices (Keystone): escolha '-50% penalidade de Tribute em revividos' (se tankar) ou '+10% Favours'. Royal Lenience permite usar Tribute já ofertado ao Rei para dar Defer (salva jackpots!). From the Mists adiciona packs de Wildwood."
+        },
+        {
+          "points_tier": "Fase 4 (Max)",
+          "node_name": "Prayer and Pledge + Royal Tithe + Bring Forth the Unseen + Ongoing Chants",
+          "effect_pt": "Prayer and Pledge converte 10% do Tribute GASTO em progresso de Audience; Royal Tithe dá +15% ao ofertar Tribute; Bring Forth the Unseen (15% Boss extra no altar) e Ongoing Chants / Hour of the Nameless turbinam o Rite of the Nameless."
+        }
+      ],
+      "tablets_guide": {
+        "tablet_type": "Ritual Precursor Tablet (Raro 4-mods via Divine Power)",
+        "quantity_needed": "3 Ritual Tablets no Map Device (Waystone 6+ mods)",
+        "prefix_mods": [
+          "Increased Tribute gained from Slain Monsters at Ritual Altars",
+          "Favours at Ritual Altars have reduced Deferral cost",
+          "Increased Monster Pack Size in your Maps",
+          "Area contains an additional Ritual Altar"
+        ],
+        "suffix_mods": [
+          "Ritual Altars allow rerolling Favours an additional time (MOD #1)",
+          "Reduced Tribute cost of rerolling Favours at Ritual Altars",
+          "Favours at Ritual Altars have increased chance to contain Omens",
+          "Deferred Favours reappear faster"
+        ],
+        "avoid_mods": [
+          "Tablets sem '+1 Additional Reroll' ou 'Reduced Reroll Cost'",
+          "Aumentar custo de Tribute sem compensar com rerolls extras"
+        ],
+        "buying_tip_pt": "Seu Div/h no Ritual é proporcional a QUANTAS PÁGINAS DE FAVOURS você vê por mapa! Combine Tempting Offers + Magnanimous Offerings (20% Free Reroll) + 3 Ritual Tablets Raros com +1 Reroll / -Reroll Cost / +Omen Chance. Use Jado: Partial Translations ou Hilda: Ancient Inscriptions para escalar ainda mais os Tablets."
+      },
+      "tower_setup": {
+        "overlap_target": "Map Device: 3 Ritual Tablets (Waystone 6+ mods) + Doryani: Disengaged Safeties (Area Lv 80+)",
+        "ideal_biomes": [
+          "Mapas compactos com alta densidade natural de packs (Augury, Crypt, Decay, Steaming Springs, Savannah)",
+          "Evite mapas enormes com monstros espalhados longe dos círculos"
+        ],
+        "positioning_steps_pt": [
+          "ATENÇÃO CRÍTICA: Omens jackpot (Chaotic Rarity/Quantity, Whittling, Erasure) exigem mapas Area Level 79–80+ (T15+ ou T14 com Disengaged Safeties/Irradiated).",
+          "No Map Device, insira Waystone T15 de 6 mods (foco em Pack Size) + 3 Ritual Tablets Raros (ou 2 Ritual + 1 Delirium para injetar monstros extras nos altares).",
+          "Ative Doryani: Disengaged Safeties para garantir Irradiated (+1 Area Level) automaticamente em toda run."
+        ],
+        "pro_tip_pt": "Explore o mapa antes de clicar no primeiro altar: SEMPRE ative primeiro o altar que tem o Map Boss ou o maior grupo de monstros Raros mortos dentro do círculo — eles revivem em TODOS os altares seguintes, multiplicando seu Tribute!"
+      },
+      "waystone_t15_t16": {
+        "recommended_tier": "T15 6-Mod (Area Lv 79–80+) com foco máximo em Pack Size",
+        "craft_steps_pt": [
+          "1. Role Waystones T15 até 6 modificadores (libera os 3 slots de Tablet no Map Device).",
+          "2. Busque '% increased Pack Size', '% increased Rare Monsters' e 'Additional Packs' — Pack Size gera muito mais Tribute que Item Rarity!",
+          "3. Evite corromper mapas que já rolaram +35% Pack Size limpos sem mods mortais."
+        ],
+        "distilled_anoint": "3x Liquid Emotions de Pack Size / Rare Monsters (opcional — só use se o custo compensar na Currency Exchange)",
+        "good_mods": [
+          "+% increased Pack Size (rei absoluto para Tribute)",
+          "+% increased Rare Monsters",
+          "+% increased Magic Monsters",
+          "Additional Packs of Monsters"
+        ],
+        "deadly_mods": [
+          "Monsters fire additional Projectiles + Extra Elemental Damage (mortal em círculo fechado)",
+          "Burning Ground / Chilled Ground (transforma a arena do altar em armadilha)",
+          "Less Recovery Rate + Temporal Chains (perigoso com Invigorated Sacrifices)"
+        ]
+      },
+      "valuable_drops": [
+        {
+          "item_name": "Omen of Chaotic Rarity",
+          "poe_ninja_name": "Omen of Chaotic Rarity",
+          "category": "Omen (Mega Jackpot)",
+          "estimated_price_text": "~68 Div",
+          "action_pt": "Vender na hora",
+          "drop_source_pt": "Ritual Altars T15+ (dê DEFER imediatamente se faltar Tribute — Royal Lenience salva!)."
+        },
+        {
+          "item_name": "Omen of Chaotic Quantity",
+          "poe_ninja_name": "Omen of Chaotic Quantity",
+          "category": "Omen (Mega Jackpot)",
+          "estimated_price_text": "~26 Div",
+          "action_pt": "Vender na hora",
+          "drop_source_pt": "Ritual Altars T15+ / Queen's Ritual (Mysterious Rites)."
+        },
+        {
+          "item_name": "Omen of Chaotic Monsters",
+          "poe_ninja_name": "Omen of Chaotic Monsters",
+          "category": "Omen (Jackpot)",
+          "estimated_price_text": "~18 Div",
+          "action_pt": "Vender na hora",
+          "drop_source_pt": "Ritual Altars T15+ / Queen's Ritual."
+        },
+        {
+          "item_name": "Omen of the Hunt",
+          "poe_ninja_name": "Omen of the Hunt",
+          "category": "Omen (Jackpot)",
+          "estimated_price_text": "~13.6 Div",
+          "action_pt": "Vender na hora",
+          "drop_source_pt": "Ritual Altars T15+ / Queen's Ritual."
+        },
+        {
+          "item_name": "Omen of Sinistral Annulment",
+          "poe_ninja_name": "Omen of Sinistral Annulment",
+          "category": "Omen (Crafting)",
+          "estimated_price_text": "~6.7 Div",
+          "action_pt": "Vender na hora",
+          "drop_source_pt": "Ritual Altars T15+ (altíssima liquidez na Currency Exchange)."
+        },
+        {
+          "item_name": "Omen of Sinistral Erasure",
+          "poe_ninja_name": "Omen of Sinistral Erasure",
+          "category": "Omen (Crafting)",
+          "estimated_price_text": "~6.6 Div",
+          "action_pt": "Vender na hora",
+          "drop_source_pt": "Ritual Altars T15+."
+        },
+        {
+          "item_name": "Omen of Dextral Erasure",
+          "poe_ninja_name": "Omen of Dextral Erasure",
+          "category": "Omen (Crafting)",
+          "estimated_price_text": "~5.3 Div",
+          "action_pt": "Vender na hora",
+          "drop_source_pt": "Ritual Altars T15+."
+        },
+        {
+          "item_name": "Omen of Whittling",
+          "poe_ninja_name": "Omen of Whittling",
+          "category": "Omen (Crafting)",
+          "estimated_price_text": "~4.8 Div",
+          "action_pt": "Vender na hora",
+          "drop_source_pt": "Ritual Altars T15+."
+        },
+        {
+          "item_name": "Head of the King",
+          "poe_ninja_name": "Head of the King",
+          "category": "Pinnacle Fragment",
+          "estimated_price_text": "~2.5 Div",
+          "action_pt": "Vender na hora",
+          "drop_source_pt": "The King in the Mists / Ritual endgame."
+        },
+        {
+          "item_name": "An Audience with the King",
+          "poe_ninja_name": "An Audience with the King",
+          "category": "Pinnacle Boss Key",
+          "estimated_price_text": "~0.6 Div",
+          "action_pt": "Usar no Farm",
+          "drop_source_pt": "Ritual Favours + progresso automático via Prayer and Pledge / Royal Tithe."
+        }
+      ],
+      "step_by_step_strategy": [
+        "Selecione um Waystone T15+ (6 mods, alto Pack Size) e equipe 3 Ritual Precursor Tablets Raros (foco em +Rerolls, -Reroll Cost e +Omens) no Map Device.",
+        "Antes de ativar qualquer altar, limpe o mapa localizando TODOS os altares e comece pelo que tem o Map Boss ou mais monstros Raros dentro do círculo.",
+        "Complete todos os altares ANTES de abrir a loja para comprar ou rolar — assim você terá o pool completo de Tribute.",
+        "Na loja de Favours: primeiro dê DEFER em todos os itens já diferidos (para não perdê-los!); em seguida compre ou dê Defer em Omens Chaotic/Erasure/Annulment/Whittling e Divine Orbs.",
+        "Use TODOS os seus rerolls (aproveitando os 20% de Free Reroll de Magnanimous Offerings!) e fique atento à Queen's Ritual (+10 Omens na 1ª página via Mysterious Rites).",
+        "Se aparecer um Omen de 15–68 Div e faltar Tribute normal, use Royal Lenience (Tribute já ofertado ao Rei) para garantir o Defer.",
+        "Ao encerrar os rerolls, clique em 'Offer to the King' com o Tribute restante (Prayer and Pledge + Royal Tithe aceleram seu próximo King in the Mists)."
+      ],
+      "quick_checklist": [
+        "Area Level 79–80+ (T15 + Disengaged Safeties) para habilitar todos os Omens jackpot",
+        "Mysterious Rites + Tempting Offers + Magnanimous Offerings + Patient Devotion + Royal Lenience alocados",
+        "Waystone 6 mods com Pack Size alto liberando os 3 slots de Tablet",
+        "3 Ritual Tablets Raros com +1 Additional Reroll e Reduced Reroll Cost",
+        "Regra de ouro: checar TODOS os itens diferidos ANTES de apertar Reroll!"
+      ],
+      "calc_defaults": {
+        "maps_count": 10,
+        "tablet_cost_div": 2.2,
+        "waystone_cost_div": 1.4,
+        "expected_gross_div": 16.5,
+        "avg_minutes_per_map": 3.7
+      },
+      "has_temple_widget": false
+    },
+    {
+      "id": "vaal_temple",
+      "name": "Vaal Temple (Vaal Ruins — Salas Tier 4 & Atziri)",
+      "subtitle": "Árvore 1.0 de 36 pts, Salas Tier 4, Cobra 9×9 sem loops, Duplicação de Currency e Atziri",
+      "icon": "🏛️",
+      "accent_color": "#eab308",
+      "category_tag": "S Tier • Árvore Própria 1.0 & Salas Tier 4",
+      "base_div_per_hour": 18.0,
+      "div_per_hour_min": 11.0,
+      "div_per_hour_max": 29.0,
+      "budget_tier": "mid",
+      "budget_label": "Baixo-Médio (Custo quase zero por templo)",
+      "investment_per_10_maps_div": 1.1,
+      "build_profile": {
+        "clear_rating": 4,
+        "boss_rating": 5,
+        "tank_rating": 4,
+        "ideal_builds_pt": "Builds com ótimo DPS single-target (para Xipocado e Atziri duas fases) e alta mobilidade para limpar a cobra 9×9 rapidamente (ex.: Blade of Night Assassin, Lightning Arrow Deadeye, Spark Stormweaver, Minion Infernalist, Wyvern/Shapeshift Druid)."
+      },
+      "why_profitable_pt": "No PoE 2 1.0 (Conquerors of Wraeclast), o Vaal Temple ganhou sua PRÓPRIA árvore de 36 pontos no Atlas! Agora você pode evoluir salas até TIER 4 (Transcendent Progress), ganhar +1 Area Level no Templo (Training and Preparation), ter 15% de chance de DUPLICAR toda Temple Currency (Riches of the Empire), farmar +35% mais Medallions (Stolen Authority) e extrair uma recompensa extra fixa no Atziri's Vault (Atziri's Assets) — tudo com investimento mínimo em Tablets!",
+      "unlock_bosses": [
+        {
+          "stage": "Hub (Vaal Ruins)",
+          "boss_name": "Mapas perto de Vaal Ruins",
+          "how_to_find": "No PoE 2 1.0, complete mapas próximos às Vaal Ruins no Atlas para conquistar os pontos iniciais da nova árvore dedicada do Vaal Temple (36 pts alocáveis).",
+          "tip_pt": "Comece alocando Stolen Authority (+35% Medallions) e Training and Preparation (+1 Area Level em Atziri's Temple)."
+        },
+        {
+          "stage": "Royal Architect",
+          "boss_name": "Xipocado, Royal Architect",
+          "how_to_find": "Carregue Energised Crystals nos Vaal Beacons em mapas T15+, monte sua cobra 9×9 sem loops até a arena de Xipocado e derrote-o para liberar a Royal Access Chamber (e com Expanded Designs, colocar +1 Restricted Room adicional!).",
+          "tip_pt": "No 1.0, curvas (turns) não conectam mais automaticamente a salas no canto interno — priorize peças retas e mantenha 1 casa de respiro nas laterais!"
+        },
+        {
+          "stage": "Pinnacle (+3 pts)",
+          "boss_name": "Atziri (Temple Pinnacle Boss)",
+          "how_to_find": "Conecte a Royal Access Chamber até Atziri's Chamber sendo o dono da área — cada vitória sobre o Temple Pinnacle Boss garante +3 pontos na árvore do Templo!",
+          "tip_pt": "Atziri tem 2 fases (Red Queen → Fell Serpent); prepare burst seguro e desvie dos Flameblasts e espelho de reflect."
+        },
+        {
+          "stage": "Árvore Full (36 pts)",
+          "boss_name": "Salas Tier 4 + Atziri's Vault Turbinado",
+          "how_to_find": "Aloque Transcendent Progress (salas até Tier 4!), Atziri's Assets (recompensa extra no Vault), Riches of the Empire (15% duplicar Temple Currency) e Royal Prerogative (15% evitar Desestabilização).",
+          "tip_pt": "Use o Planejador 9×9 integrado neste Hub para proteger sua cobra contra desestabilização."
+        }
+      ],
+      "atlas_main_tree": [
+        {
+          "node_name": "Eons of Domination + Eons of Contamination",
+          "priority": "Obrigatório",
+          "effect_pt": "Garantem sustain infinito de Waystones T15 nos Map Bosses enquanto você faz speed-run de mapas carregando Vaal Beacons."
+        },
+        {
+          "node_name": "Divine Power / Environment of the Exceptional",
+          "priority": "Obrigatório",
+          "effect_pt": "Permitem usar Tablets Raros (4 mods) focados em Vaal Beacons / Crystals extras e reduzem o consumo de usos de Tablet (8%)."
+        },
+        {
+          "node_name": "Matriarch's Power",
+          "priority": "Recomendado",
+          "effect_pt": "+5% efeito dos Tablets por Tablet ativo e +15% Quantity nos Map Bosses das runs rápidas de recarga."
+        },
+        {
+          "node_name": "Masters of the Atlas: Doryani / Jado",
+          "priority": "Recomendado",
+          "effect_pt": "Doryani: Disengaged Safeties (Irradiated grátis nos mapas de recarga) + Stitch the Flesh (+1 Revival até 6). Jado: Untold Histories (+35% Lineage Supports / +50% em Pinnacle Bosses) + Keen Appraisal (+50% Exceptional Items)."
+        }
+      ],
+      "atlas_mechanic_tree": [
+        {
+          "points_tier": "Fase 1 (Início)",
+          "node_name": "Stolen Authority + Training and Preparation + Military Reinforcements",
+          "effect_pt": "Stolen Authority dá +35% Medallions encontrados (essencial para Lock Medallions!); Training and Preparation sobe Atziri's Temple em +1 Area Level; Military Reinforcements aumenta monstros nos Vaal Beacons."
+        },
+        {
+          "points_tier": "Fase 2 (Core)",
+          "node_name": "Expanded Designs + Royal Prerogative + Protected Treasures",
+          "effect_pt": "Expanded Designs permite colocar +1 Restricted Room extra ao derrotar o Architect; Royal Prerogative dá 15% de chance de Restricted Rooms evitarem Desestabilização; Protected Treasures dá 50% de chance de baús/itens extras em Restricted Rooms."
+        },
+        {
+          "points_tier": "Fase 3 (Endgame)",
+          "node_name": "Transcendent Progress + Power Relays + Efficient Arteries + Xipocado's Machinations",
+          "effect_pt": "Transcendent Progress LIBERA SALAS TIER 4 NO TEMPLO! Power Relays (+10%), Efficient Arteries (+15% em salas com 4 vizinhas) e Xipocado's Machinations (+1% por sala diferente) multiplicam todos os modificadores do Templo."
+        },
+        {
+          "points_tier": "Fase 4 (Max)",
+          "node_name": "Atziri's Assets + Riches of the Empire + The Lost Architect + Bloodrite Vestments",
+          "effect_pt": "Atziri's Assets (Keystone): escolha recompensa extra no Atziri's Vault (Temple Currency, Medallion, Vaal Unique ou 20% extra Atziri Unique!). Riches of the Empire dá 15% de chance de DUPLICAR Temple Currency; The Lost Architect dropa Zantipi's Medallion; Bloodrite Vestments garante Sacrificial Regalia no Vault."
+        }
+      ],
+      "tablets_guide": {
+        "tablet_type": "Vaal / Temple Precursor Tablet (Raro 4-mods) + Irradiated / Overseer",
+        "quantity_needed": "3 Tablets no Map Device (Waystone 6+ mods)",
+        "prefix_mods": [
+          "Area contains Vaal Beacons (garante carga rápida de Energised Crystals)",
+          "Increased Quantity of Items found in your Maps",
+          "Increased Waystones found in your Maps"
+        ],
+        "suffix_mods": [
+          "Chance to gain an additional Energised Crystal from Vaal Beacons (MOD #1)",
+          "Map Boss drops additional Currency / Precursor Tablets",
+          "Increased Pack Size in your Maps"
+        ],
+        "avoid_mods": [
+          "Tablets lentos (como Delirium pesado) durante o ciclo focado em speed-run de Templo"
+        ],
+        "buying_tip_pt": "O Vaal Temple tem custo quase zero em Tablets! Priorize sufixos de 'chance to gain an additional crystal from Vaal Beacons' para abrir o Templo na metade do número de mapas, mantendo sempre Area Level 79–80+ (com Doryani: Disengaged Safeties + Training and Preparation)."
+      },
+      "tower_setup": {
+        "overlap_target": "Mapas rápidos T15+ para carregar Vaal Beacons + Planejador 9×9 (aba Planejador 9×9)",
+        "ideal_biomes": [
+          "Layouts lineares curtos (Sandspit, Creek, Canyon, Steppe) para ativar Vaal Beacons e matar o boss em < 90 segundos"
+        ],
+        "positioning_steps_pt": [
+          "Rode mapas T15+ rápidos ativando Vaal Beacons até carregar Energised Crystals (Training and Preparation garante +1 Area Level dentro do Templo).",
+          "REGRA 1.0 DO TABULEIRO 9×9: curvas (turns) NÃO conectam automaticamente a salas no canto interno — priorize peças retas ('Straight Tile Meta') e mantenha 1 casa de respiro entre a cobra principal e ramos laterais!",
+          "Nunca feche loops ou quadrados 2×2; aplique Lock Medallions (impulsionados por Stolen Authority +35% e Royal Prerogative) nos Spymasters e salas Tier 3/4 críticas.",
+          "Mate Xipocado, conecte a Royal Access Chamber até Atziri's Chamber e limpe todas as salas T3/T4 + Atziri's Vault (com Atziri's Assets em Temple Currency ou Medallion)."
+        ],
+        "pro_tip_pt": "Use o Planejador Interativo 9×9 na aba ao lado (ou em Mini-Guia Pop-Out no 2º monitor) antes de encaixar peças — com Transcendent Progress ativo, proteger suas salas até o Tier 4 dobra o retorno por templo!"
+      },
+      "waystone_t15_t16": {
+        "recommended_tier": "T15 rápido (4–6 mods fáceis) para recarga veloz de Vaal Beacons",
+        "craft_steps_pt": [
+          "1. Use Alchemy/Exalt em Waystones T15 buscando mapas limpos e rápidos (sem mods que travem sua velocidade).",
+          "2. Não desperdice Liquid Emotions caras nos mapas de recarga — o jackpot está DENTRO das salas T3/T4 e do Atziri's Vault.",
+          "3. Ative Doryani: Disengaged Safeties para puxar o nível do Templo sem gastar Irradiated Tablets."
+        ],
+        "distilled_anoint": "Nenhum nos mapas de recarga (foco total em velocidade para abrir mais Templos por hora)",
+        "good_mods": [
+          "+% increased Waystones found (sustain infinito de T15)",
+          "Mods rápidos sem penalidade de velocidade"
+        ],
+        "deadly_mods": [
+          "Temporal Chains (destrói o tempo de recarga entre Templos)",
+          "Monsters have +50% Elemental Resistances + Extra Life (atrasa speed-run)"
+        ]
+      },
+      "valuable_drops": [
+        {
+          "item_name": "Vaal Catalysing Infuser",
+          "poe_ninja_name": "Vaal Catalysing Infuser",
+          "category": "Vaal Temple Currency",
+          "estimated_price_text": "~2.25 Div",
+          "action_pt": "Vender na hora",
+          "drop_source_pt": "Salas T3/T4 de Forge/Crafting do Vaal Temple (duplicável via Riches of the Empire!)."
+        },
+        {
+          "item_name": "Architect's Orb",
+          "poe_ninja_name": "Architect's Orb",
+          "category": "Vaal Crafting Currency",
+          "estimated_price_text": "~1.47 Div",
+          "action_pt": "Vender na hora",
+          "drop_source_pt": "Locus of Corruption (T3/T4 Corruption Chamber) e Atziri's Vault."
+        },
+        {
+          "item_name": "Vaal Blacksmith's Infuser",
+          "poe_ninja_name": "Vaal Blacksmith's Infuser",
+          "category": "Vaal Temple Currency",
+          "estimated_price_text": "~1.18 Div",
+          "action_pt": "Vender na hora",
+          "drop_source_pt": "Golden Forge / Armoury T3–T4 (duplicável via Riches of the Empire)."
+        },
+        {
+          "item_name": "Vaal Cultivation Orb",
+          "poe_ninja_name": "Vaal Cultivation Orb",
+          "category": "Vaal Temple Currency",
+          "estimated_price_text": "~0.93 Div",
+          "action_pt": "Vender na hora",
+          "drop_source_pt": "Atziri's Vault (Atziri's Assets: Temple Currency) e salas T3/T4."
+        },
+        {
+          "item_name": "Crystallised Corruption",
+          "poe_ninja_name": "Crystallised Corruption",
+          "category": "Vaal Crafting Currency",
+          "estimated_price_text": "~0.43 Div",
+          "action_pt": "Vender na hora",
+          "drop_source_pt": "Xipocado, Locus of Corruption e Atziri's Vault."
+        },
+        {
+          "item_name": "Atziri's Splendour",
+          "poe_ninja_name": "Atziri's Splendour",
+          "category": "Unique Body Armour",
+          "estimated_price_text": "3–20+ Div",
+          "action_pt": "Guardar/Craftar",
+          "drop_source_pt": "Atziri (cheque rolls defensivos e sockets antes de precificar)."
+        }
+      ],
+      "step_by_step_strategy": [
+        "Aloque os nós essenciais da árvore 1.0 do Templo: Stolen Authority (+35% Medallions), Training and Preparation (+1 Area Lv), Transcendent Progress (Tier 4), Riches of the Empire (15% duplicar currency) e Atziri's Assets.",
+        "Rode mapas T15+ rápidos (1–2 min) com Vaal Tablets (+chance de Crystal extra nos Beacons) para carregar o console do Templo.",
+        "Monte sua cobra 9×9 no Planejador integrado usando peças retas, ZERO loops e 1 tile de folga nas laterais (evita desestabilização agressiva do 1.0).",
+        "Trave Spymasters e salas críticas com Lock Medallions (Royal Prerogative ainda dá 15% extra de proteção em Restricted Rooms).",
+        "Derrote Xipocado, Royal Architect (Expanded Designs te dá +1 Restricted Room extra!) e conecte a Royal Access Chamber até Atziri's Chamber.",
+        "Evolua Locus of Corruption, Golden Forge e Legion Barracks até Tier 3/4, limpe todas as salas coletando Infusers e Temple Currency (15% de chance de duplicar!).",
+        "Finalize matando Atziri e abrindo Atziri's Vault (com recompensa extra de Atziri's Assets + Sacrificial Regalia de Bloodrite Vestments) e liquide tudo na Currency Exchange."
+      ],
+      "quick_checklist": [
+        "Árvore 1.0 do Templo com Transcendent Progress (Tier 4) + Riches of the Empire + Stolen Authority + Atziri's Assets",
+        "Tabuleiro 9×9 sem loops, priorizando peças retas e 1 casa de respiro nas laterais",
+        "Lock Medallions aplicados nos Spymasters e pontas das salas T3/T4",
+        "Build pronta para as 2 fases de Atziri (Red Queen + Fell Serpent)",
+        "Planejador 9×9 (ou Mini-Guia Pop-Out) aberto durante a colocação das salas"
+      ],
+      "calc_defaults": {
+        "maps_count": 10,
+        "tablet_cost_div": 0.6,
+        "waystone_cost_div": 0.5,
+        "expected_gross_div": 13.0,
+        "avg_minutes_per_map": 3.5
+      },
+      "has_temple_widget": true
+    },
+    {
+      "id": "delirium",
+      "name": "Delirium (Withered Willow, Liquid Emotions & Simulacrum)",
+      "subtitle": "Grand Mirrors, Potent & Concentrated Liquid Emotions, Simulacrum (~10 Div) e Megalomaniac 3-Notable",
+      "icon": "🌫️",
+      "accent_color": "#94a3b8",
+      "category_tag": "S Tier • Simulacrum ~10 Div & Potent Emotions",
+      "base_div_per_hour": 16.5,
+      "div_per_hour_min": 10.0,
+      "div_per_hour_max": 26.0,
+      "budget_tier": "high",
+      "budget_label": "Alto (Exige DPS e Tankiness)",
+      "investment_per_10_maps_div": 3.0,
+      "build_profile": {
+        "clear_rating": 5,
+        "boss_rating": 4,
+        "tank_rating": 5,
+        "ideal_builds_pt": "Builds com alta mitigação de dano, controle contra Stun/Freeze e DPS contínuo em área para aguentar Delirium Fog pesada, Fracturing Mirror Shards e o Simulacrum (ex.: Spark Archmage, Blade of Night Assassin, Minion Infernalist, Invoker, Titan Block)."
+      },
+      "why_profitable_pt": "Na economia atual de Conquerors of Wraeclast (1.0), o Simulacrum está cotado em ~9.9 Divines e Concentrated Liquid Isolation em ~5.2 Divines! Além disso, o nó 1.0 'You can't scare me anymore!' faz monstros Únicos na névoa droparem Potent Liquid Ferocity (~2.5 Div!) direto no mapa, e 'Is this about me... or you?' dá 10% de chance de Megalomaniac vir com 3 NOTABLES!",
+      "unlock_bosses": [
+        {
+          "stage": "Hub (Withered Willow)",
+          "boss_name": "Mapas perto de Withered Willow",
+          "how_to_find": "No PoE 2 1.0, complete mapas ao redor da Withered Willow no Atlas para desbloquear os pontos iniciais da árvore de Delirium (31 pts alocáveis).",
+          "tip_pt": "Comece alocando Recurring Nightmares (Keystone: +30% Deliriousness ou espalhar névoa para +4 mapas) e The mirrors... the mirrors! (+50% Fracturing Mirrors)."
+        },
+        {
+          "stage": "Grand Mirrors",
+          "boss_name": "Grand Mirrors & Fracturing Shards",
+          "how_to_find": "Combine Are you sure you want to do that? (Grand Mirrors também têm Delirium Mirror) com I know your childhood fears... (+25% Liquid Emotions + 20% Ancient Liquid Emotions) e You can't scare me anymore! (Potent Liquid Emotions em Uniques).",
+          "tip_pt": "Mate monstros Únicos dentro da névoa — com Come on! Face me!, cada Unique morto PAUSA o timer do Delirium Mirror por 10 segundos!"
+        },
+        {
+          "stage": "Pinnacle (+3 pts)",
+          "boss_name": "Simulacrum (Kosis & Omniphobia)",
+          "how_to_find": "Junte Simulacrum Splinters (habilitados em áreas Lv 75+ com Is this about me... or you?) e complete o Simulacrum sendo o dono da área — cada vitória concede +3 pontos na árvore de Delirium!",
+          "tip_pt": "Com You can't just wake up from this one., Shards entre waves no Simulacrum permitem escolher Pure Emotions, Apex Predators ou Escalating Threats!"
+        },
+        {
+          "stage": "Árvore Full (31 pts)",
+          "boss_name": "Simulacrum Transformado & 3-Notable Megalomaniac",
+          "how_to_find": "Feche You thought you were free? (25% chance de transformar Simulacrum extra ao atingir 100% Deliriousness) e Is this about me... or you? (10% Megalomaniac com 3 notables).",
+          "tip_pt": "Simulacrums completos vendem instantaneamente por ~9–10 Div na Currency Exchange."
+        }
+      ],
+      "atlas_main_tree": [
+        {
+          "node_name": "The Journey Ahead + Eons of Escalation",
+          "priority": "Obrigatório",
+          "effect_pt": "+10% Pack Size (The Journey Ahead) + +75% Rare Monsters e Rare duplicado (Eons of Escalation) — cada monstro morto na névoa enche os Reward Tiers muito mais rápido."
+        },
+        {
+          "node_name": "Adaptive Biology + Mutating Monsters",
+          "priority": "Obrigatório",
+          "effect_pt": "Monstros Raros com mais modificadores (e que sempre manifestam Delirium Demons com These demons are all your own...) multiplicam drops de Emotions e Splinters."
+        },
+        {
+          "node_name": "Divine Power + Matriarch's Power + Patriarch's Power",
+          "priority": "Obrigatório",
+          "effect_pt": "Liberam Delirium Tablets Raros (4 mods) e escalam o efeito dos Tablets (+5%/Tablet) e do Waystone (+3%/Tablet)."
+        },
+        {
+          "node_name": "Masters of the Atlas: Doryani / Hilda",
+          "priority": "Recomendado",
+          "effect_pt": "Doryani: Stitch the Flesh (+1 Revival — salva runs pesadas!), Improved Calibration (+25% more Pack Size/Mods) e Disengaged Safeties (Irradiated Lv 80+). Hilda: Patient Battue (Raros viram Map Bosses = mais Uniques para dropar Potent Liquid Emotions!)."
+        }
+      ],
+      "atlas_mechanic_tree": [
+        {
+          "points_tier": "Fase 1 (Início)",
+          "node_name": "Recurring Nightmares + The mirrors... the mirrors! + Come on! Face me!",
+          "effect_pt": "Recurring Nightmares (Keystone): escolha '+30% Deliriousness' (se sua build der melt) ou '+4 mapas extras de névoa'. The mirrors... (+50% Fracturing Mirrors). Come on! Face me! pausa o timer do Mirror por 10s a cada Unique morto!"
+        },
+        {
+          "points_tier": "Fase 2 (Core)",
+          "node_name": "I know your childhood fears... + You can't scare me anymore! + These demons are all your own...",
+          "effect_pt": "I know your childhood fears... dá +25% Liquid Emotions e 20% de chance de Ancient Liquid Emotions! You can't scare me anymore! dá 5% de chance de Uniques na névoa droparem Potent Liquid Melancholy/Ferocity/Contempt! These demons garante Delirium Demons em todo Raro."
+        },
+        {
+          "points_tier": "Fase 3 (Endgame)",
+          "node_name": "You can't just wake up from this one. + Is that the best you've got?! + I see your true nature now!",
+          "effect_pt": "Névoa dissipa 30% mais devagar + Shards selecionáveis entre waves no Simulacrum (Pure Emotions / Apex Predators / Escalating Threats); +50% Escalation Shards; Shards podem adicionar Boss extra ou Grand Mirror garantido!"
+        },
+        {
+          "points_tier": "Fase 4 (Max)",
+          "node_name": "Is this about me... or you? + Are you sure you want to do that? + You thought you were free?",
+          "effect_pt": "Is this about me... libera Simulacrum Splinters em Lv 75+ e dá 10% de Megalomaniac com 3 NOTABLES! Are you sure... dá Mirror em Grand Mirrors + 20% multi-seleção no Simulacrum; You thought... dá 25% de Simulacrum extra em 100% Delirious."
+        }
+      ],
+      "tablets_guide": {
+        "tablet_type": "Delirium Precursor Tablet (Raro 4-mods via Divine Power)",
+        "quantity_needed": "3 Tablets no Map Device (1–2 Delirium + 1–2 Breach/Abyss)",
+        "prefix_mods": [
+          "Delirium Encounters in your Maps fill Reward Progress faster",
+          "Increased Stack Size of Simulacrum Splinters found",
+          "Increased Quantity / Pack Size in your Maps"
+        ],
+        "suffix_mods": [
+          "Increased chance for Delirium Monsters to drop higher-tier Liquid Emotions",
+          "Delirium Fog dissipates slower / Additional Fracturing Mirrors",
+          "Increased chance to encounter Unique Delirium Bosses (Kosis / Omniphobia)"
+        ],
+        "avoid_mods": [
+          "Increased Delirium Difficulty acima do DPS da sua build (derruba velocidade e Div/h)"
+        ],
+        "buying_tip_pt": "Combine 1–2 Delirium Tablets Raros com 1–2 Breach ou Abyss Tablets no Map Device para encher os Reward Tiers em tempo recorde. Com Hilda: Patient Battue + Come on! Face me! + You can't scare me anymore!, cada Map Boss extra no mapa pausa o Mirror em 10s e rola chance de Potent Liquid Ferocity (~2.5 Div)!"
+      },
+      "tower_setup": {
+        "overlap_target": "Map Device: 3 Tablets (Delirium + Breach/Abyss) em mapas lineares longos ou Grand Mirrors",
+        "ideal_biomes": [
+          "Mapas longos e lineares (Sandspit, Creek, Canyon, Savannah, Steppe) para maximizar distância a partir do Mirror",
+          "Mapas com muitos Uniques/Beasts (sinergia direta com You can't scare me anymore! para Potent Liquid Ferocity)"
+        ],
+        "positioning_steps_pt": [
+          "Decida seu modo: (A) Mirror of Delirium em mapas NÃO instilados (com Come on! Face me! pausando o timer a cada Unique), OU (B) Mapas instilados com Liquid Emotions (Delirious estático).",
+          "Com There's nowhere to hide... e Recurring Nightmares, use Grand Mirrors e áreas ao redor de Simulacrums para manter múltiplos mapas seguidos na névoa.",
+          "Ative Hilda: Patient Battue se sua build der burst em bosses — cada Raro transformado em Map Boss pausa o Mirror e pode dropar Potent Liquid Emotions!"
+        ],
+        "pro_tip_pt": "SEMPRE passe por cima dos Fracturing Mirrors e Shards no chão dentro da névoa — eles disparam waves extras e Bosses que enchem os Reward Tiers e multiplicam Simulacrum Splinters!"
+      },
+      "waystone_t15_t16": {
+        "recommended_tier": "T15/T16 6-Mod (NÃO instilar se for usar Delirium Mirror; instilar se for rodar Delirious estático)",
+        "craft_steps_pt": [
+          "1. Modo Mirror: crafte Waystone T15 de 6 mods com Pack Size + Rare Monsters e NÃO aplique Liquid Emotions (para o Mirror of Delirium aparecer no mapa!).",
+          "2. Modo Delirious Estático: instile com Liquid Emotions antes de corromper para rodar Delirium permanente sem timer (ótimo em combo com Abyss)."
+        ],
+        "distilled_anoint": "Sem anoint para Mirror of Delirium; 3x Liquid Emotions para modo Delirious estático",
+        "good_mods": [
+          "+% increased Pack Size (enche Reward Tiers rápido)",
+          "+% increased Rare Monsters",
+          "Additional Packs of Monsters"
+        ],
+        "deadly_mods": [
+          "Monsters have +% Elemental Resistances + Extra Life (somado ao damage reduction da névoa vira esponja)",
+          "Temporal Chains (derruba velocidade na névoa)",
+          "-Max Resistances + Critical Strike Multiplier"
+        ]
+      },
+      "valuable_drops": [
+        {
+          "item_name": "Simulacrum",
+          "poe_ninja_name": "Simulacrum",
+          "category": "Pinnacle Encounter (300 Splinters)",
+          "estimated_price_text": "~9.9 Div",
+          "action_pt": "Vender na hora",
+          "drop_source_pt": "300 Simulacrum Splinters (habilitados em Lv 75+ com Is this about me... or you?) — ou rode se fizer todas as waves sem morrer!"
+        },
+        {
+          "item_name": "Concentrated Liquid Isolation",
+          "poe_ninja_name": "Concentrated Liquid Isolation",
+          "category": "Liquid Emotion (Top Tier)",
+          "estimated_price_text": "~5.2 Div",
+          "action_pt": "Vender na hora",
+          "drop_source_pt": "Reward Tiers altos de Delirium T15+ e Simulacrum (Pure Emotions)."
+        },
+        {
+          "item_name": "Potent Liquid Ferocity",
+          "poe_ninja_name": "Potent Liquid Ferocity",
+          "category": "Potent Liquid Emotion (1.0)",
+          "estimated_price_text": "~2.5 Div",
+          "action_pt": "Vender na hora",
+          "drop_source_pt": "5% chance em Unique Beasts mortos dentro da névoa (nó You can't scare me anymore!)."
+        },
+        {
+          "item_name": "Concentrated Liquid Suffering",
+          "poe_ninja_name": "Concentrated Liquid Suffering",
+          "category": "Liquid Emotion (High Tier)",
+          "estimated_price_text": "~1.6 Div",
+          "action_pt": "Vender na hora",
+          "drop_source_pt": "Delirium T15+ (I know your childhood fears...) e Simulacrum."
+        },
+        {
+          "item_name": "Ancient Potent Liquid Contempt",
+          "poe_ninja_name": "Ancient Potent Liquid Contempt",
+          "category": "Ancient Potent Emotion (1.0)",
+          "estimated_price_text": "~0.81 Div",
+          "action_pt": "Vender na hora",
+          "drop_source_pt": "Unique Constructs na névoa + conversão Ancient de I know your childhood fears...."
+        },
+        {
+          "item_name": "Concentrated Liquid Fear",
+          "poe_ninja_name": "Concentrated Liquid Fear",
+          "category": "Liquid Emotion",
+          "estimated_price_text": "~0.53 Div",
+          "action_pt": "Vender na hora",
+          "drop_source_pt": "Delirium T15+ e Simulacrum."
+        },
+        {
+          "item_name": "Megalomaniac",
+          "poe_ninja_name": "Megalomaniac",
+          "category": "Unique Diamond Jewel (Jackpot)",
+          "estimated_price_text": "2–100+ Div",
+          "action_pt": "Guardar/Craftar",
+          "drop_source_pt": "Simulacrum (10% de chance de vir com 3 NOTABLES via Is this about me... or you?!)."
+        }
+      ],
+      "step_by_step_strategy": [
+        "Aloque os nós-chave da árvore 1.0 de Delirium: Recurring Nightmares, The mirrors... the mirrors!, Come on! Face me!, I know your childhood fears..., You can't scare me anymore! e Is this about me... or you?.",
+        "Equipe 1–2 Delirium Tablets Raros + 1–2 Breach/Abyss Tablets no Map Device em Waystones T15/T16 de 6 mods (SEM instilar se for usar Mirror).",
+        "Escolha mapas lineares longos (Sandspit, Creek, Savannah) ou mapas já afetados por névoa de Grand Mirrors.",
+        "Toque o Mirror logo na entrada e avance em linha reta sem voltar para lootear lixo; pise em TODOS os Fracturing Mirrors e Shards.",
+        "Derreta cada Unique/Boss no caminho — além de pausar o timer por 10s (Come on! Face me!), eles podem dropar Potent Liquid Ferocity (~2.5 Div)!",
+        "Colete todas as Liquid Emotions, Ancient Emotions e Simulacrum Splinters quando o contador encerrar.",
+        "A cada 300 Splinters, venda o Simulacrum (~9.9 Div líquido!) na Currency Exchange OU rode o Simulacrum escolhendo Pure Emotions nos Shards para caçar Concentrated Liquid Isolation e Megalomaniac 3-Notable."
+      ],
+      "quick_checklist": [
+        "NÃO instilar o Waystone se for usar Mirror of Delirium!",
+        "Árvore 1.0 de Delirium com I know your childhood fears... + You can't scare me anymore! + Is this about me... or you?",
+        "Build com mitigação contra Stun/Freeze (obrigatório na névoa densa e Simulacrum)",
+        "Checar preços de Simulacrum (~9.9 Div) e Liquid Emotions na Currency Exchange antes de rodar ou reforjar",
+        "Delirium Tablets Raros (4 mods) no Map Device"
+      ],
+      "calc_defaults": {
+        "maps_count": 10,
+        "tablet_cost_div": 1.8,
+        "waystone_cost_div": 1.2,
+        "expected_gross_div": 12.6,
+        "avg_minutes_per_map": 3.5
+      },
+      "has_temple_widget": false
+    },
+    {
+      "id": "breach",
+      "name": "Breach (Monastery, Hives, Genesis Tree & Vruun)",
+      "subtitle": "Unstable Breaches, Breach Hives (Ailith), Wombgifts, The Genesis Tree e Xesht",
+      "icon": "🖐️",
+      "accent_color": "#a855f7",
+      "category_tag": "A+ Tier • Hives, Genesis Tree & Speed Clear",
+      "base_div_per_hour": 15.5,
+      "div_per_hour_min": 9.5,
+      "div_per_hour_max": 24.0,
+      "budget_tier": "mid",
+      "budget_label": "Médio (Retorno líquido + Genesis Tree)",
+      "investment_per_10_maps_div": 2.2,
+      "build_profile": {
+        "clear_rating": 5,
+        "boss_rating": 4,
+        "tank_rating": 3,
+        "ideal_builds_pt": "Builds de clear em 360° veloz para estabilizar Unstable Breaches, limpar waves de Breach Hives junto à Ailith e derreter Vruun, Marshal of Xesht (ex.: Lightning Arrow Deadeye, Blade of Night Assassin, Herald Invoker, Spark Stormweaver)."
+      },
+      "why_profitable_pt": "Breach foi completamente modernizado no PoE 2 1.0! Além de Breachstones, Refined Catalysts (Refined Necrotic Catalyst ~1.2 Div) e Breachlord Sac (~5.9 Div), a nova árvore de Breach gira em torno de Unstable Breaches, Breach Hives (com Ailith), Wombgifts (Lavish para Currency / Ornate para Amulets) e pontos extras para The Genesis Tree (Currency Womb e Amulet Womb), mais Vruun dropando Lineage Supports e Xesht's Reliquary Key (~7.5 Div)!",
+      "unlock_bosses": [
+        {
+          "stage": "Hub (Monastery)",
+          "boss_name": "Mapas perto de Monastery of the Keepers",
+          "how_to_find": "No PoE 2 1.0, complete mapas próximos ao Monastery of the Keepers no Atlas para desbloquear os pontos iniciais da árvore de Breach (32 pts alocáveis).",
+          "tip_pt": "Comece alocando Shape the Chains (escolha +15% Pack Size ou +30% Rare Effectiveness) e Reality Wound (+10s extras antes do Unstable Breach colapsar)."
+        },
+        {
+          "stage": "Genesis Tree",
+          "boss_name": "Wombgifts & Vruun, Marshal of Xesht",
+          "how_to_find": "Aloque Breeding Program (selecione Lavish Wombgifts para Currency ou Ornate para Amulets), Growing Wealth (+5 pts Currency Womb) e Flesh Flower (devolver a cabeça de Vruun à Genesis Tree libera o Grasping Orchid!).",
+          "tip_pt": "Frantic Invasion dobra (+100%) a chance de Vruun spawnar nos Unstable Breaches."
+        },
+        {
+          "stage": "Pinnacle (+3 pts)",
+          "boss_name": "Xesht, We That Are One (Breach Pinnacle Boss)",
+          "how_to_find": "Insira uma Breachstone no Realmgate sendo o dono da área — cada derrota do Breach Pinnacle Boss garante +3 pontos na árvore de Breach!",
+          "tip_pt": "Xesht dropa Xesht's Reliquary Key (~7.5 Div) e Hand of Wisdom and Action."
+        },
+        {
+          "stage": "Árvore Full (32 pts)",
+          "boss_name": "Breach Hives + Strongholds + Lineage Supports",
+          "how_to_find": "Feche Swelling Hives (+1 wave Hiveborn), Reactive Hiveseeding (10% adicionar Hive em mapa vizinho), Study the Chains (+50% Lineage Supports em Vruun) e Diverse Control (+2 pts por Womb na Genesis Tree).",
+          "tip_pt": "Use Tear Open the Rift ao revelar Breach Strongholds para injetar modificadores extras nos mapas revelados."
+        }
+      ],
+      "atlas_main_tree": [
+        {
+          "node_name": "The Journey Ahead (Keystone: +10% Pack Size)",
+          "priority": "Obrigatório",
+          "effect_pt": "Escala diretamente o número de monstros dentro de Unstable Breaches e Breach Hives."
+        },
+        {
+          "node_name": "Eons of Escalation + Adaptive Biology",
+          "priority": "Obrigatório",
+          "effect_pt": "+75% Rare Monsters, +1 max mod em Raros e +10% Rarity nos monstros de Breach quando usar Breach Tablets."
+        },
+        {
+          "node_name": "Divine Power + Matriarch's Power + Patriarch's Power",
+          "priority": "Obrigatório",
+          "effect_pt": "Liberam Breach Tablets Raros (4 mods) e multiplicam Explicit Mods dos Tablets e do Waystone (que também escalam o nível dos Wombgifts via Moment of Risk!)."
+        },
+        {
+          "node_name": "Masters of the Atlas: Hilda / Jado",
+          "priority": "Recomendado",
+          "effect_pt": "Hilda: Breeding Season (+15% Rares, +25% Rare Mods) + Ancient Inscriptions (+8% Tablet effect por tipo). Jado: Untold Histories (+35% Lineage Supports — sinergia direta com Study the Chains no Vruun!)."
+        }
+      ],
+      "atlas_mechanic_tree": [
+        {
+          "points_tier": "Fase 1 (Início)",
+          "node_name": "Shape the Chains + Reality Wound + Moment of Risk",
+          "effect_pt": "Shape the Chains (Keystone): escolha '+15% Breach Pack Size' ou '+30% Effectiveness de Rare Breach Monsters'. Reality Wound dá +10s extras antes do Unstable Breach colapsar; Moment of Risk dá +5% chance/Explicit Mod de Wombgifts +1 nível e +2 Rares ao estabilizar."
+        },
+        {
+          "points_tier": "Fase 2 (Core)",
+          "node_name": "Breeding Program + Growing Wealth + Diverse Control",
+          "effect_pt": "Breeding Program (Keystone): +100% chance de dropar o Wombgift escolhido (recomendado: Lavish Wombgifts para Currency ou Ornate para Amulets). Growing Wealth (+5 pts Currency Womb) e Diverse Control (+2 pts em CADA Womb) turbinam sua Genesis Tree!"
+        },
+        {
+          "points_tier": "Fase 3 (Endgame)",
+          "node_name": "Frantic Invasion + Study the Chains + Flesh Flower",
+          "effect_pt": "Frantic Invasion dá +100% chance de encontrar Vruun, Marshal of Xesht em Unstable Breaches; Study the Chains dá +50% chance de Vruun dropar Lineage Supports; Flesh Flower libera o Grasping Orchid na Genesis Tree ao entregar a cabeça de Vruun."
+        },
+        {
+          "points_tier": "Fase 4 (Max)",
+          "node_name": "Swelling Hives + Provoke the Swarm + Reactive Hiveseeding + Sole Purpose",
+          "effect_pt": "Swelling Hives adiciona +1 wave de Hiveborn nos Breach Hives; Provoke the Swarm + Sole Purpose potencializam as skills da Ailith nos Hives; Reactive Hiveseeding tem 10% de chance de espalhar um Hive para mapa vizinho. Opcional: Exquisite Design (+5 pts Amulet Womb)."
+        }
+      ],
+      "tablets_guide": {
+        "tablet_type": "Breach Precursor Tablet (Raro 4-mods via Divine Power)",
+        "quantity_needed": "3 Tablets no Map Device (2x Breach Raro + 1x Delirium/Irradiated)",
+        "prefix_mods": [
+          "Breaches in your Maps have increased Monster Density",
+          "Increased Quantity / Rarity of Items found in your Maps",
+          "Area contains an additional Breach"
+        ],
+        "suffix_mods": [
+          "Increased Quantity of Breach Splinters dropped by Breach Monsters",
+          "Breaches contain additional Clasped Hands / Rare Monsters",
+          "Increased chance to encounter Vruun, Marshal of Xesht / Breach Hives"
+        ],
+        "avoid_mods": [
+          "Tablets mágicos (dê upgrade para Raro via Divine Power)",
+          "Mods sem Monster Density ou Quantity"
+        ],
+        "buying_tip_pt": "Combine 2 Breach Tablets Raros (Density + Splinters/Rare Monsters) com 1 Delirium ou Irradiated Tablet no Map Device. Lembre-se que Moment of Risk escala o nível dos Wombgifts por Explicit Mod do mapa — sempre rode Waystones de 6 mods!"
+      },
+      "tower_setup": {
+        "overlap_target": "Map Device: 2x Breach Raro + 1x Delirium (Waystone 6 mods) + Cadeia de Breach Hives",
+        "ideal_biomes": [
+          "Mapas SUPER ABERTOS são obrigatórios: Savannah, Sandspit, Steppe, Rustbowl, Blooming Field",
+          "NUNCA rode Breach em corredores estreitos (Mire, Crypt, Augury, Vaal Factory)"
+        ],
+        "positioning_steps_pt": [
+          "Use Precursor Towers para revelar rotas de mapas abertos e localizar Breach Strongholds no Atlas.",
+          "Com Disengaged Safeties (Doryani) ou Irradiated Tablet, garanta Area Level 80–82 para melhores Wombgifts, Breach Rings ilvl 82+ e Refined Catalysts.",
+          "Sempre que Reactive Hiveseeding spawnar um Breach Hive em mapa vizinho, rode-o com Swelling Hives + Provoke the Swarm ativos.",
+          "Gaste seus Wombgifts (Lavish/Ornate) regularmente na The Genesis Tree com os pontos extras de Growing Wealth + Diverse Control."
+        ],
+        "pro_tip_pt": "Estabilize SEMPRE os Unstable Breaches (Reality Wound te dá +10s extras!) — além dos 2 Raros extras de Moment of Risk, é lá que Vruun aparece com +100% chance (Frantic Invasion) dropando Lineage Supports e sua cabeça para o Grasping Orchid!"
+      },
+      "waystone_t15_t16": {
+        "recommended_tier": "T15 6-Mod (Area Lv 80+ com Disengaged Safeties) ou T16 Corrupted",
+        "craft_steps_pt": [
+          "1. Role Waystones T15 até EXATAMENTE 6 mods (libera 3 slots de Tablet + dá +30% chance de Wombgift +1 nível via Moment of Risk!).",
+          "2. Priorize Pack Size, Rare Monsters e Item Quantity/Rarity.",
+          "3. Guarde T16 corrompidos para Savannah/Sandspit e Breach Hives."
+        ],
+        "distilled_anoint": "3x Liquid Emotions (Pack Size / Rare Monsters) em mapas abertos premium",
+        "good_mods": [
+          "+% increased Pack Size & Monster Density",
+          "+% increased Rare Monsters",
+          "+% increased Item Quantity & Rarity"
+        ],
+        "deadly_mods": [
+          "Stun Threshold reduced / Freeze buildup (tomar stun no meio do Breach ou Hive = morte)",
+          "Temporal Chains (reduz monstros mortos antes de estabilizar o Breach)",
+          "Extra Chaos Damage + Crit Multiplier"
+        ]
+      },
+      "valuable_drops": [
+        {
+          "item_name": "Xesht's Reliquary Key",
+          "poe_ninja_name": "Xesht's Reliquary Key",
+          "category": "Pinnacle Reliquary Key",
+          "estimated_price_text": "~7.5 Div",
+          "action_pt": "Vender na hora",
+          "drop_source_pt": "Xesht, We That Are One / encontros endgame de Breach."
+        },
+        {
+          "item_name": "Breachlord Sac",
+          "poe_ninja_name": "Breachlord Sac",
+          "category": "Breach Endgame Fragment",
+          "estimated_price_text": "~5.9 Div",
+          "action_pt": "Vender na hora",
+          "drop_source_pt": "Breach Hives / Vruun / Breach Strongholds."
+        },
+        {
+          "item_name": "Refined Necrotic Catalyst",
+          "poe_ninja_name": "Refined Necrotic Catalyst",
+          "category": "Refined Catalyst (1.0)",
+          "estimated_price_text": "~1.17 Div",
+          "action_pt": "Vender na hora",
+          "drop_source_pt": "Unstable Breaches, Breach Hives e The Genesis Tree."
+        },
+        {
+          "item_name": "Breachstone",
+          "poe_ninja_name": "Breachstone",
+          "category": "Pinnacle Boss Key",
+          "estimated_price_text": "~0.97 Div",
+          "action_pt": "Usar no Farm",
+          "drop_source_pt": "Breach Splinters em Unstable Breaches e Clasped Hands (cada kill de Xesht dá +3 pts!)."
+        },
+        {
+          "item_name": "Reaver Catalyst",
+          "poe_ninja_name": "Reaver Catalyst",
+          "category": "Breach Catalyst",
+          "estimated_price_text": "~0.31 Div",
+          "action_pt": "Vender na hora",
+          "drop_source_pt": "Breach Monsters e Clasped Hands (venda em bulk na Exchange)."
+        },
+        {
+          "item_name": "Essence of the Breach",
+          "poe_ninja_name": "Essence of the Breach",
+          "category": "Corrupted Breach Essence",
+          "estimated_price_text": "~0.14 Div",
+          "action_pt": "Vender na hora",
+          "drop_source_pt": "Essences perto de Breaches/Hives (com Essence Transference alocado)."
+        }
+      ],
+      "step_by_step_strategy": [
+        "Aloque a base 1.0 de Breach: Shape the Chains (+15% Pack Size), Reality Wound (+10s), Breeding Program (Lavish Wombgifts), Moment of Risk, Growing Wealth + Diverse Control e Frantic Invasion.",
+        "Equipe 2 Breach Tablets Raros + 1 Delirium ou Irradiated Tablet no Map Device em Waystones T15/T16 de 6 mods.",
+        "Escolha EXCLUSIVAMENTE mapas de layout aberto (Savannah, Sandspit, Steppe, Rustbowl) e Breach Hives revelados no Atlas.",
+        "Limpe em espiral abrindo Clasped Hands e estabilizando cada Unstable Breach para spawnar os 2 Raros extras e Vruun, Marshal of Xesht.",
+        "Nos Breach Hives, use as skills ampliadas da Ailith (Provoke the Swarm + Sole Purpose) para derreter as waves extras de Swelling Hives.",
+        "Retorne regularmente à The Genesis Tree para cultivar seus Lavish/Ornate Wombgifts com os pontos extras de Growing Wealth e Diverse Control (e entregue a cabeça de Vruun para liberar o Grasping Orchid!).",
+        "Liquide Breachlord Sacs, Refined Catalysts, Breachstones e Reliquary Keys na Currency Exchange."
+      ],
+      "quick_checklist": [
+        "Layout do mapa ABERTO (Savannah, Steppe, Sandspit) — nunca gaste Breach Tablet em corredor!",
+        "Árvore 1.0 de Breach com Shape the Chains + Reality Wound + Breeding Program (Lavish) + Frantic Invasion",
+        "Growing Wealth + Diverse Control alocados para turbinar a The Genesis Tree",
+        "Waystone 6 mods (libera 3 Tablets + escala nível dos Wombgifts em Moment of Risk)",
+        "Sem Temporal Chains ou redução de Stun Threshold no mapa"
+      ],
+      "calc_defaults": {
+        "maps_count": 10,
+        "tablet_cost_div": 1.3,
+        "waystone_cost_div": 0.9,
+        "expected_gross_div": 11.2,
+        "avg_minutes_per_map": 3.3
+      },
+      "has_temple_widget": false
+    },
+    {
+      "id": "boss_rush",
+      "name": "Citadels, Fortress & Boss Rush (Arbiters + Fracturing)",
+      "subtitle": "Precursor Fortress, Crisis Fragments (~2.9 Div), Origin Core, Fracturing Orbs e Masters",
+      "icon": "👑",
+      "accent_color": "#f97316",
+      "category_tag": "A+ Tier • Fragmentos ~2.9 Div & Sustain T15/T16",
+      "base_div_per_hour": 14.5,
+      "div_per_hour_min": 8.5,
+      "div_per_hour_max": 23.0,
+      "budget_tier": "mid",
+      "budget_label": "Médio (Foco em Velocidade + Single Target)",
+      "investment_per_10_maps_div": 1.5,
+      "build_profile": {
+        "clear_rating": 3,
+        "boss_rating": 5,
+        "tank_rating": 4,
+        "ideal_builds_pt": "Builds de altíssima velocidade de movimento + burst instantâneo em single-target para deletar Powerful Map Bosses, Citadel Bosses, Arbiter of Ash e Arbiter of Divinity em segundos (ex.: Blade of Night Assassin, Blink Stormweaver, Lightning Arrow/Snipe Deadeye, Minion Sniper, Hammer Titan)."
+      },
+      "why_profitable_pt": "No PoE 2 1.0 (Conquerors of Wraeclast), TODOS os 3 Crisis Fragments estão em ~2.8–2.9 Div CADA, Origin Core (Arbiter of Divinity) em ~2.1 Div, Fracturing Orb (Cleansed Areas via Healing the Land) em ~2.9 Div e The Arbiter's Reliquary Key em ~11.1 Div! Além disso, o Master Doryani (Head of the Snake) agora dá 5% de chance de cada Powerful Map Boss REVELAR UMA CITADEL PRÓXIMA!",
+      "unlock_bosses": [
+        {
+          "stage": "Map Bosses (Lv 79–80)",
+          "boss_name": "Powerful Map Bosses (6+ Mods)",
+          "how_to_find": "Mate um Map Boss em Area Lv 79+ (6+ mods) e depois em Area Lv 80+ (6+ mods) sendo o Map Owner para ganhar Map Boss Skill Points e liberar Overseer Tablets (Eons of Domination).",
+          "tip_pt": "Ative Hilda: Mighty Prey (25% upgrade para Powerful Map Boss) e Doryani: Disengaged Safeties (Irradiated +1 Lv grátis)."
+        },
+        {
+          "stage": "Anomaly & Citadels",
+          "boss_name": "Anomaly Boss & Citadel Boss (Lv 79+, 6+ Mods)",
+          "how_to_find": "Derrote um Anomaly Map Boss (revele rápido com Jado: Unforeseen Threats) e um Citadel Boss (revele rápido com Doryani: Head of the Snake — 5% por Powerful Map Boss!) em mapas Lv 79+ com 6+ mods.",
+          "tip_pt": "Nas Citadels, use Doryani: Improved Calibration (+25% more Sufixos) + Waystone de 500%+ Waystone Drop Chance para multiplicar os Crisis Fragments!"
+        },
+        {
+          "stage": "Arbiter of Ash",
+          "boss_name": "The Arbiter of Ash (Burning Monolith)",
+          "how_to_find": "Complete o Precursor Fortress / Enigma Chambers ou junte os 3 Crisis Fragments (Iron, Copper, Stone Citadel) para enfrentar The Arbiter of Ash — cada vitória sobre um Arbiter concede +3 pontos na Core Atlas Tree!",
+          "tip_pt": "Complete também a quest Pinnacle of Flame para fechar os pontos de Map Boss."
+        },
+        {
+          "stage": "Arbiter of Divinity",
+          "boss_name": "The Arbiter of Divinity (Origin Tower)",
+          "how_to_find": "Use um Origin Core (~2.1 Div) no topo do Precursor Fortress (Origin Tower) para enfrentar o boss supremo do Atlas 1.0 e completar automaticamente seções restantes da Fortress.",
+          "tip_pt": "Combine com Jado: Untold Histories (+50% Lineage Supports em Pinnacle Bosses) ou Doryani: Head of the Snake (+25% Unique extra, mas sem revive!)."
+        }
+      ],
+      "atlas_main_tree": [
+        {
+          "node_name": "Eons of Domination + Eons of Contamination",
+          "priority": "Obrigatório",
+          "effect_pt": "Eons of Domination libera drop de Overseer Precursor Tablets em Powerful Map Bosses (+20% Boss Rarity, +10% Waystones); Eons of Contamination libera Irradiated Tablets (+10% Waystones)."
+        },
+        {
+          "node_name": "Divine Power + Environment of the Exceptional",
+          "priority": "Obrigatório",
+          "effect_pt": "Liberam Tablets Raros (+1 Max Mod), 8% de chance de não consumir uso de Tablet, +15% Waystones de Map Bosses e +15% chance de Anomaly Bosses droparem um Lineage Support extra!"
+        },
+        {
+          "node_name": "Matriarch's Power + Patriarch's Power",
+          "priority": "Obrigatório",
+          "effect_pt": "+15% Boss Item Quantity, +5% efeito de Tablets/Tablet, +3% efeito de Waystone/Tablet e +20% Exceptional Items em Uniques."
+        },
+        {
+          "node_name": "Spires of the Precursors + Precursor Influence",
+          "priority": "Recomendado",
+          "effect_pt": "+33% raio de revelação de Precursor Towers, completar Towers adiciona 3 Ancient Modifiers em mapas vizinhos e Precursor Influence dá 50% de chance de espalhar Ancient Modifiers (+1 pt Core Atlas por nova área!)."
+        },
+        {
+          "node_name": "Healing the Land + Overlord's Influence / Domain",
+          "priority": "Recomendado",
+          "effect_pt": "Healing the Land faz Cleansed Monsters droparem Fracturing Orbs (~2.9 Div!); Overlord's Influence e Overlord's Domain adicionam conteúdo garantido em áreas com Powerful Map Bosses."
+        }
+      ],
+      "atlas_mechanic_tree": [
+        {
+          "points_tier": "Fase 1 (Início)",
+          "node_name": "Hilda T1: Mighty Prey + Doryani T1: Stitch the Flesh",
+          "effect_pt": "Nos Masters of the Atlas (trocáveis grátis!): Mighty Prey dá 25% de chance de transformar Map Bosses em Powerful Map Bosses; Stitch the Flesh dá +1 Revival (até 6) para nunca perder Citadels."
+        },
+        {
+          "points_tier": "Fase 2 (Core)",
+          "node_name": "Doryani T2: Improved Calibration + Disengaged Safeties",
+          "effect_pt": "Improved Calibration (o 'novo' Unstable Energies do 1.0!) dá 25% MORE effect nos Prefixos ou Sufixos do Waystone — dispara Waystone Drop Chance nas Citadels! Disengaged Safeties mantém tudo Irradiated (+1 Lv)."
+        },
+        {
+          "points_tier": "Fase 3 (Endgame)",
+          "node_name": "Doryani T4: Head of the Snake + Jado T2: Unforeseen Threats",
+          "effect_pt": "Head of the Snake dá 5% de chance de CADA Powerful Map Boss derrotado REVELAR UMA CITADEL PRÓXIMA (+25% Unique extra em Pinnacles, atenção: remove revive em Pinnacle!). Unforeseen Threats revela Anomaly Maps (5%)."
+        },
+        {
+          "points_tier": "Fase 4 (Max)",
+          "node_name": "Jado T4: Untold Histories + Hilda T4: Patient Battue / Claimed Territories",
+          "effect_pt": "Untold Histories aumenta +35% Lineage Supports globais (+50% em Pinnacle Bosses!). Patient Battue transforma Raros em Map Bosses extras; Claimed Territories dobra Overlord's Influence e Domain (45%)."
+        }
+      ],
+      "tablets_guide": {
+        "tablet_type": "Overseer Precursor Tablet (Raro 4-mods via Divine Power) + Irradiated",
+        "quantity_needed": "3 Overseer Tablets no Map Device (Waystone 6+ mods)",
+        "prefix_mods": [
+          "Increased Quantity of Waystones found in your Maps (REI PARA CITADELS!)",
+          "Map Bosses drop increased Quantity of Items",
+          "Map Bosses drop increased Rarity of Items"
+        ],
+        "suffix_mods": [
+          "Map Bosses have increased chance to drop Precursor Tablets",
+          "Map Bosses drop additional Currency Items",
+          "Map Bosses are accompanied by additional Rare Guards"
+        ],
+        "avoid_mods": [
+          "Entrar em uma Citadel sem Tablets de +Waystone Quantity!"
+        ],
+        "buying_tip_pt": "Reserve seus 3 melhores Overseer Tablets com o MAIOR '% increased Waystones found' EXCLUSIVAMENTE para quando abrir uma Iron, Copper ou Stone Citadel — o número de Crisis Fragments (~2.9 Div cada!) escala diretamente com a porcentagem total de Waystone Drop Chance do mapa!"
+      },
+      "tower_setup": {
+        "overlap_target": "Rota rápida de Precursor Towers + Powerful Map Bosses (Head of the Snake revelando Citadels!)",
+        "ideal_biomes": [
+          "Avance longe do centro do Atlas (Citadels nascem afastadas do ponto inicial)",
+          "Cleansed Areas no caminho (Healing the Land + Doryani: Volatile Connection = Fracturing Orbs ~2.9 Div!)"
+        ],
+        "positioning_steps_pt": [
+          "Ative nos Masters: Hilda (Mighty Prey) ou Doryani (Improved Calibration + Disengaged Safeties + Head of the Snake) + Jado (Unforeseen Threats).",
+          "Corra Precursor Towers no caminho (Spires of the Precursors amplia +33% o raio de visão e injeta 3 Ancient Modifiers em mapas próximos).",
+          "Nos travel maps, faça Boss Rush puro: corra direto ao Powerful Map Boss (chance de revelar Citadel via Head of the Snake!), pegue Overseer Tablets/Waystones T15 e saia em < 60s.",
+          "Ao avistar uma Iron/Copper/Stone Citadel, troque para seu Waystone T15/T16 de 500%+ Waystone Drop Chance + 3 Overseer Tablets de +Waystone Quantity (e lembre de desligar Head of the Snake se quiser manter revives no Arbiter!)."
+        ],
+        "pro_tip_pt": "Se ativar Doryani: Volatile Connection (15% áreas Cleansed/Corrupted) junto com Healing the Land na Core Tree, você soma Fracturing Orbs (~2.9 Div cada) ao seu lucro fixo de Crisis Fragments!"
+      },
+      "waystone_t15_t16": {
+        "recommended_tier": "Travel Maps: T15 rápido; Citadels: T15/T16 de 500%–700%+ Waystone Drop Chance!",
+        "craft_steps_pt": [
+          "1. Nos travel maps (Boss Rush): Waystones T15 de 4–6 mods fáceis sem gastar Emotions.",
+          "2. Para CITADELS (Iron/Copper/Stone): guarde Waystones T15/T16 com 6 mods pesados de Sufixos somando 400%+ de Waystone Drop Chance (com Doryani: Improved Calibration + Patriarch's Power passa de 600%+!).",
+          "3. Cheque mods mortais antes de entrar na Citadel — morrer lá desperdiça 2 a 4 Crisis Fragments (~6 a 11 Div!)."
+        ],
+        "distilled_anoint": "Nenhum nos travel maps; opcional Liquid Emotions de Rarity/Boss em Citadels se sua build der 1-shot seguro",
+        "good_mods": [
+          "+% increased Waystones found (Sufixos — escala Crisis Fragments nas Citadels!)",
+          "Mods que não reduzam seu DPS single-target"
+        ],
+        "deadly_mods": [
+          "Extra Damage + Crit + -Max Res em Citadels (Doryani, Jamanra e Geonor dão one-shot!)",
+          "Temporal Chains / Burning Ground em arena pequena de boss"
+        ]
+      },
+      "valuable_drops": [
+        {
+          "item_name": "The Arbiter's Reliquary Key",
+          "poe_ninja_name": "The Arbiter's Reliquary Key",
+          "category": "Pinnacle Reliquary Key",
+          "estimated_price_text": "~11.1 Div",
+          "action_pt": "Vender na hora",
+          "drop_source_pt": "The Arbiter of Ash / Arbiter of Divinity."
+        },
+        {
+          "item_name": "Weathered Crisis Fragment",
+          "poe_ninja_name": "Weathered Crisis Fragment",
+          "category": "Arbiter Pinnacle Fragment",
+          "estimated_price_text": "~2.92 Div",
+          "action_pt": "Vender na hora",
+          "drop_source_pt": "Stone Citadel (Doryani) — dropa 2–4 por Citadel com alta Waystone Chance!"
+        },
+        {
+          "item_name": "Faded Crisis Fragment",
+          "poe_ninja_name": "Faded Crisis Fragment",
+          "category": "Arbiter Pinnacle Fragment",
+          "estimated_price_text": "~2.86 Div",
+          "action_pt": "Vender na hora",
+          "drop_source_pt": "Copper Citadel (Jamanra) — liquidez instantânea na Exchange."
+        },
+        {
+          "item_name": "Fracturing Orb",
+          "poe_ninja_name": "Fracturing Orb",
+          "category": "Crafting Currency",
+          "estimated_price_text": "~2.86 Div",
+          "action_pt": "Vender na hora",
+          "drop_source_pt": "Cleansed Monsters (com Healing the Land na Core Tree + Volatile Connection)."
+        },
+        {
+          "item_name": "Ancient Crisis Fragment",
+          "poe_ninja_name": "Ancient Crisis Fragment",
+          "category": "Arbiter Pinnacle Fragment",
+          "estimated_price_text": "~2.80 Div",
+          "action_pt": "Vender na hora",
+          "drop_source_pt": "Iron Citadel (Count Geonor)."
+        },
+        {
+          "item_name": "Origin Core",
+          "poe_ninja_name": "Origin Core",
+          "category": "Arbiter of Divinity Key (1.0)",
+          "estimated_price_text": "~2.13 Div",
+          "action_pt": "Usar no Farm",
+          "drop_source_pt": "Precursor Fortress / Endgame Bosses — abre o Arbiter of Divinity na Origin Tower!"
+        }
+      ],
+      "step_by_step_strategy": [
+        "Aloque na Core Tree 1.0: Eons of Domination, Eons of Contamination, Divine Power, Environment of the Exceptional, Matriarch's Power, Patriarch's Power, Spires of the Precursors e Healing the Land.",
+        "Nos Masters of the Atlas, ative Doryani (Improved Calibration + Disengaged Safeties + Head of the Snake) e/ou Jado (Unforeseen Threats + Untold Histories).",
+        "Avance em linha reta para longe do centro do Atlas completando Precursor Towers para rasgar a Fog of War e aplicar Ancient Modifiers.",
+        "Nos mapas de conexão, ignore o trash e corra direto ao Powerful Map Boss (dropa Overseer Tablets, Waystones T15 e tem 5% de chance de revelar uma Citadel!).",
+        "Limpe Cleansed Areas rápidas no caminho para somar Fracturing Orbs (~2.9 Div cada) via Healing the Land.",
+        "Ao encontrar uma Iron, Copper ou Stone Citadel, coloque seu Waystone de 500%+ Waystone Drop Chance + 3 Overseer Tablets de +Waystone Quantity e mate o Citadel Boss para coletar 2–4 Crisis Fragments!",
+        "Venda Crisis Fragments e Fracturing Orbs na Currency Exchange (lucro garantido) ou junte o set/Origin Core para farmar o Arbiter of Ash e Arbiter of Divinity."
+      ],
+      "quick_checklist": [
+        "Core Tree 1.0 com Eons of Domination + Divine Power + Spires of the Precursors + Healing the Land",
+        "Masters configurados: Doryani (Improved Calibration + Disengaged Safeties + Head of the Snake)",
+        "Waystones T15/T16 de 500%+ Waystone Drop Chance reservados EXCLUSIVAMENTE para Citadels",
+        "Atenção: Head of the Snake desativa revives em Pinnacle Bosses (desmarque antes do Arbiter se quiser segurança!)",
+        "3 Overseer Tablets com +Waystone Quantity prontos para cada Citadel"
+      ],
+      "calc_defaults": {
+        "maps_count": 10,
+        "tablet_cost_div": 0.9,
+        "waystone_cost_div": 0.6,
+        "expected_gross_div": 9.2,
+        "avg_minutes_per_map": 2.8
+      },
+      "has_temple_widget": false
+    },
+    {
+      "id": "expedition",
+      "name": "Expedition (Grand Expeditions, Verisium & Perfect Flux)",
+      "subtitle": "Árvore 1.0 de 24 pts, Verisium Remnants, Perfect Flux (~27 Div!), Logbooks e Olroth",
+      "icon": "💣",
+      "accent_color": "#06b6d4",
+      "category_tag": "A Tier • Baixo Custo & Perfect Flux Jackpot",
+      "base_div_per_hour": 13.5,
+      "div_per_hour_min": 8.0,
+      "div_per_hour_max": 22.0,
+      "budget_tier": "low",
+      "budget_label": "Baixo Investimento (Starter / Zero Risco)",
+      "investment_per_10_maps_div": 0.9,
+      "build_profile": {
+        "clear_rating": 4,
+        "boss_rating": 4,
+        "tank_rating": 4,
+        "ideal_builds_pt": "Builds versáteis que NÃO sejam travadas por uma única imunidade de Remnant e com bom AoE contra Runic Monsters e Verisium Sentries (ex.: Minions, Invoker, Poison/Chaos, Spark, Grenade Mercenary, Druid)."
+      },
+      "why_profitable_pt": "Expedition é o farm de menor investimento inicial e altíssima consistência no PoE 2 1.0! Com a nova árvore de 24 pontos focada em Verisium Remnants, Grand Expeditions (+1 Area Level e até 3 mods via The Quest Continues), Liquid Verisium no Farrow (Feeling Lucky?) e o mega-jackpot Perfect Flux (~27.5 Divines na liga atual!), além de Olroth's Reliquary Key (~2.5 Div) e Logbooks, você lucra desde o primeiro mapa sem arriscar capital.",
+      "unlock_bosses": [
+        {
+          "stage": "Início (Expeditions)",
+          "boss_name": "Bosses de Expedition & Verisium Remnants",
+          "how_to_find": "No PoE 2 1.0, você ganha os pontos da árvore de Expedition (24 pts alocáveis) derrotando Expedition Bosses em Logbooks e Grand Expeditions!",
+          "tip_pt": "Comece alocando Steady Development (Keystone: +1 Explosive ou +1 Verisium Remnant) e Strategic Advantage (explosivos continuam com 50% mortos OU Runic Monsters com -20% Life)."
+        },
+        {
+          "stage": "Logbooks & Sown Seeds",
+          "boss_name": "Expedition Logbooks & Verisium Sentries",
+          "how_to_find": "Aloque Sown Seeds (+50% chance de Runic Monsters droparem Logbooks por Runic Modifier!) e Buried Ambition (adiciona Verisium Sentries às Expeditions).",
+          "tip_pt": "Use The Quest Continues para elevar Grand Expeditions em +1 Area Level e até 3 Modifiers."
+        },
+        {
+          "stage": "Boss (Olroth)",
+          "boss_name": "Olroth, Origin of the Fall & Fallen Knight",
+          "how_to_find": "Rode Logbooks (Knights of the Sun / ícone de crânio) e desbloqueie Face the Past (permite encontrar The Tomb of the Fallen Knight dentro de Expeditions!).",
+          "tip_pt": "Olroth dropa Olroth's Reliquary Key (~2.5 Div), Olroth's Resolve e Heroic Tragedy."
+        },
+        {
+          "stage": "Árvore Full (24 pts)",
+          "boss_name": "Stack de Runic Modifiers + Liquid Verisium",
+          "how_to_find": "Feche Double or Nothing (25% de adicionar Runic Modifier extra nos Verisium Remnants seguintes), Calculated Investment (+1% Quantity por Runic Mod ou 25% Power Rune) e Feeling Lucky? (Farrow vende Liquid Verisium!).",
+          "tip_pt": "Gaining Traction (+50% Monster Rarity por Remnant completo) transforma o último Verisium Remnant em chuva de loot."
+        }
+      ],
+      "atlas_main_tree": [
+        {
+          "node_name": "The Journey Ahead (Keystone: +10% Pack Size ou +15% Rarity)",
+          "priority": "Obrigatório",
+          "effect_pt": "Escala densidade e drops de Logbooks/Flux nas escavações de mapa."
+        },
+        {
+          "node_name": "Eons of Escalation + Divine Power",
+          "priority": "Obrigatório",
+          "effect_pt": "Libera Expedition Precursor Tablets Raros (4 mods) e adiciona +10% Rarity nos monstros de Expedition."
+        },
+        {
+          "node_name": "Matriarch's Power + Patriarch's Power",
+          "priority": "Recomendado",
+          "effect_pt": "Multiplicam o efeito dos seus Expedition Tablets (+5%/Tablet) e Explicit Mods do Waystone (+3%/Tablet)."
+        },
+        {
+          "node_name": "Masters of the Atlas: Doryani / Jado",
+          "priority": "Recomendado",
+          "effect_pt": "Doryani: Disengaged Safeties (Irradiated +1 Lv grátis para Logbooks de maior ilvl) + Improved Calibration. Jado: Partial Translations (0–40% mais efeito nos Expedition Tablets)."
+        }
+      ],
+      "atlas_mechanic_tree": [
+        {
+          "points_tier": "Fase 1 (Início)",
+          "node_name": "Steady Development + Strategic Advantage + Expanding Territory",
+          "effect_pt": "3 Keystones multi-escolha da árvore 1.0 de Expedition: Steady Development (+1 Explosive ou +1 Verisium Remnant), Strategic Advantage (explosivos avançam com 50% mortos ou Runics nascem com -20% Life) e Expanding Territory (+25% chance de Expedition ou +10% Verisium Remnant extra)."
+        },
+        {
+          "points_tier": "Fase 2 (Core)",
+          "node_name": "Sown Seeds + The Quest Continues + Buried Ambition",
+          "effect_pt": "Sown Seeds dá +50% chance de Runic Monsters droparem Expedition Logbooks por Runic Modifier! The Quest Continues dá até 3 Modifiers e +1 Area Level em Grand Expeditions; Buried Ambition libera Verisium Sentries."
+        },
+        {
+          "points_tier": "Fase 3 (Endgame)",
+          "node_name": "Double or Nothing + Calculated Investment",
+          "effect_pt": "Double or Nothing (Keystone): escolha '+25% chance de Verisium Remnants adicionarem +1 Runic Modifier extra aos próximos Remnants'. Calculated Investment (Keystone): escolha '+1% Item Quantity por Runic Modifier' ou '25% chance de Power Rune'!"
+        },
+        {
+          "points_tier": "Fase 4 (Max)",
+          "node_name": "Feeling Lucky? + Gaining Traction + Face the Past",
+          "effect_pt": "Feeling Lucky? faz o Farrow vender Liquid Verisium (para rerolar Remnants ruins!); Gaining Traction dá +50% Monster Rarity por Remnant completado na área; Face the Past libera The Tomb of the Fallen Knight nas Expeditions!"
+        }
+      ],
+      "tablets_guide": {
+        "tablet_type": "Expedition Precursor Tablet (Raro 4-mods via Divine Power)",
+        "quantity_needed": "3 Expedition Tablets no Map Device (Waystone 6+ mods)",
+        "prefix_mods": [
+          "Increased number of Runic Monster Markers in Expeditions (MOD #1)",
+          "Increased Quantity of Expedition Logbooks dropped by Runic Monsters",
+          "Increased Quantity of Artifacts / Explosive Radius"
+        ],
+        "suffix_mods": [
+          "Increased chance for Expeditions to be led by Dannig / Tujen",
+          "Increased Effect of Remnants in your Maps",
+          "Runic Monsters have a chance to be Duplicated"
+        ],
+        "avoid_mods": [
+          "Tablets sem Runic Monster Markers ou Logbook Quantity"
+        ],
+        "buying_tip_pt": "Expedition Tablets são super baratos! Compre com Runic Monster Markers + Logbook Quantity, dê upgrade para Raro (Divine Power) e rode 3 no Map Device para farmar Verisium, Flux e Logbooks ilvl 80+."
+      },
+      "tower_setup": {
+        "overlap_target": "Map Device: 3 Expedition Tablets (Waystone 6 mods) + Grand Expeditions / Logbooks no Dannig",
+        "ideal_biomes": [
+          "Mapas abertos para conectar facilmente Runic Monsters e Verisium Remnants sem obstáculos",
+          "Ocean / Island Areas (com Cultivate the Sea na árvore de Expedition para acumular bônus de outro Bioma!)"
+        ],
+        "positioning_steps_pt": [
+          "Em mapas: insira 3 Expedition Tablets Raros no Map Device + Doryani: Disengaged Safeties (+1 Area Level).",
+          "Sempre leia os textos AMARELOS dos Remnants antes de detonar para evitar Imunidade ao seu tipo de dano!",
+          "Ordem importa: detone PRIMEIRO os Remnants de '+Quantity/Logbooks' e Verisium Remnants (Double or Nothing + Gaining Traction acumulam Runic Mods e +50% Rarity para os Remnants seguintes!).",
+          "Nos Logbooks / Grand Expeditions: dê Alchemy/Exalt antes de abrir no Dannig e priorize Knights of the Sun (Olroth) e áreas com ícone de Boss."
+        ],
+        "pro_tip_pt": "Com Feeling Lucky? alocado, use Liquid Verisium no Farrow para rerolar Remnants mortais ou ruins nas Grand Expeditions — nunca desperdice uma Grand Expedition de +1 Area Level!"
+      },
+      "waystone_t15_t16": {
+        "recommended_tier": "T15 6-Mod (Area Lv 79–80+) com alta Quantity",
+        "craft_steps_pt": [
+          "1. Role Waystones T15 até 6 mods focando em '% increased Item Quantity' e '% increased Pack Size'.",
+          "2. Evite mods defensivos extremos nos monstros, pois os Runic Modifiers de Double or Nothing já buffam muito os monstros.",
+          "3. Nos Logbooks: use Alchemy/Exalt até 4–6 mods limpos."
+        ],
+        "distilled_anoint": "Opcional — Expedition já lucra muito sem gastar Liquid Emotions caras",
+        "good_mods": [
+          "+% increased Item Quantity (escala Logbooks e Artifacts)",
+          "+% increased Pack Size"
+        ],
+        "deadly_mods": [
+          "Remnants com 'Monsters are Immune to [seu tipo de dano]' (LEIA ANTES DE DETONAR!)",
+          "Remnants com 'Hits are Always Critical' + 'Overwhelm 100% Physical Reduction'",
+          "Monsters cull players below 20% Life"
+        ]
+      },
+      "valuable_drops": [
+        {
+          "item_name": "Perfect Flux",
+          "poe_ninja_name": "Perfect Flux",
+          "category": "Expedition Mega Jackpot (1.0)",
+          "estimated_price_text": "~27.5 Div",
+          "action_pt": "Vender na hora",
+          "drop_source_pt": "Grand Expeditions / Verisium Remnants endgame (altíssimo valor na liga atual!)."
+        },
+        {
+          "item_name": "Olroth's Reliquary Key",
+          "poe_ninja_name": "Olroth's Reliquary Key",
+          "category": "Pinnacle Reliquary Key",
+          "estimated_price_text": "~2.53 Div",
+          "action_pt": "Vender na hora",
+          "drop_source_pt": "Olroth, Origin of the Fall (Logbooks Knights of the Sun)."
+        },
+        {
+          "item_name": "Void Flux",
+          "poe_ninja_name": "Void Flux",
+          "category": "Expedition Flux",
+          "estimated_price_text": "~0.11 Div",
+          "action_pt": "Vender na hora",
+          "drop_source_pt": "Verisium Remnants e Verisium Sentries (Buried Ambition)."
+        },
+        {
+          "item_name": "Chilling Flux",
+          "poe_ninja_name": "Chilling Flux",
+          "category": "Expedition Flux",
+          "estimated_price_text": "~0.08 Div",
+          "action_pt": "Vender na hora",
+          "drop_source_pt": "Verisium Remnants e Grand Expeditions."
+        },
+        {
+          "item_name": "Expedition Logbook",
+          "poe_ninja_name": "Expedition Logbook",
+          "category": "Endgame Logbook",
+          "estimated_price_text": "~0.07 Div",
+          "action_pt": "Usar no Farm",
+          "drop_source_pt": "Runic Monsters em mapas (escala forte com Sown Seeds!)."
+        },
+        {
+          "item_name": "Olroth's Resolve",
+          "poe_ninja_name": "Olroth's Resolve",
+          "category": "Unique Life Flask",
+          "estimated_price_text": "3–12+ Div",
+          "action_pt": "Vender na hora",
+          "drop_source_pt": "Olroth, Origin of the Fall."
+        }
+      ],
+      "step_by_step_strategy": [
+        "Aloque a árvore 1.0 de Expedition (24 pts): Steady Development, Strategic Advantage, Sown Seeds, The Quest Continues, Double or Nothing, Calculated Investment (+1% Quantity/Mod), Feeling Lucky? e Gaining Traction.",
+        "Equipe 3 Expedition Tablets Raros (Runic Monster Markers + Logbook Quantity) no Map Device em Waystones T15 de alta Quantity.",
+        "Ao encontrar a Expedition, leia os textos AMARELOS de imunidade primeiro e encadeie as bombas começando pelos Remnants de +Quantity/Logbooks e Verisium Remnants.",
+        "Limpe os Runic Monsters e Verisium Sentries (Buried Ambition) coletando Logbooks, Verisium, Flux e Artifacts; entre em The Tomb of the Fallen Knight sempre que aparecer (Face the Past).",
+        "Gaste Verisium no Farrow para comprar Liquid Verisium (Feeling Lucky?) e rerolar Remnants ruins em Grand Expeditions.",
+        "Crafte seus Logbooks (Knights of the Sun / Black Scythe) com Alchemy/Exalt e rode no Dannig focando ícones de Boss (Olroth) e áreas subterrâneas.",
+        "Liquide Perfect Flux (~27.5 Div!), Olroth's Reliquary Keys, Artifacts e moedas de Tujen na Currency Exchange."
+      ],
+      "quick_checklist": [
+        "SEMPRE ler os Remnants em texto amarelo (evitar Immune ao seu dano!)",
+        "Árvore 1.0 de Expedition com Sown Seeds + The Quest Continues + Double or Nothing + Calculated Investment + Feeling Lucky?",
+        "Detonar Remnants de Quantity/Verisium PRIMEIRO na corrente de bombas (ativa Gaining Traction!)",
+        "Logbooks craftados com Alchemy/Exalt antes de abrir no Dannig",
+        "Trocar Verisium no Farrow e checar Dannig/Tujen ao final da sessão"
+      ],
+      "calc_defaults": {
+        "maps_count": 10,
+        "tablet_cost_div": 0.5,
+        "waystone_cost_div": 0.4,
+        "expected_gross_div": 9.5,
+        "avg_minutes_per_map": 3.8
+      },
+      "has_temple_widget": false
+    },
+    {
+      "id": "trials",
+      "name": "Trials (Sekhemas & Trial of Chaos — Thesis & Soul Cores)",
+      "subtitle": "Zero Atlas Setup! Guatelitzi's/Jiquani's Thesis (~75–84 Div!), Zarokh Key (~49 Div) e Soul Cores",
+      "icon": "⚖️",
+      "accent_color": "#ec4899",
+      "category_tag": "S Tier • Zero Atlas Setup & Mega Jackpots",
+      "base_div_per_hour": 16.0,
+      "div_per_hour_min": 9.0,
+      "div_per_hour_max": 30.0,
+      "budget_tier": "low",
+      "budget_label": "Baixo (Zero gasto em Atlas/Tablets!)",
+      "investment_per_10_maps_div": 1.2,
+      "build_profile": {
+        "clear_rating": 4,
+        "boss_rating": 5,
+        "tank_rating": 4,
+        "ideal_builds_pt": "Para Sekhemas: builds de alta velocidade de movimento, ranged/burst e alto Energy Shield (aumenta Honour máximo!). Para Trial of Chaos: builds tanky com alto DPS single-target para limpar 10 salas + Trialmaster sem morrer."
+      },
+      "why_profitable_pt": "Os Trials NÃO dependem da árvore do Atlas nem de Precursor Tablets — você pode farmar desde o dia 1 mantendo seu Atlas focado em outra mecânica! Na economia atual de Conquerors of Wraeclast (1.0), os itens top dos Trials explodiram em preço: Guatelitzi's Thesis (~84 Div!), Jiquani's Thesis (~75 Div!), Zarokh's Reliquary Key: Against the Darkness (~49 Div!), The Trialmaster's Reliquary Key (~12.6 Div) e Jiquani's Soul Core of Severing (~10.5 Div)!",
+      "unlock_bosses": [
+        {
+          "stage": "Setup Sekhemas",
+          "boss_name": "Altar de Relics (75% Honour Resistance)",
+          "how_to_find": "Antes de rodar Djinn Baryas comerciais (4 Floors, Area Lv 75–80), monte Relics somando 75% Honour Resistance + Maximum Honour + Merchant Choices + Quantity of Relics.",
+          "tip_pt": "75% Honour Resistance reduz em 4x a perda de Honour — transforma 4 andares em passeio!"
+        },
+        {
+          "stage": "Sekhemas Boss",
+          "boss_name": "Zarokh, the Temporal (4º Andar)",
+          "how_to_find": "Complete os 4 andares do Trial of the Sekhemas (Act 2 Waypoint) e derrote Zarokh para abrir baús Time-Lost/Royal e farmar Reliquary Keys e Unique Relics.",
+          "tip_pt": "Na fase das Ampulhetas, NÃO dê dodge roll (corra com Boon Hare Foot +40% Move Speed) pegando as mais distantes primeiro."
+        },
+        {
+          "stage": "Chaos 10 Salas",
+          "boss_name": "Trial of Chaos (Inscribed Ultimatum 10 Rooms)",
+          "how_to_find": "Rode Inscribed Ultimatums de 10 salas (Lv 75–80) no Temple of Chaos (Act 3) — recompensas de Soul Cores, Theses e Fates concentram-se nos bosses das salas 4, 7 e 10.",
+          "tip_pt": "Nunca morra nas salas 8–10, pois morrer perde todo o loot acumulado da run."
+        },
+        {
+          "stage": "Trialmaster",
+          "boss_name": "The Trialmaster (3 Fates)",
+          "how_to_find": "Junte os 3 Fates (Victorious, Deadly e Cowardly) dropados na sala 10 para abrir a porta do Trialmaster — dropa The Trialmaster's Reliquary Key (~12.6 Div) e The Adorned!",
+          "tip_pt": "Vender vagas de Carry de 4ª Ascendancy antes do boss final facilmente dobra seu Div/h!"
+        }
+      ],
+      "atlas_main_tree": [
+        {
+          "node_name": "Não utiliza árvore do Atlas 1.0!",
+          "priority": "Obrigatório",
+          "effect_pt": "Vantagem gigante: os Trials são 100% independentes da Core Tree (75 pts) e dos Masters of the Atlas. Você pode manter seu Atlas focado em Abyss/Ritual e farmar Trials quando quiser!"
+        },
+        {
+          "node_name": "Desert Adept / Desert Mastery (Opcional — apenas se farmar chaves próprias)",
+          "priority": "Recomendado",
+          "effect_pt": "Nó real da Core Tree 1.0: se quiser ser autossuficiente nos mapas de Deserto enquanto dropa suas chaves, Desert Adept fortalece áreas de Deserto. Na prática, comprar Baryas/Ultimatums em bulk é muito mais rápido."
+        }
+      ],
+      "atlas_mechanic_tree": [
+        {
+          "points_tier": "Fase 1 (Início)",
+          "node_name": "Relics: 75% Honour Resistance + Maximum Honour",
+          "effect_pt": "Setup obrigatório no Altar de Sekhemas: trave 75% Honour Resistance antes de iniciar runs de 4 andares."
+        },
+        {
+          "points_tier": "Fase 2 (Core)",
+          "node_name": "Relics: Merchant has additional Choices + Movement Speed",
+          "effect_pt": "Garante comprar os Boons Hare Foot (+40% Move Speed), +50% Damage e descontos no Merchant quase toda run."
+        },
+        {
+          "points_tier": "Fase 3 (Endgame)",
+          "node_name": "Relics: +% Quantity of Relics + The Desperate Alliance",
+          "effect_pt": "Empilhar '% increased Quantity of Relics' multiplica drops de Unique Relics e Zarokh's Reliquary Key (~49 Div!). Usar The Desperate Alliance garante Against the Darkness."
+        },
+        {
+          "points_tier": "Fase 4 (Max)",
+          "node_name": "Trial of Chaos: 10-Room Ultimatums + 3 Fates → Trialmaster",
+          "effect_pt": "Rode apenas Ultimatums de 10 salas (Lv 75–80) para farmar Soul Cores de alto valor, Guatelitzi's/Jiquani's Thesis (~75–84 Div!) e Fates do Trialmaster."
+        }
+      ],
+      "tablets_guide": {
+        "tablet_type": "Não usa Precursor Tablets — utiliza Relics (Sekhemas) / Inscribed Ultimatums & Fates (Chaos)",
+        "quantity_needed": "1 Djinn Barya (4 Floors) ou 1 Inscribed Ultimatum (10 Rooms) por run",
+        "prefix_mods": [
+          "Sekhemas Relic: +% to Honour Resistance (até fechar 75%)",
+          "Sekhemas Relic: +% increased Quantity of Relics dropped by Monsters (MOD DE LUCRO #1)",
+          "Sekhemas Relic: +% increased Maximum Honour"
+        ],
+        "suffix_mods": [
+          "Sekhemas Relic: Merchant has (2–3) additional Choices",
+          "Sekhemas Relic: +% increased Movement Speed",
+          "Sekhemas Relic: Bosses take increased Damage"
+        ],
+        "avoid_mods": [
+          "Sekhemas Afflictions mortais: 'You have no Energy Shield', '25% less Movement Speed', 'Monsters remove Honour on hit'",
+          "Chaos Debuffs mortais: 'Stalking Shade (Ruin)', 'Petrifying Statues', '-Max Resistances' acumulado"
+        ],
+        "buying_tip_pt": "Compre Djinn Baryas ilvl 78–80 ou Inscribed Ultimatums (10 salas) em bulk no trade — custam poucos Chaos/Exalteds e se pagam em 1 único Soul Core bom!"
+      },
+      "tower_setup": {
+        "overlap_target": "Entrada direta via Waypoint: Trial of the Sekhemas (Act 2) ou Temple of Chaos (Act 3)",
+        "ideal_biomes": [
+          "Sekhemas: priorize salas de Merchant (Boons), Sacred Water e baús Royal / Time-Lost no final",
+          "Chaos: priorize salas rápidas ('Slay all monsters', 'Survive') evitando escoltas lentas"
+        ],
+        "positioning_steps_pt": [
+          "SEKHEMAS: Monte o Altar com 75% Honour Res + Quantity of Relics. Nos andares 1–2, acumule Sacred Water para limpar a loja do Merchant (Hare Foot +50% Damage).",
+          "No 4º andar (Zarokh): corra nas ampulhetas sem dar dodge roll e abra TODOS os baús Time-Lost / Royal com suas chaves.",
+          "CHAOS: Insira Inscribed Ultimatum de 10 salas (Lv 75–80), escolha debuffs inofensivos para sua build e colete os Soul Cores/Theses/Fates das salas 4, 7 e 10.",
+          "Com os 3 Fates acumulados, derrote o Trialmaster buscando The Trialmaster's Reliquary Key (~12.6 Div) e The Adorned."
+        ],
+        "pro_tip_pt": "Serviço de Carry de 4ª Ascendancy: antes de entrar no último boss (Zarokh ou sala 10 do Chaos), você pode vender vagas de Carry no chat de trade — dobra seu Div/h com custo zero!"
+      },
+      "waystone_t15_t16": {
+        "recommended_tier": "Djinn Barya Lv 75–80 (4 Trials) ou Inscribed Ultimatum Lv 75–80 (10 Trials)",
+        "craft_steps_pt": [
+          "1. Não há crafting de Waystone — basta comprar Djinn Baryas (4 Floors, Lv 75–80) ou Inscribed Ultimatums (10 Rooms, Lv 75–80).",
+          "2. No Sekhemas, se tiver DPS muito alto, coloque a Unique Relic 'The Desperate Alliance' para forçar o drop garantido de Against the Darkness (a relíquia é consumida!)."
+        ],
+        "distilled_anoint": "Não utiliza Waystone (foco nos Boons do Merchant: Hare Foot +50% Damage + Desconto de 50%)",
+        "good_mods": [
+          "Sekhemas Boons: Hare Foot (+40% Move Speed), +50% Damage, 50% reduced Merchant prices, Reveal entire floor",
+          "Chaos: debuffs irrelevantes para sua defesa (ex.: reduzir Armour se você usa ES/Evasion)"
+        ],
+        "deadly_mods": [
+          "Sekhemas: 'Lose all Energy Shield' / '25% less Movement Speed' (mata você nas ampulhetas do Zarokh!)",
+          "Chaos: 'Petrifying Statues' + 'Stalking Shade (Ruin)' + 'Volatile Fiends' combinados"
+        ]
+      },
+      "valuable_drops": [
+        {
+          "item_name": "Guatelitzi's Thesis",
+          "poe_ninja_name": "Guatelitzi's Thesis",
+          "category": "Trial of Chaos Mega Jackpot",
+          "estimated_price_text": "~84 Div",
+          "action_pt": "Vender na hora",
+          "drop_source_pt": "Trial of Chaos endgame (recompensas de alto tier — altíssimo valor em 1.0!)."
+        },
+        {
+          "item_name": "Jiquani's Thesis",
+          "poe_ninja_name": "Jiquani's Thesis",
+          "category": "Trial of Chaos Mega Jackpot",
+          "estimated_price_text": "~75 Div",
+          "action_pt": "Vender na hora",
+          "drop_source_pt": "Trial of Chaos endgame."
+        },
+        {
+          "item_name": "Zarokh's Reliquary Key: Against the Darkness",
+          "poe_ninja_name": "Zarokh's Reliquary Key: Against the Darkness",
+          "category": "Sekhemas Mega Jackpot",
+          "estimated_price_text": "~49 Div",
+          "action_pt": "Vender na hora",
+          "drop_source_pt": "Zarokh, the Temporal (4º andar do Trial of the Sekhemas)."
+        },
+        {
+          "item_name": "The Trialmaster's Reliquary Key",
+          "poe_ninja_name": "The Trialmaster's Reliquary Key",
+          "category": "Pinnacle Reliquary Key",
+          "estimated_price_text": "~12.6 Div",
+          "action_pt": "Vender na hora",
+          "drop_source_pt": "The Trialmaster (após coletar os 3 Fates na sala 10)."
+        },
+        {
+          "item_name": "Jiquani's Soul Core of Severing",
+          "poe_ninja_name": "Jiquani's Soul Core of Severing",
+          "category": "Soul Core (Top Tier)",
+          "estimated_price_text": "~10.5 Div",
+          "action_pt": "Vender na hora",
+          "drop_source_pt": "Trial of Chaos (bosses das salas 4, 7 e 10)."
+        },
+        {
+          "item_name": "Quipolatl's Thesis",
+          "poe_ninja_name": "Quipolatl's Thesis",
+          "category": "Trial of Chaos Jackpot",
+          "estimated_price_text": "~9.8 Div",
+          "action_pt": "Vender na hora",
+          "drop_source_pt": "Trial of Chaos endgame."
+        },
+        {
+          "item_name": "Jiquani's Soul Core of Quaking",
+          "poe_ninja_name": "Jiquani's Soul Core of Quaking",
+          "category": "Soul Core (High Tier)",
+          "estimated_price_text": "~7.2 Div",
+          "action_pt": "Vender na hora",
+          "drop_source_pt": "Trial of Chaos (salas 4, 7 e 10)."
+        },
+        {
+          "item_name": "Opiloti's Soul Core of Assault",
+          "poe_ninja_name": "Opiloti's Soul Core of Assault",
+          "category": "Soul Core (High Tier)",
+          "estimated_price_text": "~6.5 Div",
+          "action_pt": "Vender na hora",
+          "drop_source_pt": "Trial of Chaos (salas 4, 7 e 10)."
+        },
+        {
+          "item_name": "Soul Core of Azcapa",
+          "poe_ninja_name": "Soul Core of Azcapa",
+          "category": "Soul Core",
+          "estimated_price_text": "~1.36 Div",
+          "action_pt": "Vender na hora",
+          "drop_source_pt": "Trial of Chaos (alta liquidez na Currency Exchange)."
+        }
+      ],
+      "step_by_step_strategy": [
+        "Escolha sua rota: Trial of Chaos (10 salas — retorno super constante em Soul Cores, Theses e Fates) ou Trial of the Sekhemas (4 andares — foco em Time-Lost Jewels, Relics e Zarokh's Reliquary Key).",
+        "No Sekhemas: trave 75% Honour Resistance no Altar de Relics e preencha o resto com '% Quantity of Relics', 'Merchant Choices' e Movement Speed.",
+        "Nos andares 1 e 2 do Sekhemas, priorize salas de Sacred Water e Merchant para garantir os Boons Hare Foot (+40% Move Speed) e +50% Damage.",
+        "No 4º andar, derrote Zarokh (correndo sem dodge roll nas ampulhetas) e abra todos os baús Time-Lost e Royal no cofre final.",
+        "No Trial of Chaos: rode Inscribed Ultimatums de 10 salas (Lv 75–80), evite debuffs mortais (Ruin / Petrifying Statues) e finalize as salas 4, 7 e 10.",
+        "Junte os 3 Fates (Victorious, Deadly, Cowardly) e mate o Trialmaster buscando The Trialmaster's Reliquary Key (~12.6 Div) e The Adorned.",
+        "Liquide Soul Cores, Theses e Reliquary Keys na Currency Exchange (e considere vender Carries de 4ª Ascendancy para multiplicar seu lucro!)."
+      ],
+      "quick_checklist": [
+        "Sekhemas: 75% Honour Resistance cravado no Altar de Relics antes de farmar",
+        "Estoque de Djinn Baryas (4 Floors, Lv 75–80) ou Inscribed Ultimatums (10 Rooms, Lv 75–80)",
+        "Filtro destacando Theses (Guatelitzi/Jiquani/Quipolatl), Soul Cores e Reliquary Keys",
+        "No Sekhemas: NUNCA pegar Afflictions de 'Lose Energy Shield' ou '-25% Move Speed'",
+        "No Chaos: acumular os 3 Fates para enfrentar o Trialmaster"
+      ],
+      "calc_defaults": {
+        "maps_count": 10,
+        "tablet_cost_div": 0.0,
+        "waystone_cost_div": 1.2,
+        "expected_gross_div": 19.2,
+        "avg_minutes_per_map": 6.5
+      },
+      "has_temple_widget": false
+    }
+  ]
+}

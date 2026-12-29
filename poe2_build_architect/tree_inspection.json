@@ -1,0 +1,6661 @@
+{
+  "schema_version": "1.0",
+  "verified_against": {
+    "pob2_lua_source": "C:\\Users\\glenn\\AppData\\Roaming\\Path of Building Community (PoE2)\\Classes\\PassiveTree.lua",
+    "tree_1_0": "C:\\Users\\glenn\\AppData\\Roaming\\Path of Building Community (PoE2)\\TreeData\\1_0\\tree.json",
+    "tree_0_5": "C:\\Users\\glenn\\AppData\\Roaming\\Path of Building Community (PoE2)\\TreeData\\0_5\\tree.json"
+  },
+  "benchmarks": {
+    "tree_1_0": {
+      "raw_file_bytes": 2770261,
+      "raw_file_mb": 2.64,
+      "python_json_load_ms": 44.16,
+      "python_project_and_graph_ms": 25.95,
+      "total_load_and_project_ms": 70.11,
+      "total_nodes": 5459,
+      "only_image_nodes": 436,
+      "renderable_nodes": 5023,
+      "total_groups": 2054,
+      "visual_edges_total": 5678,
+      "visual_edges_curved_arcs": 3026,
+      "visual_edges_straight_lines": 2652,
+      "missing_dangling_connection_ids": [
+        950,
+        10889,
+        16732,
+        24665,
+        26353,
+        28429,
+        35715,
+        50198,
+        51916,
+        53403,
+        54579,
+        63710
+      ],
+      "compact_canvas_payload": {
+        "serialization_and_gzip_ms": 32.13,
+        "geometry_only_raw_kb": 234.6,
+        "geometry_only_gzip_kb": 89.9,
+        "full_with_names_and_stats_raw_kb": 591.1,
+        "full_with_names_and_stats_gzip_kb": 160.6,
+        "recommended_compact_schema": {
+          "node_tuple": "[id, round(x), round(y), typeCode(0=Normal,1=Notable,2=Keystone,3=Socket,4=ClassStart,5=AscStart), ascIdx(0=Main), name, stats]",
+          "edge_tuple": "[u, v, connectionOrbit(0=straight_or_same_group_arc, nonzero=signed_arc_orbit)]"
+        }
+      }
+    },
+    "tree_0_5": {
+      "raw_file_bytes": 2209552,
+      "raw_file_mb": 2.11,
+      "python_json_load_ms": 31.01,
+      "python_project_and_graph_ms": 16.22,
+      "total_nodes": 4914,
+      "only_image_nodes": 368,
+      "renderable_nodes": 4546,
+      "total_groups": 1623,
+      "visual_edges_total": 5149
+    }
+  },
+  "coordinate_formula": {
+    "exact_python_js_formula": {
+      "group_lookup": "group = tree['groups'][node['group'] - 1]  # CRITICAL: 1-based Lua index! (5459/5459 verified)",
+      "angle_lookup": "angle = tree['constants']['orbitAnglesByOrbit'][node['orbit']][node['orbitIndex']]  # 0-based; equals 2*pi*orbitIndex/skillsPerOrbit[orbit] (max err 4.97e-14)",
+      "radius_lookup": "radius = tree['constants']['orbitRadii'][node['orbit']]  # 0-based",
+      "x": "group['x'] + math.sin(angle) * radius",
+      "y": "group['y'] - math.cos(angle) * radius"
+    },
+    "max_angle_formula_error_rad": 4.973799150320701e-14,
+    "graph_and_rendering_rules": [
+      "PoE2 tree.json uses node['connections'] = [{id, orbit}, ...] — NOT PoE1's 'out'/'in' arrays.",
+      "Connections are stored on only ONE endpoint in tree.json; ALWAYS symmetrize (u->v and v->u) to build the undirected graph.",
+      "ALWAYS guard `str(conn['id']) in nodes` — tree.json contains 12 dangling connection IDs (e.g. Templar-only exits on Druid start 61525).",
+      "Skip nodes with `isOnlyImage: true` (436 decorative artwork nodes in 1_0) from both graph edges and clickable nodes.",
+      "Do NOT draw visual connectors across ascendancy boundaries (`n1.ascendancyName != n2.ascendancyName`) or from/to `classesStart` hub nodes (matches PassiveTree.lua lines 266-272).",
+      "Curved arc connector when `conn.orbit != 0` (circle radius = `orbitRadii[abs(conn.orbit)]`, center offset sign = `+1` if `conn.orbit > 0` else `-1`) OR when `n1.group == n2.group and n1.orbit == n2.orbit and conn.orbit == 0` (center = `group.x, group.y`, radius = `orbitRadii[n1.orbit]`).",
+      "Resolve `isSwitchable: true` nodes using `node['options'][className]` (18 Druid-switchable nodes including 18465 Cruel Fate -> Primal Spirit).",
+      "Respect `unlockConstraint` (213 nodes in 1_0, of which 197 require Oracle ascendancy + node 5571 'The Unseen Path')."
+    ],
+    "constants_1_0": {
+      "orbitRadii": [
+        0,
+        82,
+        164,
+        334,
+        488,
+        657,
+        839,
+        250,
+        1076,
+        1320
+      ],
+      "skillsPerOrbit": [
+        1,
+        12,
+        24,
+        24,
+        72,
+        72,
+        72,
+        24,
+        72,
+        144
+      ],
+      "bounds_metadata": {
+        "min_x": -24087.552797014,
+        "max_x": 24443.60189834,
+        "min_y": -24499.650427117,
+        "max_y": 24701.857622154
+      },
+      "bounds_renderable_nodes": {
+        "min_x": -16250.84,
+        "max_x": 16919.21,
+        "min_y": -17005.44,
+        "max_y": 17005.42
+      }
+    },
+    "constants_0_5": {
+      "orbitRadii": [
+        0,
+        82,
+        162,
+        335,
+        493,
+        662,
+        846,
+        251,
+        1080,
+        1322
+      ],
+      "skillsPerOrbit": [
+        1,
+        12,
+        24,
+        24,
+        72,
+        72,
+        72,
+        24,
+        72,
+        144
+      ],
+      "bounds_metadata": {
+        "min_x": -23887.484495557,
+        "max_x": 24237.612927058,
+        "min_y": -24295.632110005,
+        "max_y": 24475.572859619
+      }
+    }
+  },
+  "classes": {
+    "Witch": {
+      "integerId": 1,
+      "startNodeId": 54447,
+      "startCoords": [
+        0.0,
+        -1490.58
+      ],
+      "startAngleDeg": -90.0,
+      "sharedStartWith": [
+        "Sorceress"
+      ],
+      "mainExitNodes": [
+        {
+          "id": 4739,
+          "name": "Spell Damage"
+        },
+        {
+          "id": 44871,
+          "name": "Energy Shield"
+        }
+      ],
+      "ascendancies": [
+        {
+          "name": "Infernalist",
+          "internalId": "Witch1",
+          "startNodeId": 32699,
+          "startCoords": [
+            -9212.61,
+            -14012.08
+          ],
+          "isSwitchableAscendancy": false,
+          "totalNodes": 23,
+          "notableCount": 11,
+          "notables": [
+            {
+              "id": 10694,
+              "name": "Loyal Pack",
+              "x": -9696.37,
+              "y": -12971.38,
+              "stats": [
+                "Summon 2 additional Infernal Hounds"
+              ]
+            },
+            {
+              "id": 13174,
+              "name": "Vassal of K'Tash",
+              "x": -8925.66,
+              "y": -13480.48,
+              "stats": [
+                "Grants Skill: Demon Magus"
+              ]
+            },
+            {
+              "id": 17754,
+              "name": "Loyal Hellhound",
+              "x": -9518.39,
+              "y": -13489.84,
+              "stats": [
+                "Grants Skill: Summon Infernal Hound"
+              ]
+            },
+            {
+              "id": 18158,
+              "name": "Infernal Covenant",
+              "x": -8552.61,
+              "y": -13835.23,
+              "stats": []
+            },
+            {
+              "id": 18348,
+              "name": "Altered Flesh",
+              "x": -10144.46,
+              "y": -13230.08,
+              "stats": [
+                "15% of Physical Damage taken as Fire Damage",
+                "20% of Lightning Damage taken as Fire Damage",
+                "20% of Cold Damage taken as Fire Damage"
+              ]
+            },
+            {
+              "id": 24039,
+              "name": "Beidat's Hand",
+              "x": -9847.23,
+              "y": -12522.03,
+              "stats": [
+                "Reserves 33% of Life",
+                "+1 to Maximum Energy Shield per 8 Maximum Life"
+              ]
+            },
+            {
+              "id": 25239,
+              "name": "Demonic Possession",
+              "x": -9750.61,
+              "y": -13623.92,
+              "stats": [
+                "Grants Skill: Demon Form"
+              ]
+            },
+            {
+              "id": 34419,
+              "name": "Pyromantic Pact",
+              "x": -8674.61,
+              "y": -13623.92,
+              "stats": [
+                "Gain 5% of Damage as Extra Fire Damage",
+                "Grants Skill: Pyromantic Pact"
+              ]
+            },
+            {
+              "id": 36564,
+              "name": "Beidat's Gaze",
+              "x": -10453.01,
+              "y": -12240.61,
+              "stats": [
+                "Reserves 33% of Life",
+                "+1 to Maximum Mana per 6 Maximum Life"
+              ]
+            },
+            {
+              "id": 46644,
+              "name": "Beidat's Will",
+              "x": -10144.46,
+              "y": -12154.08,
+              "stats": [
+                "Reserves 33% of Life",
+                "+1 to Maximum Spirit per 25 Maximum Life"
+              ]
+            },
+            {
+              "id": 61267,
+              "name": "Mastered Darkness",
+              "x": -9939.21,
+              "y": -13111.58,
+              "stats": [
+                "Demonflame has no maximum"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Blood Mage",
+          "internalId": "Witch2",
+          "startNodeId": 59822,
+          "startCoords": [
+            -6374.96,
+            -15650.4
+          ],
+          "isSwitchableAscendancy": false,
+          "totalNodes": 19,
+          "notableCount": 9,
+          "notables": [
+            {
+              "id": 8415,
+              "name": "Sanguimancy",
+              "x": -6374.96,
+              "y": -15169.4,
+              "stats": [
+                "Skills gain a Base Life Cost equal to Base Mana Cost",
+                "Grants Skill: Life Remnants"
+              ]
+            },
+            {
+              "id": 23416,
+              "name": "Vitality Siphon",
+              "x": -7350.15,
+              "y": -14785.13,
+              "stats": [
+                "20% of Spell Damage Leeched as Life"
+              ]
+            },
+            {
+              "id": 26282,
+              "name": "Blood Barbs",
+              "x": -6703.46,
+              "y": -14899.37,
+              "stats": [
+                "Grants Skill: Exsanguinate"
+              ]
+            },
+            {
+              "id": 26383,
+              "name": "Sunder the Flesh",
+              "x": -6914.26,
+              "y": -14973.11,
+              "stats": [
+                "Base Critical Hit Chance for Spells is 15%"
+              ]
+            },
+            {
+              "id": 27667,
+              "name": "Whispers of the Flesh",
+              "x": -5835.66,
+              "y": -14973.11,
+              "stats": [
+                "Targets Cursed by you have 100% reduced Life Regeneration Rate",
+                "Targets Cursed by you have at least 15% of Life Reserved"
+              ]
+            },
+            {
+              "id": 31223,
+              "name": "Crimson Power",
+              "x": -6130.94,
+              "y": -13899.65,
+              "stats": [
+                "Gain additional maximum Life equal to 100% of the Item Energy Shield on Equipped Body Armour"
+              ]
+            },
+            {
+              "id": 52703,
+              "name": "Sanguine Tides",
+              "x": -6618.96,
+              "y": -13899.65,
+              "stats": [
+                "Life Leech effects are not removed when Unreserved Life is Filled",
+                "Grants Skill: Blood Reservoir"
+              ]
+            },
+            {
+              "id": 56162,
+              "name": "Grasping Wounds",
+              "x": -5399.77,
+              "y": -14785.13,
+              "stats": [
+                "25% of Life Loss from Hits is prevented, then that much Life is lost over 4 seconds instead"
+              ]
+            },
+            {
+              "id": 65518,
+              "name": "Dominion of Blood",
+              "x": -6046.46,
+              "y": -14899.37,
+              "stats": [
+                "Grants Skill: Dominate"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Lich",
+          "internalId": "Witch3",
+          "startNodeId": 23710,
+          "startCoords": [
+            -3258.69,
+            -16662.93
+          ],
+          "isSwitchableAscendancy": false,
+          "totalNodes": 19,
+          "notableCount": 9,
+          "notables": [
+            {
+              "id": 59,
+              "name": "Incessant Cacophony",
+              "x": -4269.8,
+              "y": -14974.92,
+              "stats": [
+                "Curses you inflict have infinite Duration",
+                "You can apply an additional Curse"
+              ]
+            },
+            {
+              "id": 2516,
+              "name": "Price of Power",
+              "x": -2441.05,
+              "y": -16034.57,
+              "stats": [
+                "Spells which do not already consume Power Charges consume a Power Charge if able to deal 40% more Damage"
+              ]
+            },
+            {
+              "id": 2877,
+              "name": "Blackened Heart",
+              "x": -4558.64,
+              "y": -15113.72,
+              "stats": [
+                "4% increased Magnitude of Unholy Might Buffs you grant per 100 maximum Mana"
+              ]
+            },
+            {
+              "id": 17788,
+              "name": "Crystalline Phylactery",
+              "x": -3258.69,
+              "y": -16181.93,
+              "stats": [
+                "Can Socket a non-Unique Basic Jewel into the Phylactery",
+                "100% increased Effect of bonuses gained from Socketed Jewel",
+                "50% more Mana Cost of Skills if you have no Energy Shield"
+              ]
+            },
+            {
+              "id": 23352,
+              "name": "Rupture the Soul",
+              "x": -4082.95,
+              "y": -16034.57,
+              "stats": [
+                "Cursed Enemies killed by you, or by Allies in your Presence, have a 33% chance to explode, dealing a quarter of their maximum Life as Chaos damage"
+              ]
+            },
+            {
+              "id": 26085,
+              "name": "Necromantic Conduit",
+              "x": -4269.87,
+              "y": -16191.41,
+              "stats": [
+                "While you are not on Low Mana, you and Allies in your Presence have Unholy Might",
+                "Lose 5% of maximum Mana per Second"
+              ]
+            },
+            {
+              "id": 28431,
+              "name": "Eternal Life",
+              "x": -1958.74,
+              "y": -15113.72,
+              "stats": [
+                "Your Life cannot change while you have Energy Shield"
+              ]
+            },
+            {
+              "id": 33570,
+              "name": "Soulless Form",
+              "x": -2247.51,
+              "y": -16191.41,
+              "stats": [
+                "10% of Damage taken bypasses Energy Shield",
+                "No inherent Mana Regeneration",
+                "Regenerate Mana equal to 6% of maximum Life per second"
+              ]
+            },
+            {
+              "id": 58932,
+              "name": "Eldritch Empowerment",
+              "x": -3969.94,
+              "y": -15721.77,
+              "stats": [
+                "Sacrificing Energy Shield does not interrupt Recharge",
+                "Sacrifice 5% of maximum Energy Shield when you Cast a Spell",
+                "Spells for which this Sacrifice was fully made deal 30% more Damage"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Abyssal Lich",
+          "internalId": "Witch3b",
+          "startNodeId": 23710,
+          "startCoords": [
+            -3258.69,
+            -16662.93
+          ],
+          "isSwitchableAscendancy": true,
+          "totalNodes": 0,
+          "notableCount": 9,
+          "notables": [
+            {
+              "id": 59,
+              "name": "Incessant Cacophony",
+              "x": -4269.8,
+              "y": -14974.92,
+              "stats": [],
+              "switchableFrom": "Incessant Cacophony"
+            },
+            {
+              "id": 2516,
+              "name": "Steward of Kulemak",
+              "x": -2441.05,
+              "y": -16034.57,
+              "stats": [
+                "Damaging Spells consume a Power Charge if able to trigger Abyssal Apparition"
+              ],
+              "switchableFrom": "Price of Power"
+            },
+            {
+              "id": 2877,
+              "name": "Unwilling Offering",
+              "x": -4558.64,
+              "y": -15113.72,
+              "stats": [
+                "Your Offerings can target Enemies in Culling range",
+                "Your Offerings affect you instead of your Minions",
+                "Offerings created by Culling Enemies have 1% increased Effect per Power of Culled Enemy"
+              ],
+              "switchableFrom": "Blackened Heart"
+            },
+            {
+              "id": 17788,
+              "name": "Crystalline Phylactery",
+              "x": -3258.69,
+              "y": -16181.93,
+              "stats": [],
+              "switchableFrom": "Crystalline Phylactery"
+            },
+            {
+              "id": 23352,
+              "name": "Rupture the Flesh",
+              "x": -4082.95,
+              "y": -16034.57,
+              "stats": [
+                "Cursed Enemies Killed by you, or by Allies in your Presence, have a 33% chance to Explode, dealing a quarter of their maximum Life as Physical Damage"
+              ],
+              "switchableFrom": "Rupture the Soul"
+            },
+            {
+              "id": 26085,
+              "name": "Umbral Well",
+              "x": -4269.87,
+              "y": -16191.41,
+              "stats": [
+                "Skeletal Minions you would create instead grant you Umbral Souls for each Minion you would have created"
+              ],
+              "switchableFrom": "Necromantic Conduit"
+            },
+            {
+              "id": 28431,
+              "name": "Eternal Life",
+              "x": -1958.74,
+              "y": -15113.72,
+              "stats": [],
+              "switchableFrom": "Eternal Life"
+            },
+            {
+              "id": 33570,
+              "name": "Soulless Form",
+              "x": -2247.51,
+              "y": -16191.41,
+              "stats": [],
+              "switchableFrom": "Soulless Form"
+            },
+            {
+              "id": 58932,
+              "name": "Eldritch Empowerment",
+              "x": -3969.94,
+              "y": -15721.77,
+              "stats": [],
+              "switchableFrom": "Eldritch Empowerment"
+            }
+          ]
+        }
+      ]
+    },
+    "Ranger": {
+      "integerId": 2,
+      "startNodeId": 50459,
+      "startCoords": [
+        1274.68,
+        735.85
+      ],
+      "startAngleDeg": 30.0,
+      "sharedStartWith": [
+        "Huntress"
+      ],
+      "mainExitNodes": [
+        {
+          "id": 13828,
+          "name": "Evasion"
+        },
+        {
+          "id": 56651,
+          "name": "Projectile Damage"
+        }
+      ],
+      "ascendancies": [
+        {
+          "name": "Deadeye",
+          "internalId": "Ranger1",
+          "startNodeId": 46990,
+          "startCoords": [
+            16741.24,
+            2303.46
+          ],
+          "isSwitchableAscendancy": false,
+          "totalNodes": 17,
+          "notableCount": 8,
+          "notables": [
+            {
+              "id": 30,
+              "name": "Gathering Winds",
+              "x": 15689.9,
+              "y": 2182.32,
+              "stats": [
+                "Gain Tailwind on Skill use"
+              ]
+            },
+            {
+              "id": 5817,
+              "name": "Mirage Deadeye",
+              "x": 16109.14,
+              "y": 1455.12,
+              "stats": [
+                "Grants Skill: Mirage Deadeye"
+              ]
+            },
+            {
+              "id": 12033,
+              "name": "Endless Munitions",
+              "x": 15740.11,
+              "y": 1725.46,
+              "stats": [
+                "Skills fire an additional Projectile"
+              ]
+            },
+            {
+              "id": 23508,
+              "name": "Thrilling Chase",
+              "x": 16501.92,
+              "y": 965.23,
+              "stats": [
+                "Benefits from consuming Frenzy Charges for your Skills have 50% chance to be doubled"
+              ]
+            },
+            {
+              "id": 24226,
+              "name": "Bullseye",
+              "x": 15509.13,
+              "y": 2632.0,
+              "stats": [
+                "Apply 10 Critical Weakness to Enemies when Consuming a Mark on them"
+              ]
+            },
+            {
+              "id": 37336,
+              "name": "Avidity",
+              "x": 16606.88,
+              "y": 1541.75,
+              "stats": [
+                "50% chance when you gain a Frenzy Charge to gain an additional Frenzy Charge"
+              ]
+            },
+            {
+              "id": 42416,
+              "name": "Projectile Proximity Specialisation",
+              "x": 16167.06,
+              "y": 1971.96,
+              "stats": []
+            },
+            {
+              "id": 59913,
+              "name": "Called Shots",
+              "x": 16075.17,
+              "y": 2480.33,
+              "stats": [
+                "Grants Skill: Called Shots"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Pathfinder",
+          "internalId": "Ranger3",
+          "startNodeId": 1583,
+          "startCoords": [
+            16060.15,
+            5508.54
+          ],
+          "isSwitchableAscendancy": false,
+          "totalNodes": 19,
+          "notableCount": 8,
+          "notables": [
+            {
+              "id": 40,
+              "name": "Sustainable Practices",
+              "x": 16249.32,
+              "y": 4714.57,
+              "stats": [
+                "60% of Evasion Rating also grants Elemental Damage reduction"
+              ]
+            },
+            {
+              "id": 16433,
+              "name": "Path Seeker",
+              "x": 16060.15,
+              "y": 4947.23,
+              "stats": []
+            },
+            {
+              "id": 24868,
+              "name": "Relentless Pursuit",
+              "x": 14917.0,
+              "y": 6168.54,
+              "stats": [
+                "Your speed is unaffected by Slows"
+              ]
+            },
+            {
+              "id": 29074,
+              "name": "Overwhelming Toxicity",
+              "x": 14917.0,
+              "y": 5924.54,
+              "stats": [
+                "Double the number of your Poisons that targets can be affected by at the same time",
+                "50% less Poison Duration"
+              ]
+            },
+            {
+              "id": 41619,
+              "name": "Enduring Elixirs",
+              "x": 15871.1,
+              "y": 4715.57,
+              "stats": [
+                "Life Flask Effects are not removed when Unreserved Life is Filled",
+                "Life Flask Effects do not Queue"
+              ]
+            },
+            {
+              "id": 46454,
+              "name": "Traveller's Wisdom",
+              "x": 16063.91,
+              "y": 4242.34,
+              "stats": [
+                "Attribute Passive Skills can instead grant 5% increased Damage",
+                "Attribute Passive Skills can instead grant 5% increased Armour, Evasion and Energy Shield",
+                "Attribute Passive Skills can instead grant 5% increased Cost Efficiency"
+              ]
+            },
+            {
+              "id": 57141,
+              "name": "Brew Concoction",
+              "x": 15525.51,
+              "y": 4454.54,
+              "stats": []
+            },
+            {
+              "id": 61991,
+              "name": "Running Assault",
+              "x": 13773.84,
+              "y": 5508.54,
+              "stats": [
+                "Cannot be Heavy Stunned while Sprinting",
+                "40% less Movement Speed Penalty from using Skills while moving"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "Duelist": {
+      "integerId": 3,
+      "startNodeId": 50986,
+      "startCoords": [
+        1.95,
+        1469.82
+      ],
+      "startAngleDeg": 89.92,
+      "sharedStartWith": [
+        "Mercenary"
+      ],
+      "mainExitNodes": [
+        {
+          "id": 59779,
+          "name": "Armour and Evasion"
+        },
+        {
+          "id": 59915,
+          "name": "Projectile Damage"
+        }
+      ],
+      "ascendancies": [
+        {
+          "name": "Master at Arms",
+          "internalId": "Duelist1",
+          "startNodeId": 62386,
+          "startCoords": [
+            6395.72,
+            15641.92
+          ],
+          "isSwitchableAscendancy": false,
+          "totalNodes": 37,
+          "notableCount": 28,
+          "notables": [
+            {
+              "id": 635,
+              "name": "Lessons in War",
+              "x": 5526.84,
+              "y": 14888.43,
+              "stats": [
+                "Select a Skill learned from your time with a Warband",
+                "Enables a set of passives associated with the selected Skill"
+              ]
+            },
+            {
+              "id": 2349,
+              "name": "Deadly Current",
+              "x": 5275.82,
+              "y": 14579.19,
+              "stats": [
+                "Brinerot Arc Chains an additional time",
+                "Conduit of the Stormy Seas creates two Conduits"
+              ]
+            },
+            {
+              "id": 2714,
+              "name": "Warband: Training",
+              "x": 5443.62,
+              "y": 14579.31,
+              "stats": [
+                "Select a Warband to reveal new Passive Skills"
+              ]
+            },
+            {
+              "id": 5252,
+              "name": "Lightning Strikes",
+              "x": 5443.82,
+              "y": 14579.19,
+              "stats": [
+                "Conduit of the Stormy Seas also Triggers Brinerot Arc when you use a Strike within its radius"
+              ]
+            },
+            {
+              "id": 8478,
+              "name": "Weapon Mastery: Malice",
+              "x": 7556.1,
+              "y": 14259.59,
+              "stats": [
+                "Hits with Empowered Attacks Impale",
+                "Ambushing Hits inflict Corrupted Blood equal to 30% of Damage",
+                "+5 to Maximum Darkness"
+              ]
+            },
+            {
+              "id": 9029,
+              "name": "The Storm Lord",
+              "x": 5607.82,
+              "y": 14579.19,
+              "stats": [
+                "Lightning damage from Hits does not Contribute to Shock Chance",
+                "Lightning damage from Hits Contributes to Electrocution Buildup",
+                "Targets you Electrocute are Shocked"
+              ]
+            },
+            {
+              "id": 13437,
+              "name": "Weapon Mastery: Conviction",
+              "x": 7342.21,
+              "y": 14259.59,
+              "stats": [
+                "20% of Blood Loss on enemies Leeched as Life on Killing Blow",
+                "Physical Damage with Hits is Lucky",
+                "Final Strikes can be performed twice in succession"
+              ]
+            },
+            {
+              "id": 15234,
+              "name": "Molten Offering",
+              "x": 5775.06,
+              "y": 14579.19,
+              "stats": [
+                "Gain added Fire Attack damage equal to 30% of thrown weapon's Fire damage"
+              ]
+            },
+            {
+              "id": 15479,
+              "name": "Heat Mirage",
+              "x": 5443.06,
+              "y": 14579.19,
+              "stats": [
+                "Consuming Redblade-Forged causes a Forged Mirage to Echo the Strike"
+              ]
+            },
+            {
+              "id": 18262,
+              "name": "Weapon Mastery: Consideration",
+              "x": 7556.1,
+              "y": 14423.59,
+              "stats": [
+                "+15% to Block chance",
+                "10% increased Spirit",
+                "Fissures Branch an additional time"
+              ]
+            },
+            {
+              "id": 18378,
+              "name": "Weapon Mastery: Bombardment",
+              "x": 7342.21,
+              "y": 14423.59,
+              "stats": [
+                "Repeatable Attacks have 20% chance to Repeat an additional time",
+                "Projectiles have 50% additional chance to Chain",
+                "Targets can be affected by +1 of your Poisons at the same time"
+              ]
+            },
+            {
+              "id": 26959,
+              "name": "Avalanche",
+              "x": 5443.5,
+              "y": 14579.19,
+              "stats": [
+                "Tempests destroyed by Projectiles Trigger Icy Slam under enemies within their radius"
+              ]
+            },
+            {
+              "id": 29066,
+              "name": "From the Ashes",
+              "x": 5607.06,
+              "y": 14579.19,
+              "stats": [
+                "Ignites you inflict spread to other Enemies that",
+                "stay within 1.5 metres for 0.5 seconds"
+              ]
+            },
+            {
+              "id": 30726,
+              "name": "Formative Years",
+              "x": 6395.46,
+              "y": 15170.84,
+              "stats": [
+                "Select a clever trick learned in your youth"
+              ]
+            },
+            {
+              "id": 32805,
+              "name": "Weapon Mastery: Ruin",
+              "x": 7127.69,
+              "y": 14259.59,
+              "stats": [
+                "Strikes deal Splash Damage",
+                "Generate 1 Glory when you kill an enemy",
+                "Warcries Empower an additional Attack"
+              ]
+            },
+            {
+              "id": 34566,
+              "name": "Traditions of Combat",
+              "x": 6218.68,
+              "y": 14744.07,
+              "stats": [
+                "Choose a culture from which to learn and unlock passive benefits"
+              ]
+            },
+            {
+              "id": 36093,
+              "name": "Warband: Mastery",
+              "x": 5275.62,
+              "y": 14579.31,
+              "stats": [
+                "Select a Warband to reveal new Passive Skills"
+              ]
+            },
+            {
+              "id": 38214,
+              "name": "Mountain's Favour",
+              "x": 5775.5,
+              "y": 14579.19,
+              "stats": [
+                "Gain added Cold Attack damage equal to 30% of thrown weapon's Cold damage"
+              ]
+            },
+            {
+              "id": 40578,
+              "name": "Myriad Flurry",
+              "x": 5275.5,
+              "y": 14579.19,
+              "stats": [
+                "Create 3 Tempests with 40% less Durability",
+                "Tempests no longer copy Projectiles"
+              ]
+            },
+            {
+              "id": 46444,
+              "name": "Weapon Mastery: Determination",
+              "x": 7127.69,
+              "y": 14423.59,
+              "stats": [
+                "Intimidate enemies in your Presence on kill",
+                "Parried Debuff lasts for an additional +1 second",
+                "Your Strikes are Vampirically Boosted once every 6 seconds"
+              ]
+            },
+            {
+              "id": 49122,
+              "name": "Weapon Mastery: Pinpoint",
+              "x": 7342.21,
+              "y": 14095.59,
+              "stats": [
+                "20% more Ignite duration",
+                "20% increased Cooldown Recovery Rate",
+                "20% less Movement Speed Penalty from using Skills while moving"
+              ]
+            },
+            {
+              "id": 50042,
+              "name": "Manifold Master",
+              "x": 7340.91,
+              "y": 14768.51,
+              "stats": [
+                "Gain an additional Weapon Set",
+                "Select 1 free Weapon Mastery for each Weapon Set",
+                "Martial Weapons have 20% reduced Attribute Requirements",
+                "6 Passive Skill Points become Weapon Set Skill Points"
+              ]
+            },
+            {
+              "id": 52449,
+              "name": "Forged in Pain",
+              "x": 5275.06,
+              "y": 14579.19,
+              "stats": [
+                "Molten Eruptions grant Redblade-Forged on Hit"
+              ]
+            },
+            {
+              "id": 54987,
+              "name": "One with Winter",
+              "x": 5607.5,
+              "y": 14579.19,
+              "stats": [
+                "Freeze you inflict can be Consumed +1 times before being removed"
+              ]
+            },
+            {
+              "id": 56149,
+              "name": "Warband: Fighting",
+              "x": 5607.62,
+              "y": 14579.31,
+              "stats": [
+                "Select a Warband to reveal new Passive Skills"
+              ]
+            },
+            {
+              "id": 57008,
+              "name": "Defensive Styles",
+              "x": 6572.23,
+              "y": 14744.07,
+              "stats": []
+            },
+            {
+              "id": 62321,
+              "name": "Tsoatha's Blessing",
+              "x": 5775.82,
+              "y": 14579.19,
+              "stats": [
+                "Gain added Lightning Attack damage equal to 30% of thrown weapon's Lightning damage"
+              ]
+            },
+            {
+              "id": 65349,
+              "name": "Warband: Introduction",
+              "x": 5775.62,
+              "y": 14579.31,
+              "stats": [
+                "Select a Warband to reveal new Passive Skills"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Knight",
+          "internalId": "Duelist2",
+          "startNodeId": 39383,
+          "startCoords": [
+            3280.79,
+            16658.59
+          ],
+          "isSwitchableAscendancy": false,
+          "totalNodes": 16,
+          "notableCount": 7,
+          "notables": [
+            {
+              "id": 7040,
+              "name": "Glorious Entrance",
+              "x": 2159.53,
+              "y": 15388.46,
+              "stats": [
+                "Grants Skill: Liberator's Chariot"
+              ]
+            },
+            {
+              "id": 14460,
+              "name": "Oathsworn",
+              "x": 3513.61,
+              "y": 14130.53,
+              "stats": [
+                "When you become Honourbound, gain a random non-damaging Shrine buff for 20 seconds"
+              ]
+            },
+            {
+              "id": 36189,
+              "name": "Bannerlord",
+              "x": 2440.61,
+              "y": 15388.46,
+              "stats": []
+            },
+            {
+              "id": 39210,
+              "name": "Honourbound",
+              "x": 2700.56,
+              "y": 14599.94,
+              "stats": [
+                "Gain 4 Valour every 2 seconds while a Rare or Unique monster is in your Presence",
+                "Gain 4 Valour per 10 Glory consumed",
+                "Grants Skill: Honourbound Blade"
+              ]
+            },
+            {
+              "id": 52006,
+              "name": "Esteemed Mentor",
+              "x": 3164.83,
+              "y": 15703.63,
+              "stats": [
+                "Grants Skill: Summon Squire"
+              ]
+            },
+            {
+              "id": 52121,
+              "name": "Lead the Crusade",
+              "x": 2300.3,
+              "y": 14762.21,
+              "stats": [
+                "Skills which require Glory generate 3 Glory every 2 seconds"
+              ]
+            },
+            {
+              "id": 60095,
+              "name": "Righteous Bastion",
+              "x": 3396.76,
+              "y": 15703.63,
+              "stats": [
+                "Gain Guard for 4 seconds equal to 25% of Damage Blocked"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "Shadow": {
+      "integerId": 4,
+      "startNodeId": 44683,
+      "startCoords": [
+        1270.43,
+        -728.84
+      ],
+      "startAngleDeg": -29.84,
+      "sharedStartWith": [
+        "Monk"
+      ],
+      "mainExitNodes": [
+        {
+          "id": 10364,
+          "name": "Attack Damage"
+        },
+        {
+          "id": 52980,
+          "name": "Evasion and Energy Shield"
+        }
+      ],
+      "ascendancies": [
+        {
+          "name": "Assassin",
+          "internalId": "Shadow1",
+          "startNodeId": 5162,
+          "startCoords": [
+            10402.76,
+            -13317.57
+          ],
+          "isSwitchableAscendancy": false,
+          "totalNodes": 18,
+          "notableCount": 8,
+          "notables": [
+            {
+              "id": 1053,
+              "name": "Prospero's Blade",
+              "x": 9464.43,
+              "y": -13069.37,
+              "stats": [
+                "Unlocks: Soul Contracts",
+                "Unique Bosses drop Prospero's Coins when slain",
+                "You can equip up to 2 Prospero's Coins"
+              ]
+            },
+            {
+              "id": 11312,
+              "name": "Into the Shadows",
+              "x": 10116.99,
+              "y": -12328.22,
+              "stats": [
+                "Grants Skill: Into The Shadows"
+              ]
+            },
+            {
+              "id": 12799,
+              "name": "Reaper's Touch",
+              "x": 9287.2,
+              "y": -13558.76,
+              "stats": [
+                "Gain 1 Reaper's Touch per Power of slain Rare or Unique Enemies",
+                "15% more Damage against Rare and Unique enemies"
+              ]
+            },
+            {
+              "id": 19530,
+              "name": "First Blood",
+              "x": 9683.98,
+              "y": -12578.22,
+              "stats": [
+                "Grants Skill: Bloodstalker"
+              ]
+            },
+            {
+              "id": 20159,
+              "name": "Marked for Death",
+              "x": 9818.49,
+              "y": -12311.2,
+              "stats": [
+                "Grants Skill: Assassin's Mark"
+              ]
+            },
+            {
+              "id": 22050,
+              "name": "Lethal Venom",
+              "x": 9663.21,
+              "y": -13880.02,
+              "stats": [
+                "Poisons you inflict deal Damage 30% faster",
+                "Cannot inflict non-Necrotic Poison on targets already inflicted with non-Necrotic Poison",
+                "Non-Necrotic Poison you inflict has 50% chance to be re-inflicted as Necrotic Poison after expiring, with an unscalable duration of 16 seconds"
+              ]
+            },
+            {
+              "id": 29307,
+              "name": "Soul Collector",
+              "x": 8753.04,
+              "y": -13881.3,
+              "stats": [
+                "Gain 1 Killstreak per Power of slain enemies"
+              ]
+            },
+            {
+              "id": 63282,
+              "name": "Dark Fortune",
+              "x": 9480.99,
+              "y": -11726.63,
+              "stats": [
+                "Regenerate 3 Darkness per second",
+                "Darkness Remnants you create also grant 5 Shadowcloak"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Infiltrator",
+          "internalId": "Shadow2",
+          "startNodeId": 45406,
+          "startCoords": [
+            12831.75,
+            -11118.39
+          ],
+          "isSwitchableAscendancy": false,
+          "totalNodes": 19,
+          "notableCount": 8,
+          "notables": [
+            {
+              "id": 1226,
+              "name": "Perfect Crime",
+              "x": 10921.41,
+              "y": -11485.75,
+              "stats": [
+                "20% of Damage from Hits is taken from your nearest Shade's Life before you",
+                "Grants Skill: Scapegoat"
+              ]
+            },
+            {
+              "id": 15622,
+              "name": "Target: Cadigan's Forge",
+              "x": 12466.44,
+              "y": -9359.65,
+              "stats": [
+                "You infiltrated the forges of Kalguur, and returned with the secrets of Runeforging:",
+                "+1 to maximum Runic Ward per 5 Armour and Evasion on Equipped Body Armour",
+                "+2 to maximum Runic Ward per 5 Energy Shield on Equipped Body Armour",
+                "Chosen Skill has 100% increased Runic Ward Cost Efficiency and no base Reservation"
+              ]
+            },
+            {
+              "id": 27091,
+              "name": "Stolen Sight",
+              "x": 11677.59,
+              "y": -11751.84,
+              "stats": [
+                "Enemies Blinded by you have 30% reduced Critical Hit Chance",
+                "You have Stolen Sight while a Blinded enemy is in your Presence"
+              ]
+            },
+            {
+              "id": 29322,
+              "name": "Target: Maligaro's Workshop",
+              "x": 12035.16,
+              "y": -9608.65,
+              "stats": [
+                "You discovered Maligaro's Workshop and stole the Black Venom, granting:",
+                "Impales inflicted are Spectral",
+                "Chaos area damage dealt when Extracting Impales inflicts Neurotoxin"
+              ]
+            },
+            {
+              "id": 38263,
+              "name": "Target: The Lord's Labyrinth",
+              "x": 12248.2,
+              "y": -9485.65,
+              "stats": [
+                "You secretly entered the Lord's Labyrinth, taking its defences for your own:",
+                "Trigger Dart Traps when one of your Hazards detonate",
+                "Grants Skill: Dart Traps"
+              ]
+            },
+            {
+              "id": 42151,
+              "name": "The Grand Heist",
+              "x": 10639.57,
+              "y": -9875.98,
+              "stats": []
+            },
+            {
+              "id": 52001,
+              "name": "Leave No Trace",
+              "x": 11471.02,
+              "y": -11487.1,
+              "stats": [
+                "Non-Persistent Area Fire Skills are Detonators",
+                "Skills detonated by Detonators deal 20% more Damage"
+              ]
+            },
+            {
+              "id": 58418,
+              "name": "Expert Planning",
+              "x": 12435.57,
+              "y": -10922.58,
+              "stats": [
+                "Non-Instant Skills with Cooldowns have +1 Cooldown use",
+                "30% increased Cooldown Recovery Rate"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "Warrior": {
+      "integerId": 6,
+      "startNodeId": 47175,
+      "startCoords": [
+        -1271.19,
+        733.1
+      ],
+      "startAngleDeg": 150.03,
+      "sharedStartWith": [
+        "Marauder"
+      ],
+      "mainExitNodes": [
+        {
+          "id": 3936,
+          "name": "Melee Damage"
+        },
+        {
+          "id": 38646,
+          "name": "Armour"
+        }
+      ],
+      "ascendancies": [
+        {
+          "name": "Titan",
+          "internalId": "Warrior1",
+          "startNodeId": 32534,
+          "startCoords": [
+            -12806.59,
+            11147.36
+          ],
+          "isSwitchableAscendancy": false,
+          "totalNodes": 17,
+          "notableCount": 8,
+          "notables": [
+            {
+              "id": 3762,
+              "name": "Ancestral Empowerment",
+              "x": -12636.64,
+              "y": 9595.59,
+              "stats": [
+                "Every second Slam Skill you use yourself is Ancestrally Boosted"
+              ]
+            },
+            {
+              "id": 12000,
+              "name": "Mysterious Lineage",
+              "x": -11597.93,
+              "y": 11490.28,
+              "stats": [
+                "15% more Maximum Life"
+              ]
+            },
+            {
+              "id": 24807,
+              "name": "Stone Skin",
+              "x": -12499.24,
+              "y": 9929.48,
+              "stats": [
+                "50% more Armour from Equipped Body Armour"
+              ]
+            },
+            {
+              "id": 30115,
+              "name": "Hulking Form",
+              "x": -11879.94,
+              "y": 10612.36,
+              "stats": [
+                "50% increased effect of Small Passive Skills"
+              ]
+            },
+            {
+              "id": 42275,
+              "name": "Earthbreaker",
+              "x": -11924.37,
+              "y": 10215.37,
+              "stats": [
+                "35% Surpassing chance for Slam Skills you use yourself to cause an Aftershock"
+              ]
+            },
+            {
+              "id": 59372,
+              "name": "Crushing Impacts",
+              "x": -11557.56,
+              "y": 10849.13,
+              "stats": [
+                "25% more Damage against Heavy Stunned Enemies",
+                "Your Hits are Crushing Blows"
+              ]
+            },
+            {
+              "id": 59540,
+              "name": "Mountain Splitter",
+              "x": -11377.73,
+              "y": 11776.08,
+              "stats": [
+                "Every Third Slam skill that doesn't create Fissures which you use yourself causes 3 additional Aftershocks ahead and to each side of the initial area"
+              ]
+            },
+            {
+              "id": 60634,
+              "name": "Colossal Capacity",
+              "x": -12232.41,
+              "y": 10815.86,
+              "stats": [
+                "Carry a Chest which adds 20 Inventory Slots"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Warbringer",
+          "internalId": "Warrior2",
+          "startNodeId": 33812,
+          "startCoords": [
+            -14731.26,
+            8495.57
+          ],
+          "isSwitchableAscendancy": false,
+          "totalNodes": 17,
+          "notableCount": 8,
+          "notables": [
+            {
+              "id": 6127,
+              "name": "Jade Heritage",
+              "x": -14574.51,
+              "y": 7577.5,
+              "stats": [
+                "Gain a stack of Jade every second",
+                "Grants Skill: Encase in Jade"
+              ]
+            },
+            {
+              "id": 23005,
+              "name": "Renly's Training",
+              "x": -13952.18,
+              "y": 8418.38,
+              "stats": [
+                "Gain 35% Base Chance to Block from Equipped Shield instead of the Shield's value"
+              ]
+            },
+            {
+              "id": 36659,
+              "name": "Imploding Impacts",
+              "x": -14664.24,
+              "y": 7155.62,
+              "stats": [
+                "Fully Broken Armour you inflict increases all Damage Taken from Hits instead",
+                "You can Break Enemy Armour to below 0"
+              ]
+            },
+            {
+              "id": 39411,
+              "name": "Answered Call",
+              "x": -14409.75,
+              "y": 7768.79,
+              "stats": [
+                "+1 to maximum number of Summoned Totems",
+                "Trigger Ancestral Spirits when you Summon a Totem",
+                "Grants Skill: Ancestral Spirits"
+              ]
+            },
+            {
+              "id": 40915,
+              "name": "Wooden Wall",
+              "x": -14476.79,
+              "y": 7155.58,
+              "stats": [
+                "30% of Damage from Hits is taken from your nearest Totem's Life before you"
+              ]
+            },
+            {
+              "id": 47097,
+              "name": "Warcaller's Bellow",
+              "x": -13955.99,
+              "y": 8748.82,
+              "stats": [
+                "Warcries Explode Corpses dealing 25% of their Life as Physical Damage",
+                "Warcries do not expend their Cooldown when used"
+              ]
+            },
+            {
+              "id": 52068,
+              "name": "Turtle Charm",
+              "x": -13552.29,
+              "y": 8777.7,
+              "stats": [
+                "You take 15% of damage from Blocked Hits",
+                "Maximum Block chance is 75%"
+              ]
+            },
+            {
+              "id": 58704,
+              "name": "Anvil's Weight",
+              "x": -14731.27,
+              "y": 7768.79,
+              "stats": [
+                "Break Armour equal to 10% of Hit Damage dealt"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Smith of Kitava",
+          "internalId": "Warrior3",
+          "startNodeId": 5852,
+          "startCoords": [
+            -16062.54,
+            5501.57
+          ],
+          "isSwitchableAscendancy": false,
+          "totalNodes": 24,
+          "notableCount": 18,
+          "notables": [
+            {
+              "id": 110,
+              "name": "Internal Layer",
+              "x": -15554.63,
+              "y": 5761.17,
+              "stats": [
+                "Body Armour grants Hits against you have 100% reduced Critical Damage Bonus"
+              ]
+            },
+            {
+              "id": 8525,
+              "name": "Leather Bindings",
+              "x": -15321.95,
+              "y": 6035.86,
+              "stats": [
+                "Body Armour grants regenerate 3% of maximum Life per second"
+              ]
+            },
+            {
+              "id": 9988,
+              "name": "Smith's Masterwork",
+              "x": -14901.37,
+              "y": 5501.57,
+              "stats": [
+                "Can only use a Normal Body Armour",
+                "+200 to Armour for each Connected Notable Passive Skill Allocated"
+              ]
+            },
+            {
+              "id": 9997,
+              "name": "Molten Symbol",
+              "x": -15163.35,
+              "y": 6122.57,
+              "stats": [
+                "Body Armour grants 25% of Physical Damage from Hits taken as Fire Damage"
+              ]
+            },
+            {
+              "id": 13772,
+              "name": "Flowing Metal",
+              "x": -14993.24,
+              "y": 6166.19,
+              "stats": [
+                "Body Armour grants +50% of Armour also applies to Elemental Damage"
+              ]
+            },
+            {
+              "id": 16276,
+              "name": "Kitavan Imprint",
+              "x": -14194.34,
+              "y": 5601.23,
+              "stats": [
+                "Body Armour grants 60% increased Glory generation"
+              ]
+            },
+            {
+              "id": 20195,
+              "name": "Spiked Plates",
+              "x": -14268.69,
+              "y": 5761.17,
+              "stats": [
+                "Body Armour grants 100% increased Thorns damage"
+              ]
+            },
+            {
+              "id": 22541,
+              "name": "Heat of the Forge",
+              "x": -16250.84,
+              "y": 4481.61,
+              "stats": [
+                "Grants Skill: Fire Spell on Hit"
+              ]
+            },
+            {
+              "id": 22908,
+              "name": "Tribute to Utula",
+              "x": -15456.78,
+              "y": 5911.01,
+              "stats": [
+                "Body Armour grants 30% increased Spirit"
+              ]
+            },
+            {
+              "id": 25438,
+              "name": "Heatproofing",
+              "x": -14809.97,
+              "y": 6166.19,
+              "stats": [
+                "Body Armour grants Unaffected by Damaging Ailments"
+              ]
+            },
+            {
+              "id": 47184,
+              "name": "Living Weapon",
+              "x": -15614.17,
+              "y": 4481.61,
+              "stats": [
+                "Grants Skill: Manifest Weapon"
+              ]
+            },
+            {
+              "id": 48537,
+              "name": "Forged in Flame",
+              "x": -15402.17,
+              "y": 4481.61,
+              "stats": [
+                "Modifiers to Maximum Fire Resistance also grant Maximum Cold and Lightning Resistance"
+              ]
+            },
+            {
+              "id": 49340,
+              "name": "Support Straps",
+              "x": -14642.74,
+              "y": 6122.57,
+              "stats": [
+                "Body Armour grants 20% increased Strength"
+              ]
+            },
+            {
+              "id": 57959,
+              "name": "Coal Stoker",
+              "x": -16038.17,
+              "y": 4117.08,
+              "stats": [
+                "Modifiers to Fire Resistance also grant Cold and Lightning Resistance at 50% of their value"
+              ]
+            },
+            {
+              "id": 60298,
+              "name": "Against the Anvil",
+              "x": -15826.17,
+              "y": 4481.61,
+              "stats": [
+                "Grants Skill: Temper Weapon"
+              ]
+            },
+            {
+              "id": 60913,
+              "name": "Kitavan Engraving",
+              "x": -14484.93,
+              "y": 6035.86,
+              "stats": [
+                "Body Armour grants 15% increased maximum Life"
+              ]
+            },
+            {
+              "id": 61039,
+              "name": "Tantalum Alloy",
+              "x": -14360.95,
+              "y": 5911.01,
+              "stats": [
+                "Body Armour grants +75% to Fire Resistance"
+              ]
+            },
+            {
+              "id": 64962,
+              "name": "Dedication to Kitava",
+              "x": -15611.67,
+              "y": 5601.23,
+              "stats": [
+                "Body Armour grants +100% of Armour also applies to Chaos Damage"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "Sorceress": {
+      "integerId": 7,
+      "startNodeId": 54447,
+      "startCoords": [
+        0.0,
+        -1490.58
+      ],
+      "startAngleDeg": -90.0,
+      "sharedStartWith": [
+        "Witch"
+      ],
+      "mainExitNodes": [
+        {
+          "id": 4739,
+          "name": "Spell Damage"
+        },
+        {
+          "id": 44871,
+          "name": "Energy Shield"
+        }
+      ],
+      "ascendancies": [
+        {
+          "name": "Stormweaver",
+          "internalId": "Sorceress1",
+          "startNodeId": 40721,
+          "startCoords": [
+            0.0,
+            -17005.44
+          ],
+          "isSwitchableAscendancy": false,
+          "totalNodes": 20,
+          "notableCount": 9,
+          "notables": [
+            {
+              "id": 2857,
+              "name": "Strike Twice",
+              "x": -419.5,
+              "y": -16412.03,
+              "stats": [
+                "Targets can be affected by two of your Shocks at the same time",
+                "25% less Magnitude of Shock you inflict"
+              ]
+            },
+            {
+              "id": 8867,
+              "name": "Constant Gale",
+              "x": -931.84,
+              "y": -16223.44,
+              "stats": [
+                "You have Arcane Surge"
+              ]
+            },
+            {
+              "id": 12882,
+              "name": "Tempest Caller",
+              "x": 931.84,
+              "y": -16223.44,
+              "stats": [
+                "Trigger Elemental Storm on Critical Hit with Spells",
+                "Grants Skill: Elemental Storm"
+              ]
+            },
+            {
+              "id": 38578,
+              "name": "Multiplying Squalls",
+              "x": 931.84,
+              "y": -15147.44,
+              "stats": [
+                "+2 to Limit for Elemental Skills"
+              ]
+            },
+            {
+              "id": 39204,
+              "name": "Force of Will",
+              "x": -931.84,
+              "y": -15147.44,
+              "stats": [
+                "20% of Damage is taken from Mana before Life",
+                "20% increased Effect of Arcane Surge on you per ten percent missing Mana"
+              ]
+            },
+            {
+              "id": 39640,
+              "name": "Shaper of Storms",
+              "x": 0.0,
+              "y": -16342.44,
+              "stats": [
+                "All Damage from Hits Contributes to Chill Magnitude",
+                "All Damage from Hits Contributes to Shock Chance"
+              ]
+            },
+            {
+              "id": 42522,
+              "name": "Refracted Infusion",
+              "x": -891.78,
+              "y": -16658.64,
+              "stats": [
+                "When collecting an Elemental Infusion, gain another different Elemental Infusion"
+              ]
+            },
+            {
+              "id": 49189,
+              "name": "Storm's Recollection",
+              "x": 891.78,
+              "y": -16658.64,
+              "stats": [
+                "Remnants can be collected from 50% further away",
+                "Remnants you create reappear once, 3 seconds after being collected"
+              ]
+            },
+            {
+              "id": 61985,
+              "name": "Heavy Snows",
+              "x": 419.5,
+              "y": -16412.03,
+              "stats": [
+                "Targets can be affected by two of your Chills at the same time",
+                "Your Chills can Slow targets by up to a maximum of 35%",
+                "25% less Magnitude of Chill you inflict"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Chronomancer",
+          "internalId": "Sorceress2",
+          "startNodeId": 22147,
+          "startCoords": [
+            3258.69,
+            -16662.93
+          ],
+          "isSwitchableAscendancy": false,
+          "totalNodes": 17,
+          "notableCount": 8,
+          "notables": [
+            {
+              "id": 3605,
+              "name": "Unbound Encore",
+              "x": 3431.07,
+              "y": -15556.9,
+              "stats": [
+                "Grants Skill: Time Snap"
+              ]
+            },
+            {
+              "id": 10731,
+              "name": "Quicksand Hourglass",
+              "x": 2857.05,
+              "y": -16218.32,
+              "stats": [
+                "Grants Sands of Time"
+              ]
+            },
+            {
+              "id": 10987,
+              "name": "Now and Again",
+              "x": 3374.66,
+              "y": -16166.67,
+              "stats": [
+                "Cascadable Spells have 20% chance to Echo",
+                "Repeatable Spells have 20% chance to Repeat an additional time"
+              ]
+            },
+            {
+              "id": 26638,
+              "name": "Footprints in the Sand",
+              "x": 3135.75,
+              "y": -14452.1,
+              "stats": [
+                "Grants Skill: Temporal Rift"
+              ]
+            },
+            {
+              "id": 28153,
+              "name": "Phased Form",
+              "x": 3069.1,
+              "y": -15556.9,
+              "stats": [
+                "Take 30% less Damage",
+                "4 seconds after being Damaged by an Enemy Hit, take Damage equal to 30% of that Hit's Damage"
+              ]
+            },
+            {
+              "id": 42035,
+              "name": "Inevitability",
+              "x": 3142.72,
+              "y": -16166.67,
+              "stats": [
+                "Grants Skill: Inevitable Agony"
+              ]
+            },
+            {
+              "id": 49049,
+              "name": "Apex of the Moment",
+              "x": 3656.34,
+              "y": -16218.32,
+              "stats": [
+                "Enemies in your Presence are Slowed by 20%"
+              ]
+            },
+            {
+              "id": 58747,
+              "name": "Ultimate Command",
+              "x": 3398.54,
+              "y": -14451.7,
+              "stats": [
+                "Grants Skill: Time Freeze"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Disciple of Varashta",
+          "internalId": "Sorceress3",
+          "startNodeId": 8305,
+          "startCoords": [
+            6374.96,
+            -15650.4
+          ],
+          "isSwitchableAscendancy": false,
+          "totalNodes": 23,
+          "notableCount": 17,
+          "notables": [
+            {
+              "id": 2810,
+              "name": "Varashta's Intuition",
+              "x": 6085.71,
+              "y": -14978.4,
+              "stats": [
+                "100% of Elemental Damage is taken from Mana before Life"
+              ]
+            },
+            {
+              "id": 10561,
+              "name": "Navira's Fracturing",
+              "x": 6133.48,
+              "y": -14746.69,
+              "stats": [
+                "Grants Skill: Navira's Fracturing"
+              ]
+            },
+            {
+              "id": 13289,
+              "name": "Barya of Kelari",
+              "x": 7414.3,
+              "y": -15089.88,
+              "stats": [
+                "Grants Skill: Kelari, the Tainted Sands"
+              ]
+            },
+            {
+              "id": 14131,
+              "name": "Ruzhan's Fury",
+              "x": 5303.05,
+              "y": -14717.62,
+              "stats": [
+                "Grants Skill: Ruzhan's Fury"
+              ]
+            },
+            {
+              "id": 20701,
+              "name": "Instruments of Power",
+              "x": 6664.21,
+              "y": -14978.4,
+              "stats": [
+                "You can equip a Focus while wielding a Staff",
+                "50% reduced bonuses gained from Equipped Focus"
+              ]
+            },
+            {
+              "id": 23265,
+              "name": "Kelari's Deception",
+              "x": 7689.94,
+              "y": -14696.35,
+              "stats": [
+                "Grants Skill: Kelari's Deception"
+              ]
+            },
+            {
+              "id": 25653,
+              "name": "Kelari's Judgement",
+              "x": 7446.87,
+              "y": -14717.62,
+              "stats": [
+                "Grants Skill: Kelari's Judgement"
+              ]
+            },
+            {
+              "id": 25683,
+              "name": "Ruzhan's Reckoning",
+              "x": 5539.15,
+              "y": -14738.27,
+              "stats": [
+                "Grants Skill: Ruzhan's Reckoning"
+              ]
+            },
+            {
+              "id": 32705,
+              "name": "Barya of Navira",
+              "x": 6374.96,
+              "y": -15145.4,
+              "stats": [
+                "Grants Skill: Navira, the Last Mirage"
+              ]
+            },
+            {
+              "id": 34207,
+              "name": "Barya of Ruzhan",
+              "x": 5335.62,
+              "y": -15089.88,
+              "stats": [
+                "Grants Skill: Ruzhan, the Blazing Sword"
+              ]
+            },
+            {
+              "id": 36109,
+              "name": "Kelari's Malediction",
+              "x": 7210.77,
+              "y": -14738.27,
+              "stats": [
+                "Grants Skill: Kelari's Malediction"
+              ]
+            },
+            {
+              "id": 36891,
+              "name": "Baryanic Leylines",
+              "x": 6914.26,
+              "y": -14168.68,
+              "stats": [
+                "Non-Unique Time-Lost Jewels have 40% increased radius"
+              ]
+            },
+            {
+              "id": 43426,
+              "name": "Navira's Well",
+              "x": 6374.96,
+              "y": -14647.4,
+              "stats": [
+                "Grants Skill: Navira's Well"
+              ]
+            },
+            {
+              "id": 45602,
+              "name": "Navira's Oasis",
+              "x": 6616.44,
+              "y": -14746.69,
+              "stats": [
+                "Grants Skill: Navira's Oasis"
+              ]
+            },
+            {
+              "id": 46091,
+              "name": "The Fourth Teaching",
+              "x": 5727.94,
+              "y": -14925.48,
+              "stats": [
+                "40% more Energy Shield Recharge Rate while on Low Energy Shield",
+                "-1 second to base Energy Shield Recharge delay"
+              ]
+            },
+            {
+              "id": 56857,
+              "name": "Sacred Rituals",
+              "x": 5835.66,
+              "y": -14168.68,
+              "stats": [
+                "60% of your current Energy Shield is added to your Armour for",
+                "determining your Physical Damage Reduction from Armour"
+              ]
+            },
+            {
+              "id": 64591,
+              "name": "Ruzhan's Gambit",
+              "x": 5059.98,
+              "y": -14696.35,
+              "stats": [
+                "Grants Skill: Ruzhan's Gambit"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "Huntress": {
+      "integerId": 8,
+      "startNodeId": 50459,
+      "startCoords": [
+        1274.68,
+        735.85
+      ],
+      "startAngleDeg": 30.0,
+      "sharedStartWith": [
+        "Ranger"
+      ],
+      "mainExitNodes": [
+        {
+          "id": 13828,
+          "name": "Evasion"
+        },
+        {
+          "id": 56651,
+          "name": "Projectile Damage"
+        }
+      ],
+      "ascendancies": [
+        {
+          "name": "Amazon",
+          "internalId": "Huntress1",
+          "startNodeId": 41736,
+          "startCoords": [
+            14727.57,
+            8501.97
+          ],
+          "isSwitchableAscendancy": false,
+          "totalNodes": 19,
+          "notableCount": 9,
+          "notables": [
+            {
+              "id": 3065,
+              "name": "Mystic Harvest",
+              "x": 14633.65,
+              "y": 7644.78,
+              "stats": [
+                "Life Leech recovers based on your Elemental damage as well as Physical damage"
+              ]
+            },
+            {
+              "id": 7979,
+              "name": "Elemental Surge",
+              "x": 13747.46,
+              "y": 7936.1,
+              "stats": [
+                "When you Consume a Charge, Trigger Elemental Surge to gain 1 Fire Surge",
+                "When you Consume a Charge, Trigger Elemental Surge to gain 1 Cold Surge",
+                "When you Consume a Charge, Trigger Elemental Surge to gain 1 Lightning Surge",
+                "Grants Skill: Elemental Surge"
+              ]
+            },
+            {
+              "id": 9294,
+              "name": "Critical Strike",
+              "x": 13596.57,
+              "y": 8501.96,
+              "stats": [
+                "Chance to Hit with Attacks can exceed 100%",
+                "Gain additional Critical Hit Chance equal to 25% of excess chance to Hit with Attacks"
+              ]
+            },
+            {
+              "id": 35187,
+              "name": "In for the Kill",
+              "x": 12278.8,
+              "y": 7845.83,
+              "stats": [
+                "20% increased Movement Speed while an enemy with an Open Weakness is in your Presence",
+                "40% increased Skill Speed while an enemy with an Open Weakness is in your Presence"
+              ]
+            },
+            {
+              "id": 41008,
+              "name": "Penetrate",
+              "x": 12613.61,
+              "y": 8081.98,
+              "stats": [
+                "Attacks using your Weapons have Added Physical Damage equal",
+                "to 25% of the Accuracy Rating on the Weapon"
+              ]
+            },
+            {
+              "id": 42441,
+              "name": "Surging Avatar",
+              "x": 12683.65,
+              "y": 7811.26,
+              "stats": [
+                "When you Consume a Charge, Trigger Elemental Surge to gain 1 Fire Surge",
+                "When you Consume a Charge, Trigger Elemental Surge to gain 1 Cold Surge",
+                "When you Consume a Charge, Trigger Elemental Surge to gain 1 Lightning Surge"
+              ]
+            },
+            {
+              "id": 47312,
+              "name": "Azmeri Brew",
+              "x": 14821.45,
+              "y": 7644.89,
+              "stats": [
+                "Life Flasks also recover Mana",
+                "Mana Flasks also recover Life"
+              ]
+            },
+            {
+              "id": 55796,
+              "name": "Predatory Instinct",
+              "x": 13412.79,
+              "y": 8149.68,
+              "stats": [
+                "Reveal Weaknesses against Rare and Unique enemies",
+                "25% more damage against enemies with an Open Weakness"
+              ]
+            },
+            {
+              "id": 63254,
+              "name": "Stalking Panther",
+              "x": 14727.57,
+              "y": 7995.25,
+              "stats": [
+                "Evasion Rating from Equipped Helmet, Gloves and Boots is doubled",
+                "Evasion Rating from Equipped Body Armour is halved"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Spirit Walker",
+          "internalId": "Huntress2",
+          "startNodeId": 63493,
+          "startCoords": [
+            12801.75,
+            11152.92
+          ],
+          "isSwitchableAscendancy": false,
+          "totalNodes": 18,
+          "notableCount": 9,
+          "notables": [
+            {
+              "id": 765,
+              "name": "The Mórrigan's Balance",
+              "x": 11035.82,
+              "y": 11293.93,
+              "stats": [
+                "Companions gain added Attack damage equal to 60% of your main hand Weapon's damage"
+              ]
+            },
+            {
+              "id": 4367,
+              "name": "The Mhacha's Gift",
+              "x": 11105.41,
+              "y": 10874.43,
+              "stats": [
+                "Dodging can expend up to 2 Owl Feathers, granting Primal Bounty 100% more",
+                "Empowerment effect per additional Feather expended",
+                "Gain Owl Feathers 50% faster"
+              ]
+            },
+            {
+              "id": 27773,
+              "name": "The Catha's Guidance",
+              "x": 11473.16,
+              "y": 11041.43,
+              "stats": [
+                "Gain a Vivid Wisp when Vivid Stampede ends",
+                "Stags deal 20% more damage per leap",
+                "Stags have 20% more Shock Magnitude per leap"
+              ]
+            },
+            {
+              "id": 28254,
+              "name": "Sacred Unity",
+              "x": 12085.03,
+              "y": 10787.99,
+              "stats": [
+                "Bear Spirit gains Embrace of the Wild",
+                "Vivid Stags leap towards enemies",
+                "Central Projectile of Owl Feather-Empowered Skills leaves a trail of Soaring Ground"
+              ]
+            },
+            {
+              "id": 39887,
+              "name": "The Natural Order",
+              "x": 12243.64,
+              "y": 10187.16,
+              "stats": [
+                "Tame Beast can capture Unique Beasts",
+                "Can have up to one Unique Tamed Beast summoned",
+                "Unique Tamed Beasts have 30% increased movement speed",
+                "Unique Tamed Beasts are Possessed by random Azmeri Spirits, changing every 20 seconds"
+              ]
+            },
+            {
+              "id": 41401,
+              "name": "Vivid Stampede",
+              "x": 12042.32,
+              "y": 11274.18,
+              "stats": [
+                "Gain a Vivid Wisp for every 10 metres you move, up to a maximum of 3",
+                "Expend all Vivid Wisps to trigger Vivid Stampede when you Attack",
+                "Grants Skill: Vivid Stampede"
+              ]
+            },
+            {
+              "id": 46070,
+              "name": "Primal Bounty",
+              "x": 11648.32,
+              "y": 11521.45,
+              "stats": [
+                "Gain a Primal Owl Feather every 4 seconds, up to a maximum of 3",
+                "Expend an Owl Feather when you Dodge to trigger Primal Bounty",
+                "Grants Skill: Primal Bounty"
+              ]
+            },
+            {
+              "id": 56489,
+              "name": "Idolatry",
+              "x": 12320.27,
+              "y": 9678.11,
+              "stats": [
+                "Companions deal 10% increased damage per Idol in your Equipment",
+                "2% increased Reservation Efficiency of Skills per Idol in your Equipment",
+                "-4% to all Elemental Resistances per non-Idol Augment in your Equipment"
+              ]
+            },
+            {
+              "id": 62743,
+              "name": "Wild Protector",
+              "x": 11908.1,
+              "y": 11700.69,
+              "stats": [
+                "Grants Skill: Wild Protector"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Ritualist",
+          "internalId": "Huntress3",
+          "startNodeId": 36365,
+          "startCoords": [
+            10366.84,
+            13345.55
+          ],
+          "isSwitchableAscendancy": false,
+          "totalNodes": 19,
+          "notableCount": 8,
+          "notables": [
+            {
+              "id": 4891,
+              "name": "Intricate Sigils",
+              "x": 9935.7,
+              "y": 12637.38,
+              "stats": [
+                "+1 Charm Slot",
+                "20% more Charm Charges gained"
+              ]
+            },
+            {
+              "id": 7068,
+              "name": "Mystic Attunement",
+              "x": 7969.02,
+              "y": 12937.28,
+              "stats": [
+                "25% increased bonuses gained from Equipped Rings and Amulets"
+              ]
+            },
+            {
+              "id": 18280,
+              "name": "Mind Phylacteries",
+              "x": 9399.81,
+              "y": 12448.82,
+              "stats": [
+                "Can instead consume 20% of maximum Mana to trigger Charms with insufficient charges"
+              ]
+            },
+            {
+              "id": 30233,
+              "name": "As the Whispers Demand",
+              "x": 10201.12,
+              "y": 12473.23,
+              "stats": [
+                "Grants Skill: Ritual Sacrifice"
+              ]
+            },
+            {
+              "id": 34785,
+              "name": "Unfurled Finger",
+              "x": 8903.9,
+              "y": 13345.54,
+              "stats": [
+                "+1 Ring Slot"
+              ]
+            },
+            {
+              "id": 37046,
+              "name": "Corrupted Lifeforce",
+              "x": 10027.96,
+              "y": 11888.3,
+              "stats": [
+                "15% more Damage against Enemies affected by Blood Boils",
+                "Grants Skill: Blood Boil"
+              ]
+            },
+            {
+              "id": 38813,
+              "name": "Devotion to the King",
+              "x": 9710.31,
+              "y": 12152.1,
+              "stats": [
+                "Grants Skill: Queen's Procession"
+              ]
+            },
+            {
+              "id": 62804,
+              "name": "Wildwood Persistence",
+              "x": 9619.46,
+              "y": 12866.67,
+              "stats": [
+                "Elemental Damage also Contributes to Bleeding Magnitude",
+                "Immune to Corrupted Blood",
+                "10% increased Life Recovery rate per 5% missing Unreserved Life"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "Mercenary": {
+      "integerId": 9,
+      "startNodeId": 50986,
+      "startCoords": [
+        1.95,
+        1469.82
+      ],
+      "startAngleDeg": 89.92,
+      "sharedStartWith": [
+        "Duelist"
+      ],
+      "mainExitNodes": [
+        {
+          "id": 59779,
+          "name": "Armour and Evasion"
+        },
+        {
+          "id": 59915,
+          "name": "Projectile Damage"
+        }
+      ],
+      "ascendancies": [
+        {
+          "name": "Tactician",
+          "internalId": "Mercenary1",
+          "startNodeId": 36252,
+          "startCoords": [
+            22.56,
+            17005.42
+          ],
+          "isSwitchableAscendancy": false,
+          "totalNodes": 21,
+          "notableCount": 10,
+          "notables": [
+            {
+              "id": 1988,
+              "name": "Unleash Hell!",
+              "x": 699.39,
+              "y": 16452.67,
+              "stats": [
+                "Grants Skill: Supporting Fire"
+              ]
+            },
+            {
+              "id": 4086,
+              "name": "Strategic Embankments",
+              "x": 1230.08,
+              "y": 16170.94,
+              "stats": [
+                "Totems you place grant Embankment Auras"
+              ]
+            },
+            {
+              "id": 10371,
+              "name": "Whoever Pays Best",
+              "x": -701.72,
+              "y": 15608.24,
+              "stats": [
+                "Banners gain 5 Glory per second",
+                "Skills can store up to double their maximum Glory"
+              ]
+            },
+            {
+              "id": 15044,
+              "name": "A Solid Plan",
+              "x": -599.7,
+              "y": 16383.17,
+              "stats": [
+                "Persistent Buffs have 50% less Reservation"
+              ]
+            },
+            {
+              "id": 16249,
+              "name": "Watch How I Do It",
+              "x": -1022.7,
+              "y": 15650.51,
+              "stats": [
+                "Allies in your Presence gain added Attack Damage equal",
+                "to 25% of your main hand Weapon's damage"
+              ]
+            },
+            {
+              "id": 32637,
+              "name": "Stay Light, Use Cover",
+              "x": 250.85,
+              "y": 15307.41,
+              "stats": [
+                "Defend with 200% of Armour",
+                "Enemies have an Accuracy Penalty against you based on Distance",
+                "Maximum Chance to Evade is 50%",
+                "Maximum Physical Damage Reduction is 50%"
+              ]
+            },
+            {
+              "id": 37523,
+              "name": "Cannons, Ready!",
+              "x": 839.66,
+              "y": 16695.64,
+              "stats": [
+                "+1 to maximum number of Summoned Totems",
+                "Skills used by Totems have 30% more Skill Speed",
+                "Totems only use Skills when you fire an Attack Projectile"
+              ]
+            },
+            {
+              "id": 44371,
+              "name": "Polish That Gear",
+              "x": 250.85,
+              "y": 16153.42,
+              "stats": [
+                "Gain Deflection Rating equal to 20% of Armour",
+                "Gain 100% of Evasion Rating as extra Ailment Threshold"
+              ]
+            },
+            {
+              "id": 44746,
+              "name": "Suppressing Fire",
+              "x": -205.46,
+              "y": 16154.44,
+              "stats": [
+                "40% more Immobilisation buildup"
+              ]
+            },
+            {
+              "id": 54838,
+              "name": "Right Where We Want Them",
+              "x": -205.46,
+              "y": 15308.43,
+              "stats": [
+                "Projectile Damage builds Pin",
+                "Pinned enemies cannot perform actions"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Witchhunter",
+          "internalId": "Mercenary2",
+          "startNodeId": 7120,
+          "startCoords": [
+            -3236.58,
+            16667.24
+          ],
+          "isSwitchableAscendancy": false,
+          "totalNodes": 17,
+          "notableCount": 8,
+          "notables": [
+            {
+              "id": 3704,
+              "name": "Witchbane",
+              "x": -3232.23,
+              "y": 16029.61,
+              "stats": [
+                "Enemies have Maximum Concentration equal to 30% of their Maximum Life",
+                "Break enemy Concentration on Hit equal to 100% of Damage Dealt",
+                "Enemies regain 10% of Concentration every second if they haven't lost Concentration in the past 5 seconds"
+              ]
+            },
+            {
+              "id": 6935,
+              "name": "Ceremonial Ablution",
+              "x": -2698.41,
+              "y": 15446.82,
+              "stats": [
+                "Sorcery Ward's Barrier can also take Physical and Chaos Damage from Hits"
+              ]
+            },
+            {
+              "id": 8272,
+              "name": "Weapon Master",
+              "x": -4287.43,
+              "y": 15726.99,
+              "stats": [
+                "100 Passive Skill Points become Weapon Set Skill Points"
+              ]
+            },
+            {
+              "id": 17646,
+              "name": "Judge, Jury, and Executioner",
+              "x": -3774.76,
+              "y": 15446.82,
+              "stats": [
+                "Decimating Strike"
+              ]
+            },
+            {
+              "id": 37078,
+              "name": "Zealous Inquisition",
+              "x": -2152.76,
+              "y": 15726.99,
+              "stats": [
+                "10% chance for Enemies you Kill to Explode, dealing 100%",
+                "of their maximum Life as Physical Damage",
+                "Chance is doubled against Undead and Demons"
+              ]
+            },
+            {
+              "id": 38601,
+              "name": "Obsessive Rituals",
+              "x": -2697.28,
+              "y": 15989.95,
+              "stats": [
+                "50% less Armour and Evasion Rating",
+                "Grants Skill: Sorcery Ward"
+              ]
+            },
+            {
+              "id": 46535,
+              "name": "No Mercy",
+              "x": -3232.23,
+              "y": 15446.82,
+              "stats": [
+                "Deal up to 40% more Damage to Enemies based on their missing Concentration"
+              ]
+            },
+            {
+              "id": 61973,
+              "name": "Pitiless Killer",
+              "x": -3775.88,
+              "y": 15989.95,
+              "stats": [
+                "Culling Strike"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Gemling Legionnaire",
+          "internalId": "Mercenary3",
+          "startNodeId": 55536,
+          "startCoords": [
+            -6354.19,
+            15658.84
+          ],
+          "isSwitchableAscendancy": false,
+          "totalNodes": 17,
+          "notableCount": 8,
+          "notables": [
+            {
+              "id": 11641,
+              "name": "Essence of Virtue",
+              "x": -6956.51,
+              "y": 14769.58,
+              "stats": [
+                "Grants Skill: Virtuous Barrier"
+              ]
+            },
+            {
+              "id": 14429,
+              "name": "Advanced Thaumaturgy",
+              "x": -7228.27,
+              "y": 13755.35,
+              "stats": [
+                "Gem Quality grants Socketed Skills an additional effect"
+              ]
+            },
+            {
+              "id": 30996,
+              "name": "Gem Studded",
+              "x": -5748.0,
+              "y": 14772.26,
+              "stats": [
+                "For each colour of Socketed Support Gem that is most numerous, gain:",
+                "Red: Hits against you have no Critical Damage Bonus",
+                "Blue: Skills have 30% less cost",
+                "Green: 40% less Movement Speed Penalty from using Skills while Moving"
+              ]
+            },
+            {
+              "id": 36728,
+              "name": "Thaumaturgical Infusion",
+              "x": -5475.72,
+              "y": 13756.1,
+              "stats": [
+                "+1% to Maximum Cold Resistance per 3 Blue Support Gems Socketed",
+                "+1% to Maximum Fire Resistance per 3 Red Support Gems Socketed",
+                "+1% to Maximum Lightning Resistance per 3 Green Support Gems Socketed"
+              ]
+            },
+            {
+              "id": 53108,
+              "name": "Adaptive Capability",
+              "x": -5511.89,
+              "y": 15007.15,
+              "stats": [
+                "Attribute Requirements of Gems can be satisified by your highest Attribute"
+              ]
+            },
+            {
+              "id": 57819,
+              "name": "Integrated Efficiency",
+              "x": -5872.89,
+              "y": 14003.15,
+              "stats": [
+                "Skills deal 20% increased Damage per Connected Red Support Gem",
+                "Skills have 6% increased Skill Speed per Connected Green Support Gem",
+                "Skills have 20% increased Critical Hit Chance per Connected Blue Support Gem"
+              ]
+            },
+            {
+              "id": 58591,
+              "name": "Enhanced Effectiveness",
+              "x": -5239.08,
+              "y": 13989.06,
+              "stats": [
+                "20% less Attributes",
+                "Inherent bonuses gained from Attributes are doubled"
+              ]
+            },
+            {
+              "id": 60287,
+              "name": "Implanted Gems",
+              "x": -7448.82,
+              "y": 14166.97,
+              "stats": []
+            }
+          ]
+        }
+      ]
+    },
+    "Monk": {
+      "integerId": 10,
+      "startNodeId": 44683,
+      "startCoords": [
+        1270.43,
+        -728.84
+      ],
+      "startAngleDeg": -29.84,
+      "sharedStartWith": [
+        "Shadow"
+      ],
+      "mainExitNodes": [
+        {
+          "id": 10364,
+          "name": "Attack Damage"
+        },
+        {
+          "id": 52980,
+          "name": "Evasion and Energy Shield"
+        }
+      ],
+      "ascendancies": [
+        {
+          "name": "Martial Artist",
+          "internalId": "Monk1",
+          "startNodeId": 11495,
+          "startCoords": [
+            14750.43,
+            -8462.25
+          ],
+          "isSwitchableAscendancy": false,
+          "totalNodes": 17,
+          "notableCount": 8,
+          "notables": [
+            {
+              "id": 1739,
+              "name": "Hollow Form Technique",
+              "x": 13179.17,
+              "y": -9005.95,
+              "stats": [
+                "Grants Skill: Hollow Form"
+              ]
+            },
+            {
+              "id": 17356,
+              "name": "Hollow Resonance Technique",
+              "x": 12928.91,
+              "y": -8613.12,
+              "stats": [
+                "Grants Skill: Hollow Resonance"
+              ]
+            },
+            {
+              "id": 19370,
+              "name": "Hollow Focus Technique",
+              "x": 13882.75,
+              "y": -8899.6,
+              "stats": [
+                "Grants Skill: Hollow Focus"
+              ]
+            },
+            {
+              "id": 39552,
+              "name": "Runic Meridians",
+              "x": 13815.01,
+              "y": -8461.61,
+              "stats": [
+                "Can tattoo Runes onto your body, gaining",
+                "additional Rune-only sockets:",
+                "1 Helmet socket",
+                "2 Body Armour sockets",
+                "1 Gloves socket",
+                "1 Boots socket"
+              ]
+            },
+            {
+              "id": 39595,
+              "name": "Way of the Stonefist",
+              "x": 14262.63,
+              "y": -8158.66,
+              "stats": [
+                "Gloves you equip have their Base Type transformed to Fists of Stone while equipped, and",
+                "their Explicit Modifiers are transformed into more powerful related Modifiers",
+                "Ignore Attribute Requirements to equip Gloves"
+              ]
+            },
+            {
+              "id": 41751,
+              "name": "Martial Adept",
+              "x": 13940.01,
+              "y": -8163.1,
+              "stats": [
+                "When you gain Combo, gain an additional Combo",
+                "-0.2 seconds to current Energy Shield Recharge delay per Combo expended when using Skills"
+              ]
+            },
+            {
+              "id": 51546,
+              "name": "Way of the Mountain",
+              "x": 14743.58,
+              "y": -7197.88,
+              "stats": [
+                "100% Surpassing chance per enemy Power to gain Mountain's Teachings on Immobilising an enemy, up to a maximum of 30",
+                "Lose a Mountain's Teaching when you are Hit, or when you use or Sustain an Attack that benefits from Mountain's Teachings"
+              ]
+            },
+            {
+              "id": 61586,
+              "name": "Martial Master",
+              "x": 14594.51,
+              "y": -8187.84,
+              "stats": [
+                "Skills can build and retain Combo regardless of Weapon Set",
+                "Gain Combo from all Attack Hits"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Invoker",
+          "internalId": "Monk2",
+          "startNodeId": 9994,
+          "startCoords": [
+            16074.93,
+            -5465.25
+          ],
+          "isSwitchableAscendancy": false,
+          "totalNodes": 20,
+          "notableCount": 9,
+          "notables": [
+            {
+              "id": 7621,
+              "name": "I am the Thunder...",
+              "x": 15566.39,
+              "y": -4975.29,
+              "stats": [
+                "Gain 15% of Damage as Extra Lightning Damage",
+                "25% chance on Shocking Enemies to created Shocked Ground"
+              ]
+            },
+            {
+              "id": 8143,
+              "name": "Lead me through Grace...",
+              "x": 15217.48,
+              "y": -6093.96,
+              "stats": [
+                "+1 to Spirit for every 8 Item Energy Shield on Equipped Body Armour",
+                "+1 to Spirit for every 20 Evasion Rating on Equipped Body Armour",
+                "Cannot gain Spirit from Equipment"
+              ]
+            },
+            {
+              "id": 12876,
+              "name": "Faith is a Choice",
+              "x": 15413.01,
+              "y": -5492.51,
+              "stats": [
+                "Grants Skill: Meditate"
+              ]
+            },
+            {
+              "id": 23587,
+              "name": "I am the Blizzard...",
+              "x": 15396.35,
+              "y": -5269.82,
+              "stats": [
+                "Gain 15% of Damage as Extra Cold Damage",
+                "On Freezing Enemies create Chilled Ground"
+              ]
+            },
+            {
+              "id": 52448,
+              "name": "...and Scatter Them to the Winds",
+              "x": 15904.99,
+              "y": -3913.47,
+              "stats": [
+                "Trigger Elemental Expression on Melee Critical Hit",
+                "Grants Skill: Elemental Expression"
+              ]
+            },
+            {
+              "id": 63236,
+              "name": "The Soul Springs Eternal",
+              "x": 15767.59,
+              "y": -4878.37,
+              "stats": [
+                "Meta Skills gain 35% more Energy",
+                "Meta Skills have 50% increased Reservation Efficiency"
+              ]
+            },
+            {
+              "id": 63713,
+              "name": "Sunder my Enemies...",
+              "x": 16190.69,
+              "y": -4408.31,
+              "stats": [
+                "Critical Hits ignore non-negative Enemy Monster Elemental Resistances"
+              ]
+            },
+            {
+              "id": 64031,
+              "name": "...and I Shall Rage",
+              "x": 15221.03,
+              "y": -4972.25,
+              "stats": [
+                "Grants Skill: Unbound Avatar"
+              ]
+            },
+            {
+              "id": 65173,
+              "name": "...and Protect me from Harm",
+              "x": 14646.08,
+              "y": -6093.96,
+              "stats": [
+                "Physical Damage Reduction from Armour is based on your combined Armour and Evasion Rating",
+                "25% less Evasion Rating"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Acolyte of Chayula",
+          "internalId": "Monk3",
+          "startNodeId": 74,
+          "startCoords": [
+            16747.38,
+            -2258.35
+          ],
+          "isSwitchableAscendancy": false,
+          "totalNodes": 21,
+          "notableCount": 10,
+          "notables": [
+            {
+              "id": 3781,
+              "name": "Threads of Chaos",
+              "x": 16291.5,
+              "y": -1117.12,
+              "stats": []
+            },
+            {
+              "id": 18826,
+              "name": "Order of the Keepers",
+              "x": 16823.75,
+              "y": -1093.21,
+              "stats": [
+                "Grants Skill: Keeper of the Flame"
+              ]
+            },
+            {
+              "id": 25781,
+              "name": "Sap of Nightmares",
+              "x": 15749.92,
+              "y": -2424.6,
+              "stats": [
+                "Leech recovers based on Chaos Damage as well as Physical Damage"
+              ]
+            },
+            {
+              "id": 31116,
+              "name": "Grasp of the Void",
+              "x": 16643.57,
+              "y": -1319.86,
+              "stats": [
+                "Grants Skill: Void Illusion"
+              ]
+            },
+            {
+              "id": 34567,
+              "name": "Archon of Chayula",
+              "x": 14994.72,
+              "y": -2769.2,
+              "stats": [
+                "Grants Skill: Archon of Chayula"
+              ]
+            },
+            {
+              "id": 34817,
+              "name": "Herald of the Dreamer",
+              "x": 16055.7,
+              "y": -2838.74,
+              "stats": [
+                "Grants Skill: Herald of Chayula"
+              ]
+            },
+            {
+              "id": 41076,
+              "name": "Shared Teachings",
+              "x": 16055.7,
+              "y": -357.96,
+              "stats": [
+                "You and your Keeper of the Flame Melee Hits grant the other Flame Training",
+                "Grants Skill: Dreamer's Path"
+              ]
+            },
+            {
+              "id": 50098,
+              "name": "Waking Dream",
+              "x": 16251.25,
+              "y": -1712.44,
+              "stats": [
+                "Grants Skill: Into the Breach"
+              ]
+            },
+            {
+              "id": 52395,
+              "name": "Lucid Dreaming",
+              "x": 16026.54,
+              "y": -1095.06,
+              "stats": [
+                "Remnants you create have 50% increased effect",
+                "Remnants can be collected from 50% further away"
+              ]
+            },
+            {
+              "id": 59759,
+              "name": "Chayula's Gift",
+              "x": 15972.24,
+              "y": -2609.46,
+              "stats": [
+                "+10% to Maximum Chaos Resistance",
+                "20% of Physical Damage taken as Chaos Damage",
+                "Chaos Resistance is doubled"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "Druid": {
+      "integerId": 11,
+      "startNodeId": 61525,
+      "startCoords": [
+        -1245.18,
+        -728.9
+      ],
+      "startAngleDeg": -149.66,
+      "sharedStartWith": [
+        "Templar"
+      ],
+      "mainExitNodes": [
+        {
+          "id": 13855,
+          "name": "Armour and Energy Shield"
+        },
+        {
+          "id": 50084,
+          "name": "Spell and Attack Damage"
+        }
+      ],
+      "ascendancies": [
+        {
+          "name": "Oracle",
+          "internalId": "Druid1",
+          "startNodeId": 42761,
+          "startCoords": [
+            -15429.42,
+            -7133.65
+          ],
+          "isSwitchableAscendancy": false,
+          "totalNodes": 17,
+          "notableCount": 8,
+          "notables": [
+            {
+              "id": 4197,
+              "name": "Converging Paths",
+              "x": -13802.12,
+              "y": -6993.49,
+              "stats": [
+                "Grants Skill: Moment of Vulnerability"
+              ]
+            },
+            {
+              "id": 5571,
+              "name": "The Unseen Path",
+              "x": -14740.37,
+              "y": -6204.44,
+              "stats": [
+                "Walk the Paths Not Taken"
+              ]
+            },
+            {
+              "id": 30904,
+              "name": "Harmony Within",
+              "x": -14269.24,
+              "y": -6880.39,
+              "stats": [
+                "Hit damage is taken from Mana before Life if your current Mana is higher than your current Life",
+                "15% less maximum Life",
+                "15% less maximum Mana"
+              ]
+            },
+            {
+              "id": 32905,
+              "name": "Entwined Realities",
+              "x": -13422.19,
+              "y": -6730.58,
+              "stats": [
+                "Non-Keystone Passive Skills in Very Large Radius of allocated Keystone Passive Skills can be allocated without being connected to your tree"
+              ]
+            },
+            {
+              "id": 34313,
+              "name": "The Lesser Harm",
+              "x": -14740.31,
+              "y": -7563.49,
+              "stats": [
+                "Enemy Critical Hit Chance against you is Unlucky",
+                "Damage of Enemies Hitting you is Unlucky"
+              ]
+            },
+            {
+              "id": 37782,
+              "name": "Fateful Vision",
+              "x": -13802.12,
+              "y": -6765.45,
+              "stats": [
+                "Grants Skill: Align Fate"
+              ]
+            },
+            {
+              "id": 52374,
+              "name": "Unnamed Heartwood",
+              "x": -14269.24,
+              "y": -7319.84,
+              "stats": [
+                "+1 to maximum number of Summoned Totems",
+                "Totems die 6 seconds after their Life is reduced to 0",
+                "50% increased Cost Efficiency of Skills used by Totems"
+              ]
+            },
+            {
+              "id": 55135,
+              "name": "Forced Outcome",
+              "x": -13422.19,
+              "y": -7021.96,
+              "stats": [
+                "Inevitable Critical Hits"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Shaman",
+          "internalId": "Druid2",
+          "startNodeId": 35535,
+          "startCoords": [
+            -13774.11,
+            -9961.43
+          ],
+          "isSwitchableAscendancy": false,
+          "totalNodes": 17,
+          "notableCount": 8,
+          "notables": [
+            {
+              "id": 16204,
+              "name": "Sacred Flow",
+              "x": -13343.31,
+              "y": -9798.01,
+              "stats": [
+                "+40 to Spirit for each of your empty Charm slots"
+              ]
+            },
+            {
+              "id": 28745,
+              "name": "Bringer of the Apocalypse",
+              "x": -11596.53,
+              "y": -10125.17,
+              "stats": [
+                "Grants Skill: Apocalypse"
+              ]
+            },
+            {
+              "id": 35762,
+              "name": "Furious Wellspring",
+              "x": -12066.25,
+              "y": -9798.01,
+              "stats": [
+                "No Inherent loss of Rage",
+                "Regenerate 6% of your maximum Rage per second",
+                "Increases and Reductions to Mana Regeneration Rate also apply to Rage Regeneration Rate",
+                "Skills have +5 to Rage cost",
+                "+7 to Maximum Rage"
+              ]
+            },
+            {
+              "id": 42253,
+              "name": "Wisdom of the Maji",
+              "x": -13046.09,
+              "y": -9365.55,
+              "stats": [
+                "Gain the benefits of Bonded modifiers on Runes and Idols"
+              ]
+            },
+            {
+              "id": 56933,
+              "name": "Druidic Champion",
+              "x": -12066.25,
+              "y": -8825.54,
+              "stats": [
+                "Every 2 Rage also grants 1% more Spell damage"
+              ]
+            },
+            {
+              "id": 58646,
+              "name": "Reactive Growth",
+              "x": -11861.6,
+              "y": -8825.57,
+              "stats": [
+                "Adapt to the highest Elemental Damage Type of each Hit you take",
+                "10% less Elemental Damage taken",
+                "10% less Damage taken of each Elemental Damage Type per matching Adaptation"
+              ]
+            },
+            {
+              "id": 61983,
+              "name": "Avatar of Evolution",
+              "x": -11861.61,
+              "y": -9944.99,
+              "stats": [
+                "5% of Physical Damage taken as Fire Damage",
+                "5% of Physical Damage taken as Lightning Damage",
+                "5% of Physical Damage taken as Cold Damage",
+                "Adaptations have a duration of 5 seconds",
+                "Double Adaptation Effect"
+              ]
+            },
+            {
+              "id": 62523,
+              "name": "Turning of the Seasons",
+              "x": -11591.48,
+              "y": -8825.57,
+              "stats": [
+                "Gain 10% of Damage as Extra Damage of a random Element",
+                "Enemies in your Presence have Exposure"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "druid_ascendancies_detailed": {
+    "Shaman": {
+      "startNodeId": 35535,
+      "classStartId": 61525,
+      "nodes": [
+        {
+          "id": 35535,
+          "name": "Shaman",
+          "type": "AscendancyStart",
+          "x": -13774.11,
+          "y": -9961.43,
+          "stats": [],
+          "neighbors": [
+            1855,
+            28022,
+            33824,
+            54512,
+            61722
+          ],
+          "pathFromAscStart": [
+            35535
+          ],
+          "ascPointsFromStart": 0
+        },
+        {
+          "id": 16204,
+          "name": "Sacred Flow",
+          "type": "Notable",
+          "x": -13343.31,
+          "y": -9798.01,
+          "stats": [
+            "+40 to Spirit for each of your empty Charm slots"
+          ],
+          "neighbors": [
+            1855
+          ],
+          "pathFromAscStart": [
+            35535,
+            1855,
+            16204
+          ],
+          "ascPointsFromStart": 2
+        },
+        {
+          "id": 28745,
+          "name": "Bringer of the Apocalypse",
+          "type": "Notable",
+          "x": -11596.53,
+          "y": -10125.17,
+          "stats": [
+            "Grants Skill: Apocalypse"
+          ],
+          "neighbors": [
+            26063
+          ],
+          "pathFromAscStart": [
+            35535,
+            28022,
+            62523,
+            26063,
+            28745
+          ],
+          "ascPointsFromStart": 4
+        },
+        {
+          "id": 35762,
+          "name": "Furious Wellspring",
+          "type": "Notable",
+          "x": -12066.25,
+          "y": -9798.01,
+          "stats": [
+            "No Inherent loss of Rage",
+            "Regenerate 6% of your maximum Rage per second",
+            "Increases and Reductions to Mana Regeneration Rate also apply to Rage Regeneration Rate",
+            "Skills have +5 to Rage cost",
+            "+7 to Maximum Rage"
+          ],
+          "neighbors": [
+            35920
+          ],
+          "pathFromAscStart": [
+            35535,
+            54512,
+            56933,
+            35920,
+            35762
+          ],
+          "ascPointsFromStart": 4
+        },
+        {
+          "id": 42253,
+          "name": "Wisdom of the Maji",
+          "type": "Notable",
+          "x": -13046.09,
+          "y": -9365.55,
+          "stats": [
+            "Gain the benefits of Bonded modifiers on Runes and Idols"
+          ],
+          "neighbors": [
+            33824
+          ],
+          "pathFromAscStart": [
+            35535,
+            33824,
+            42253
+          ],
+          "ascPointsFromStart": 2
+        },
+        {
+          "id": 56933,
+          "name": "Druidic Champion",
+          "type": "Notable",
+          "x": -12066.25,
+          "y": -8825.54,
+          "stats": [
+            "Every 2 Rage also grants 1% more Spell damage"
+          ],
+          "neighbors": [
+            35920,
+            54512
+          ],
+          "pathFromAscStart": [
+            35535,
+            54512,
+            56933
+          ],
+          "ascPointsFromStart": 2
+        },
+        {
+          "id": 58646,
+          "name": "Reactive Growth",
+          "type": "Notable",
+          "x": -11861.6,
+          "y": -8825.57,
+          "stats": [
+            "Adapt to the highest Elemental Damage Type of each Hit you take",
+            "10% less Elemental Damage taken",
+            "10% less Damage taken of each Elemental Damage Type per matching Adaptation"
+          ],
+          "neighbors": [
+            46654,
+            61722
+          ],
+          "pathFromAscStart": [
+            35535,
+            61722,
+            58646
+          ],
+          "ascPointsFromStart": 2
+        },
+        {
+          "id": 61983,
+          "name": "Avatar of Evolution",
+          "type": "Notable",
+          "x": -11861.61,
+          "y": -9944.99,
+          "stats": [
+            "5% of Physical Damage taken as Fire Damage",
+            "5% of Physical Damage taken as Lightning Damage",
+            "5% of Physical Damage taken as Cold Damage",
+            "Adaptations have a duration of 5 seconds",
+            "Double Adaptation Effect"
+          ],
+          "neighbors": [
+            46654
+          ],
+          "pathFromAscStart": [
+            35535,
+            61722,
+            58646,
+            46654,
+            61983
+          ],
+          "ascPointsFromStart": 4
+        },
+        {
+          "id": 62523,
+          "name": "Turning of the Seasons",
+          "type": "Notable",
+          "x": -11591.48,
+          "y": -8825.57,
+          "stats": [
+            "Gain 10% of Damage as Extra Damage of a random Element",
+            "Enemies in your Presence have Exposure"
+          ],
+          "neighbors": [
+            26063,
+            28022
+          ],
+          "pathFromAscStart": [
+            35535,
+            28022,
+            62523
+          ],
+          "ascPointsFromStart": 2
+        },
+        {
+          "id": 1855,
+          "name": "Flask Recovery",
+          "type": "Small",
+          "x": -13343.31,
+          "y": -9364.87,
+          "stats": [
+            "20% increased Life and Mana Recovery from Flasks"
+          ],
+          "neighbors": [
+            16204,
+            35535
+          ],
+          "pathFromAscStart": [
+            35535,
+            1855
+          ],
+          "ascPointsFromStart": 1
+        },
+        {
+          "id": 26063,
+          "name": "Elemental Damage",
+          "type": "Small",
+          "x": -11593.35,
+          "y": -9477.96,
+          "stats": [
+            "12% increased Elemental Damage"
+          ],
+          "neighbors": [
+            28745,
+            62523
+          ],
+          "pathFromAscStart": [
+            35535,
+            28022,
+            62523,
+            26063
+          ],
+          "ascPointsFromStart": 3
+        },
+        {
+          "id": 28022,
+          "name": "Elemental Damage",
+          "type": "Small",
+          "x": -12225.82,
+          "y": -8325.53,
+          "stats": [
+            "12% increased Elemental Damage"
+          ],
+          "neighbors": [
+            35535,
+            62523
+          ],
+          "pathFromAscStart": [
+            35535,
+            28022
+          ],
+          "ascPointsFromStart": 1
+        },
+        {
+          "id": 33824,
+          "name": "Defences",
+          "type": "Small",
+          "x": -13046.09,
+          "y": -8932.55,
+          "stats": [
+            "10% increased Armour, Evasion and Energy Shield"
+          ],
+          "neighbors": [
+            35535,
+            42253
+          ],
+          "pathFromAscStart": [
+            35535,
+            33824
+          ],
+          "ascPointsFromStart": 1
+        },
+        {
+          "id": 35920,
+          "name": "Maximum Rage",
+          "type": "Small",
+          "x": -12066.25,
+          "y": -9322.2,
+          "stats": [
+            "+3 to Maximum Rage"
+          ],
+          "neighbors": [
+            35762,
+            56933
+          ],
+          "pathFromAscStart": [
+            35535,
+            54512,
+            56933,
+            35920
+          ],
+          "ascPointsFromStart": 3
+        },
+        {
+          "id": 46654,
+          "name": "Elemental Resistances",
+          "type": "Small",
+          "x": -11861.61,
+          "y": -9385.3,
+          "stats": [
+            "+3% to all Elemental Resistances"
+          ],
+          "neighbors": [
+            58646,
+            61983
+          ],
+          "pathFromAscStart": [
+            35535,
+            61722,
+            58646,
+            46654
+          ],
+          "ascPointsFromStart": 3
+        },
+        {
+          "id": 54512,
+          "name": "Maximum Rage",
+          "type": "Small",
+          "x": -12768.94,
+          "y": -8698.47,
+          "stats": [
+            "+3 to Maximum Rage"
+          ],
+          "neighbors": [
+            35535,
+            56933
+          ],
+          "pathFromAscStart": [
+            35535,
+            54512
+          ],
+          "ascPointsFromStart": 1
+        },
+        {
+          "id": 61722,
+          "name": "Elemental Resistances",
+          "type": "Small",
+          "x": -12504.31,
+          "y": -8525.87,
+          "stats": [
+            "+3% to all Elemental Resistances"
+          ],
+          "neighbors": [
+            35535,
+            58646
+          ],
+          "pathFromAscStart": [
+            35535,
+            61722
+          ],
+          "ascPointsFromStart": 1
+        }
+      ]
+    },
+    "Oracle": {
+      "startNodeId": 42761,
+      "classStartId": 61525,
+      "nodes": [
+        {
+          "id": 42761,
+          "name": "Oracle",
+          "type": "AscendancyStart",
+          "x": -15429.42,
+          "y": -7133.65,
+          "stats": [],
+          "neighbors": [
+            11335,
+            15275,
+            21284,
+            25092,
+            39659,
+            56505
+          ],
+          "pathFromAscStart": [
+            42761
+          ],
+          "ascPointsFromStart": 0
+        },
+        {
+          "id": 4197,
+          "name": "Converging Paths",
+          "type": "Notable",
+          "x": -13802.12,
+          "y": -6993.49,
+          "stats": [
+            "Grants Skill: Moment of Vulnerability"
+          ],
+          "neighbors": [
+            56505
+          ],
+          "pathFromAscStart": [
+            42761,
+            56505,
+            4197
+          ],
+          "ascPointsFromStart": 2
+        },
+        {
+          "id": 5571,
+          "name": "The Unseen Path",
+          "type": "Notable",
+          "x": -14740.37,
+          "y": -6204.44,
+          "stats": [
+            "Walk the Paths Not Taken"
+          ],
+          "neighbors": [
+            11335,
+            47190
+          ],
+          "pathFromAscStart": [
+            42761,
+            11335,
+            5571
+          ],
+          "ascPointsFromStart": 2
+        },
+        {
+          "id": 30904,
+          "name": "Harmony Within",
+          "type": "Notable",
+          "x": -14269.24,
+          "y": -6880.39,
+          "stats": [
+            "Hit damage is taken from Mana before Life if your current Mana is higher than your current Life",
+            "15% less maximum Life",
+            "15% less maximum Mana"
+          ],
+          "neighbors": [
+            21284
+          ],
+          "pathFromAscStart": [
+            42761,
+            21284,
+            30904
+          ],
+          "ascPointsFromStart": 2
+        },
+        {
+          "id": 32905,
+          "name": "Entwined Realities",
+          "type": "Notable",
+          "x": -13422.19,
+          "y": -6730.58,
+          "stats": [
+            "Non-Keystone Passive Skills in Very Large Radius of allocated Keystone Passive Skills can be allocated without being connected to your tree"
+          ],
+          "neighbors": [
+            47190
+          ],
+          "pathFromAscStart": [
+            42761,
+            11335,
+            5571,
+            47190,
+            32905
+          ],
+          "ascPointsFromStart": 4
+        },
+        {
+          "id": 34313,
+          "name": "The Lesser Harm",
+          "type": "Notable",
+          "x": -14740.31,
+          "y": -7563.49,
+          "stats": [
+            "Enemy Critical Hit Chance against you is Unlucky",
+            "Damage of Enemies Hitting you is Unlucky"
+          ],
+          "neighbors": [
+            378,
+            25092
+          ],
+          "pathFromAscStart": [
+            42761,
+            25092,
+            34313
+          ],
+          "ascPointsFromStart": 2
+        },
+        {
+          "id": 37782,
+          "name": "Fateful Vision",
+          "type": "Notable",
+          "x": -13802.12,
+          "y": -6765.45,
+          "stats": [
+            "Grants Skill: Align Fate"
+          ],
+          "neighbors": [
+            39659
+          ],
+          "pathFromAscStart": [
+            42761,
+            39659,
+            37782
+          ],
+          "ascPointsFromStart": 2
+        },
+        {
+          "id": 52374,
+          "name": "Unnamed Heartwood",
+          "type": "Notable",
+          "x": -14269.24,
+          "y": -7319.84,
+          "stats": [
+            "+1 to maximum number of Summoned Totems",
+            "Totems die 6 seconds after their Life is reduced to 0",
+            "50% increased Cost Efficiency of Skills used by Totems"
+          ],
+          "neighbors": [
+            15275
+          ],
+          "pathFromAscStart": [
+            42761,
+            15275,
+            52374
+          ],
+          "ascPointsFromStart": 2
+        },
+        {
+          "id": 55135,
+          "name": "Forced Outcome",
+          "type": "Notable",
+          "x": -13422.19,
+          "y": -7021.96,
+          "stats": [
+            "Inevitable Critical Hits"
+          ],
+          "neighbors": [
+            378
+          ],
+          "pathFromAscStart": [
+            42761,
+            25092,
+            34313,
+            378,
+            55135
+          ],
+          "ascPointsFromStart": 4
+        },
+        {
+          "id": 378,
+          "name": "Critical Hit Chance",
+          "type": "Small",
+          "x": -13802.12,
+          "y": -7564.49,
+          "stats": [
+            "12% increased Critical Hit Chance"
+          ],
+          "neighbors": [
+            34313,
+            55135
+          ],
+          "pathFromAscStart": [
+            42761,
+            25092,
+            34313,
+            378
+          ],
+          "ascPointsFromStart": 3
+        },
+        {
+          "id": 11335,
+          "name": "Passive Point",
+          "type": "Small",
+          "x": -15088.69,
+          "y": -6650.58,
+          "stats": [
+            "Grants 1 Passive Skill Point"
+          ],
+          "neighbors": [
+            5571,
+            42761
+          ],
+          "pathFromAscStart": [
+            42761,
+            11335
+          ],
+          "ascPointsFromStart": 1
+        },
+        {
+          "id": 15275,
+          "name": "Totem Cast and Attack Speed",
+          "type": "Small",
+          "x": -14860.33,
+          "y": -7131.96,
+          "stats": [
+            "Spells Cast by Totems have 5% increased Cast Speed",
+            "Attacks used by Totems have 5% increased Attack Speed"
+          ],
+          "neighbors": [
+            42761,
+            52374
+          ],
+          "pathFromAscStart": [
+            42761,
+            15275
+          ],
+          "ascPointsFromStart": 1
+        },
+        {
+          "id": 21284,
+          "name": "Life and Mana Regeneration Rate",
+          "type": "Small",
+          "x": -14860.33,
+          "y": -6880.39,
+          "stats": [
+            "8% increased Life Regeneration rate",
+            "8% increased Mana Regeneration Rate"
+          ],
+          "neighbors": [
+            30904,
+            42761
+          ],
+          "pathFromAscStart": [
+            42761,
+            21284
+          ],
+          "ascPointsFromStart": 1
+        },
+        {
+          "id": 25092,
+          "name": "Critical Damage Bonus on You",
+          "type": "Small",
+          "x": -15089.91,
+          "y": -7131.96,
+          "stats": [
+            "Hits against you have 12% reduced Critical Damage Bonus"
+          ],
+          "neighbors": [
+            34313,
+            42761
+          ],
+          "pathFromAscStart": [
+            42761,
+            25092
+          ],
+          "ascPointsFromStart": 1
+        },
+        {
+          "id": 39659,
+          "name": "Spell Damage",
+          "type": "Small",
+          "x": -14740.31,
+          "y": -6765.43,
+          "stats": [
+            "12% increased Spell Damage"
+          ],
+          "neighbors": [
+            37782,
+            42761
+          ],
+          "pathFromAscStart": [
+            42761,
+            39659
+          ],
+          "ascPointsFromStart": 1
+        },
+        {
+          "id": 47190,
+          "name": "Passive Point",
+          "type": "Small",
+          "x": -13802.12,
+          "y": -6204.44,
+          "stats": [
+            "Grants 1 Passive Skill Point"
+          ],
+          "neighbors": [
+            5571,
+            32905
+          ],
+          "pathFromAscStart": [
+            42761,
+            11335,
+            5571,
+            47190
+          ],
+          "ascPointsFromStart": 3
+        },
+        {
+          "id": 56505,
+          "name": "Immobilisation Buildup",
+          "type": "Small",
+          "x": -14740.31,
+          "y": -6993.49,
+          "stats": [
+            "20% increased Immobilisation Buildup"
+          ],
+          "neighbors": [
+            4197,
+            42761
+          ],
+          "pathFromAscStart": [
+            42761,
+            56505
+          ],
+          "ascPointsFromStart": 1
+        }
+      ]
+    }
+  },
+  "druid_switchable_nodes": [
+    {
+      "id": 1143,
+      "defaultName": "Spell Critical Damage",
+      "druidName": "Life Regeneration",
+      "isNotable": false,
+      "hopFromDruid": 2,
+      "x": -2030.44,
+      "y": -1011.11,
+      "druidStats": [
+        "Regenerate 0.2% of maximum Life per second"
+      ]
+    },
+    {
+      "id": 28446,
+      "defaultName": "Attack Area",
+      "druidName": "Spell and Attack Damage",
+      "isNotable": false,
+      "hopFromDruid": 2,
+      "x": -2072.88,
+      "y": -852.69,
+      "druidStats": [
+        "10% increased Spell Damage",
+        "10% increased Attack Damage"
+      ]
+    },
+    {
+      "id": 12430,
+      "defaultName": "Melee Damage",
+      "druidName": "Spell and Attack Damage",
+      "isNotable": false,
+      "hopFromDruid": 3,
+      "x": -2231.3,
+      "y": -810.25,
+      "druidStats": [
+        "8% increased Spell Damage",
+        "8% increased Attack Damage"
+      ]
+    },
+    {
+      "id": 58170,
+      "defaultName": "Spell Damage",
+      "druidName": "Life Regeneration",
+      "isNotable": false,
+      "hopFromDruid": 3,
+      "x": -2146.4,
+      "y": -1127.07,
+      "druidStats": [
+        "Regenerate 0.2% of maximum Life per second"
+      ]
+    },
+    {
+      "id": 17584,
+      "defaultName": "Attack Area",
+      "druidName": "Spell and Attack Damage",
+      "isNotable": false,
+      "hopFromDruid": 4,
+      "x": -2347.26,
+      "y": -926.21,
+      "druidStats": [
+        "8% increased Spell Damage",
+        "8% increased Attack Damage"
+      ]
+    },
+    {
+      "id": 61067,
+      "defaultName": "Spell Critical Damage",
+      "druidName": "Life Regeneration",
+      "isNotable": false,
+      "hopFromDruid": 4,
+      "x": -2304.82,
+      "y": -1084.63,
+      "druidStats": [
+        "Regenerate 0.2% of maximum Life per second"
+      ]
+    },
+    {
+      "id": 6898,
+      "defaultName": "Relentless Vindicator",
+      "druidName": "Guardian of the Wilds",
+      "isNotable": true,
+      "hopFromDruid": 5,
+      "x": -2774.37,
+      "y": -1070.72,
+      "druidStats": [
+        "Gain 5% of Damage as Extra Damage of a random Element",
+        "10% increased Damage",
+        "+5 to Strength and Intelligence"
+      ]
+    },
+    {
+      "id": 28950,
+      "defaultName": "Devoted Protector",
+      "druidName": "Bastion of the Forest",
+      "isNotable": true,
+      "hopFromDruid": 5,
+      "x": -2308.21,
+      "y": -1862.64,
+      "druidStats": [
+        "15% increased Armour",
+        "+15% of Armour also applies to Elemental Damage",
+        "10% faster start of Energy Shield Recharge",
+        "+5 to Strength and Intelligence"
+      ]
+    },
+    {
+      "id": 17655,
+      "defaultName": "Aura Effect",
+      "druidName": "Damage",
+      "isNotable": false,
+      "hopFromDruid": 7,
+      "x": -3139.43,
+      "y": -1812.64,
+      "druidStats": [
+        "8% increased Damage"
+      ]
+    },
+    {
+      "id": 39540,
+      "defaultName": "Critical Damage",
+      "druidName": "Skill Speed while Shapeshifted",
+      "isNotable": false,
+      "hopFromDruid": 7,
+      "x": -3723.74,
+      "y": -1688.4,
+      "druidStats": [
+        "3% increased Skill Speed while Shapeshifted"
+      ]
+    },
+    {
+      "id": 58651,
+      "defaultName": "Minion Damage",
+      "druidName": "Armour and Energy Shield",
+      "isNotable": false,
+      "hopFromDruid": 7,
+      "x": -3323.99,
+      "y": -2380.78,
+      "druidStats": [
+        "12% increased Armour",
+        "12% increased maximum Energy Shield"
+      ]
+    },
+    {
+      "id": 5777,
+      "defaultName": "Deadly Swarm",
+      "druidName": "Natural Essence",
+      "isNotable": true,
+      "hopFromDruid": 8,
+      "x": -3114.55,
+      "y": -2353.21,
+      "druidStats": [
+        "16% increased Armour",
+        "16% increased maximum Energy Shield",
+        "20% increased Elemental Ailment Threshold"
+      ]
+    },
+    {
+      "id": 18465,
+      "defaultName": "Cruel Fate",
+      "druidName": "Primal Spirit",
+      "isNotable": true,
+      "hopFromDruid": 8,
+      "x": -3595.14,
+      "y": -1520.81,
+      "druidStats": [
+        "15% increased Physical Damage while Shapeshifted",
+        "8% increased Skill Speed while Shapeshifted"
+      ]
+    },
+    {
+      "id": 36602,
+      "defaultName": "Critical Damage",
+      "druidName": "Skill Speed while Shapeshifted",
+      "isNotable": false,
+      "hopFromDruid": 8,
+      "x": -3407.76,
+      "y": -1423.27,
+      "druidStats": [
+        "3% increased Skill Speed while Shapeshifted"
+      ]
+    },
+    {
+      "id": 44951,
+      "defaultName": "Minion Damage",
+      "druidName": "Armour and Energy Shield",
+      "isNotable": false,
+      "hopFromDruid": 8,
+      "x": -2936.39,
+      "y": -2239.71,
+      "druidStats": [
+        "12% increased Armour",
+        "12% increased maximum Energy Shield"
+      ]
+    },
+    {
+      "id": 50558,
+      "defaultName": "Aura Effect",
+      "druidName": "Damage",
+      "isNotable": false,
+      "hopFromDruid": 8,
+      "x": -3704.08,
+      "y": -2138.64,
+      "druidStats": [
+        "8% increased Damage"
+      ]
+    },
+    {
+      "id": 64299,
+      "defaultName": "Bolstering Presence",
+      "druidName": "Harbinger of Disaster",
+      "isNotable": true,
+      "hopFromDruid": 8,
+      "x": -3423.49,
+      "y": -1976.64,
+      "druidStats": [
+        "10% increased Damage",
+        "10% increased Area Damage"
+      ]
+    },
+    {
+      "id": 12462,
+      "defaultName": "Aura Effect",
+      "druidName": "Damage",
+      "isNotable": false,
+      "hopFromDruid": 9,
+      "x": -3570.71,
+      "y": -2061.64,
+      "druidStats": [
+        "8% increased Damage"
+      ]
+    }
+  ],
+  "druid_nearby_notables": {
+    "wyvern_and_shapeshift": [
+      {
+        "id": 18465,
+        "name": "Primal Spirit",
+        "hopFromDruid": 8,
+        "x": -3595.14,
+        "y": -1520.81,
+        "stats": [
+          "15% increased Physical Damage while Shapeshifted",
+          "8% increased Skill Speed while Shapeshifted"
+        ],
+        "druidSwitchableFrom": "Cruel Fate"
+      },
+      {
+        "id": 48649,
+        "name": "Insulating Hide",
+        "hopFromDruid": 8,
+        "x": -3943.26,
+        "y": -1152.64,
+        "stats": [
+          "20% faster start of Energy Shield Recharge while Shapeshifted",
+          "+20% of Armour also applies to Elemental Damage while Shapeshifted"
+        ]
+      },
+      {
+        "id": 57002,
+        "name": "Rough Carapace",
+        "hopFromDruid": 10,
+        "x": -4148.17,
+        "y": -647.7,
+        "stats": [
+          "Gain Physical Thorns damage equal to 8% of maximum Life while Shapeshifted"
+        ],
+        "unlockConstraint": {
+          "ascendancy": "Oracle",
+          "nodes": [
+            5571
+          ]
+        }
+      },
+      {
+        "id": 8916,
+        "name": "Bashing Beast",
+        "hopFromDruid": 11,
+        "x": -5074.09,
+        "y": -1300.35,
+        "stats": [
+          "Enemies you Heavy Stun while Shapeshifted are Intimidated for 6 seconds"
+        ]
+      },
+      {
+        "id": 17260,
+        "name": "Piercing Claw",
+        "hopFromDruid": 12,
+        "x": -5884.67,
+        "y": -935.43,
+        "stats": [
+          "Damage Penetrates 15% of Enemy Elemental Resistances while Shapeshifted"
+        ]
+      },
+      {
+        "id": 29881,
+        "name": "Surging Beast",
+        "hopFromDruid": 12,
+        "x": -5376.63,
+        "y": -3509.7,
+        "stats": [
+          "Gain Arcane Surge when you Shapeshift to Human form after",
+          "being Shapeshifted for at least 8 seconds"
+        ]
+      },
+      {
+        "id": 61703,
+        "name": "Sharpened Claw",
+        "hopFromDruid": 12,
+        "x": -6340.92,
+        "y": -813.18,
+        "stats": [
+          "30% increased Physical Damage while Shapeshifted"
+        ]
+      },
+      {
+        "id": 35417,
+        "name": "Wyvern's Breath",
+        "hopFromDruid": 13,
+        "x": -5971.85,
+        "y": -2042.76,
+        "stats": [
+          "40% increased Elemental Ailment Application if you have Shapeshifted to an Animal form Recently"
+        ]
+      },
+      {
+        "id": 41620,
+        "name": "Bear's Roar",
+        "hopFromDruid": 13,
+        "x": -5562.78,
+        "y": -2451.83,
+        "stats": [
+          "40% increased Stun buildup if you have Shapeshifted to an Animal form Recently"
+        ]
+      },
+      {
+        "id": 52618,
+        "name": "Boon of the Beast",
+        "hopFromDruid": 13,
+        "x": -6573.27,
+        "y": -3222.72,
+        "stats": [
+          "When you Shapeshift to Human form, gain 10% increased Spell Damage per second you were Shapeshifted, up to a maximum of 80%, for 8 seconds"
+        ]
+      },
+      {
+        "id": 57921,
+        "name": "Wolf's Claw",
+        "hopFromDruid": 13,
+        "x": -6121.57,
+        "y": -2601.55,
+        "stats": [
+          "40% increased Attack Damage if you have Shapeshifted to an Animal form Recently"
+        ]
+      },
+      {
+        "id": 32353,
+        "name": "Swift Claw",
+        "hopFromDruid": 14,
+        "x": -6138.12,
+        "y": -968.8,
+        "stats": [
+          "8% increased Skill Speed while Shapeshifted"
+        ]
+      },
+      {
+        "id": 479,
+        "name": "Hidden Forms",
+        "hopFromDruid": 15,
+        "x": -6036.75,
+        "y": -1514.07,
+        "stats": [
+          "Gain 8% of Damage as Extra Damage of a random Element while Shapeshifted"
+        ],
+        "unlockConstraint": {
+          "ascendancy": "Oracle",
+          "nodes": [
+            5571
+          ]
+        }
+      },
+      {
+        "id": 28408,
+        "name": "Invigorating Hate",
+        "hopFromDruid": 15,
+        "x": -8943.24,
+        "y": -835.17,
+        "stats": [
+          "Consume all Rage when Shapeshifting to Human form to recover 1% of maximum life per Rage Consumed"
+        ]
+      },
+      {
+        "id": 28892,
+        "name": "Primal Rage",
+        "hopFromDruid": 15,
+        "x": -8609.24,
+        "y": -835.17,
+        "stats": [
+          "+12 to maximum Rage while Shapeshifted"
+        ]
+      },
+      {
+        "id": 9328,
+        "name": "Spirit of the Bear",
+        "hopFromDruid": 16,
+        "x": -9903.54,
+        "y": -6537.44,
+        "stats": [
+          "50% increased Damage against Immobilised Enemies while Shapeshifted",
+          "25% increased Stun buildup while Shapeshifted"
+        ]
+      },
+      {
+        "id": 41935,
+        "name": "Hide of the Bear",
+        "hopFromDruid": 16,
+        "x": -9155.13,
+        "y": -6541.86,
+        "stats": [
+          "25% increased Stun Threshold while Shapeshifted",
+          "40% increased Armour while Shapeshifted",
+          "+1% to Maximum Fire Resistance while Shapeshifted"
+        ]
+      },
+      {
+        "id": 17725,
+        "name": "Gelid Fangs",
+        "hopFromDruid": 17,
+        "x": -7063.4,
+        "y": -2210.02,
+        "stats": [
+          "Fragment Skills have 35% increased Freeze Buildup",
+          "Damage Penetrates 10% of Enemy Elemental Resistances while Shapeshifted"
+        ]
+      },
+      {
+        "id": 30395,
+        "name": "Shattering Claws",
+        "hopFromDruid": 17,
+        "x": -7117.39,
+        "y": -2467.53,
+        "stats": [
+          "Fragments have a 20% chance to Detonate a second time"
+        ]
+      },
+      {
+        "id": 34617,
+        "name": "Conall the Hunted",
+        "hopFromDruid": 17,
+        "x": -5810.95,
+        "y": -7066.13,
+        "stats": [
+          "+15% of Armour also applies to Elemental Damage",
+          "5% faster start of Energy Shield Recharge",
+          "Immune to Bleeding while Shapeshifted",
+          "Immune to Maim while Shapeshifted"
+        ]
+      },
+      {
+        "id": 36100,
+        "name": "Molten Claw",
+        "hopFromDruid": 18,
+        "x": -9522.16,
+        "y": -6739.15,
+        "stats": [
+          "Gain 8% of Damage as Extra Fire Damage while Shapeshifted"
+        ]
+      },
+      {
+        "id": 55450,
+        "name": "Rallying Form",
+        "hopFromDruid": 18,
+        "x": -8158.57,
+        "y": -5860.05,
+        "stats": [
+          "Companions in your Presence have Onslaught while you are Shapeshifted"
+        ]
+      },
+      {
+        "id": 3348,
+        "name": "Spirit of the Wolf",
+        "hopFromDruid": 19,
+        "x": -10649.96,
+        "y": -3726.96,
+        "stats": [
+          "Damage Penetrates 12% of Enemy Elemental Resistances while Shapeshifted",
+          "6% increased Skill Speed while Shapeshifted"
+        ]
+      },
+      {
+        "id": 18972,
+        "name": "Echoes of Ferocity",
+        "hopFromDruid": 19,
+        "x": -9524.42,
+        "y": -6265.02,
+        "stats": [
+          "15% Surpassing chance for Shapeshift Slam Skills you use yourself to cause an Aftershock"
+        ],
+        "unlockConstraint": {
+          "ascendancy": "Oracle",
+          "nodes": [
+            5571
+          ]
+        }
+      },
+      {
+        "id": 26104,
+        "name": "Spirit of the Wyvern",
+        "hopFromDruid": 19,
+        "x": -8692.57,
+        "y": -7703.87,
+        "stats": [
+          "20% increased Accuracy Rating while Shapeshifted",
+          "25% increased Elemental Damage while Shapeshifted"
+        ]
+      }
+    ],
+    "rage": [
+      {
+        "id": 45422,
+        "name": "Anger Management",
+        "hopFromDruid": 11,
+        "x": -4914.48,
+        "y": -3550.97,
+        "stats": [
+          "+15 to Maximum Rage",
+          "200% faster start of inherent Rage loss"
+        ],
+        "unlockConstraint": {
+          "ascendancy": "Oracle",
+          "nodes": [
+            5571
+          ]
+        }
+      },
+      {
+        "id": 10873,
+        "name": "Bestial Rage",
+        "hopFromDruid": 13,
+        "x": -6239.27,
+        "y": -2888.72,
+        "stats": [
+          "Gain 1 Rage on Melee Hit",
+          "Every 10 Rage also grants 12% increased Physical Damage"
+        ]
+      },
+      {
+        "id": 52348,
+        "name": "Tukohama's Fury",
+        "hopFromDruid": 14,
+        "x": -5919.84,
+        "y": 1712.34,
+        "stats": [
+          "Gain 3 Rage when you summon a Totem",
+          "Every Rage also grants 1% increased Totem Damage",
+          "Every Rage also grants 1% increased Totem Stun Buildup"
+        ]
+      },
+      {
+        "id": 28408,
+        "name": "Invigorating Hate",
+        "hopFromDruid": 15,
+        "x": -8943.24,
+        "y": -835.17,
+        "stats": [
+          "Consume all Rage when Shapeshifting to Human form to recover 1% of maximum life per Rage Consumed"
+        ]
+      },
+      {
+        "id": 28892,
+        "name": "Primal Rage",
+        "hopFromDruid": 15,
+        "x": -8609.24,
+        "y": -835.17,
+        "stats": [
+          "+12 to maximum Rage while Shapeshifted"
+        ]
+      },
+      {
+        "id": 42660,
+        "name": "Commanding Rage",
+        "hopFromDruid": 15,
+        "x": -7912.15,
+        "y": -604.36,
+        "stats": [
+          "Every five Rage also grants you 2% increased Minion Attack Speed",
+          "Every Rage also grants you 1% increased Minion Damage"
+        ]
+      },
+      {
+        "id": 8881,
+        "name": "Unforgiving",
+        "hopFromDruid": 17,
+        "x": -6722.37,
+        "y": 3368.19,
+        "stats": [
+          "+4 to Maximum Rage",
+          "Inherent loss of Rage is 20% slower"
+        ]
+      },
+      {
+        "id": 49550,
+        "name": "Prolonged Fury",
+        "hopFromDruid": 18,
+        "x": -3510.46,
+        "y": 4283.58,
+        "stats": [
+          "Inherent loss of Rage is 25% slower"
+        ]
+      },
+      {
+        "id": 52764,
+        "name": "Mystical Rage",
+        "hopFromDruid": 18,
+        "x": -8664.77,
+        "y": -6876.46,
+        "stats": [
+          "Every Rage also grants 2% increased Spell Damage"
+        ]
+      },
+      {
+        "id": 29372,
+        "name": "Sudden Infuriation",
+        "hopFromDruid": 19,
+        "x": -4599.57,
+        "y": 4776.73,
+        "stats": [
+          "4% chance that if you would gain Rage on Hit, you instead gain up to your maximum Rage"
+        ]
+      },
+      {
+        "id": 54937,
+        "name": "Vengeful Fury",
+        "hopFromDruid": 19,
+        "x": -10171.33,
+        "y": 1201.49,
+        "stats": [
+          "Gain 5 Rage when Hit by an Enemy",
+          "Every Rage also grants 1% increased Armour"
+        ]
+      },
+      {
+        "id": 9323,
+        "name": "Craving Slaughter",
+        "hopFromDruid": 20,
+        "x": -10697.53,
+        "y": -2831.12,
+        "stats": [
+          "+15 maximum Rage if you've used a Skill that Requires Glory in the past 20 seconds"
+        ]
+      },
+      {
+        "id": 32932,
+        "name": "Ichlotl's Inferno",
+        "hopFromDruid": 21,
+        "x": -4207.37,
+        "y": 4928.45,
+        "stats": [
+          "Every Rage also grants 1% increased Fire Damage"
+        ]
+      },
+      {
+        "id": 53187,
+        "name": "Warlord Berserker",
+        "hopFromDruid": 21,
+        "x": -5071.69,
+        "y": 6012.7,
+        "stats": [
+          "40% reduced Presence Area of Effect",
+          "Allies in your Presence Regenerate 5 Rage per second if you have gained Rage Recently"
+        ]
+      },
+      {
+        "id": 62439,
+        "name": "Enraged Reaver",
+        "hopFromDruid": 22,
+        "x": -8953.57,
+        "y": 7046.06,
+        "stats": [
+          "+10 to Maximum Rage while wielding an Axe"
+        ]
+      }
+    ],
+    "power_charge": [
+      {
+        "id": 38532,
+        "name": "Thirst for Power",
+        "hopFromDruid": 14,
+        "x": -8308.57,
+        "y": -4625.78,
+        "stats": [
+          "25% chance when you gain a Power Charge to gain an additional Power Charge"
+        ]
+      },
+      {
+        "id": 1104,
+        "name": "Lust for Power",
+        "hopFromDruid": 15,
+        "x": -5901.86,
+        "y": -5259.83,
+        "stats": [
+          "20% chance when you gain a Power Charge to gain an additional Power Charge"
+        ]
+      },
+      {
+        "id": 54289,
+        "name": "Gift of the Plains",
+        "hopFromDruid": 15,
+        "x": -7915.44,
+        "y": -3108.31,
+        "stats": [
+          "10% chance that if you would gain Power Charges, you instead gain up to",
+          "your maximum number of Power Charges"
+        ],
+        "unlockConstraint": {
+          "ascendancy": "Oracle",
+          "nodes": [
+            5571
+          ]
+        }
+      },
+      {
+        "id": 58198,
+        "name": "Well of Power",
+        "hopFromDruid": 19,
+        "x": -6580.5,
+        "y": -8082.37,
+        "stats": [
+          "20% increased Critical Damage Bonus if you've consumed a Power Charge in the past 8 seconds",
+          "Recover 3% of maximum Mana when you consume a Power Charge"
+        ]
+      },
+      {
+        "id": 27176,
+        "name": "The Power Within",
+        "hopFromDruid": 20,
+        "x": 2869.51,
+        "y": -3557.39,
+        "stats": [
+          "40% increased Critical Damage Bonus if you've gained a Power Charge Recently"
+        ]
+      },
+      {
+        "id": 59387,
+        "name": "Infusion of Power",
+        "hopFromDruid": 20,
+        "x": 2081.9,
+        "y": -8262.87,
+        "stats": [
+          "Gain a Power Charge when you consume an Elemental Infusion"
+        ]
+      }
+    ],
+    "fire_and_ignite": [
+      {
+        "id": 53294,
+        "name": "Burn Away",
+        "hopFromDruid": 10,
+        "x": -3498.41,
+        "y": 321.55,
+        "stats": [
+          "15% increased Fire Damage",
+          "10% increased Ignite Magnitude",
+          "Damage Penetrates 10% Fire Resistance"
+        ]
+      },
+      {
+        "id": 28482,
+        "name": "Total Incineration",
+        "hopFromDruid": 12,
+        "x": -5701.72,
+        "y": -4295.65,
+        "stats": [
+          "10% increased Ignite Duration on Enemies",
+          "25% increased Damage with Hits against Ignited Enemies"
+        ]
+      },
+      {
+        "id": 51335,
+        "name": "Affliction Enforcer",
+        "hopFromDruid": 12,
+        "x": -655.02,
+        "y": -3928.97,
+        "stats": [
+          "40% increased Flammability Magnitude",
+          "20% increased Freeze Buildup",
+          "20% increased chance to Shock"
+        ]
+      },
+      {
+        "id": 6544,
+        "name": "Burning Strikes",
+        "hopFromDruid": 13,
+        "x": -5312.05,
+        "y": 1369.25,
+        "stats": [
+          "Gain 12% of Physical Damage as Extra Fire Damage"
+        ]
+      },
+      {
+        "id": 24655,
+        "name": "Breath of Fire",
+        "hopFromDruid": 14,
+        "x": -705.03,
+        "y": -5123.73,
+        "stats": [
+          "15% increased Fire Damage",
+          "Damage Penetrates 15% Fire Resistance",
+          "+10 to Strength"
+        ]
+      },
+      {
+        "id": 31326,
+        "name": "Slow Burn",
+        "hopFromDruid": 14,
+        "x": -2856.78,
+        "y": -7098.53,
+        "stats": [
+          "20% increased Ignite Magnitude",
+          "20% increased Ignite Duration on Enemies"
+        ]
+      },
+      {
+        "id": 54911,
+        "name": "Firestarter",
+        "hopFromDruid": 14,
+        "x": -2528.78,
+        "y": -7098.53,
+        "stats": [
+          "80% increased Flammability Magnitude",
+          "Enemies Ignited by you have -15% to Fire Resistance"
+        ]
+      },
+      {
+        "id": 63037,
+        "name": "Sigil of Fire",
+        "hopFromDruid": 14,
+        "x": -7335.89,
+        "y": -851.7,
+        "stats": [
+          "30% increased Damage with Hits against Ignited Enemies"
+        ]
+      },
+      {
+        "id": 20511,
+        "name": "Cremating Cries",
+        "hopFromDruid": 15,
+        "x": -8156.53,
+        "y": -3363.34,
+        "stats": [
+          "Empowered Attacks Gain 15% of Physical Damage as Extra Fire damage"
+        ]
+      },
+      {
+        "id": 36333,
+        "name": "Explosive Empowerment",
+        "hopFromDruid": 15,
+        "x": -8156.53,
+        "y": -3941.84,
+        "stats": [
+          "Empowered Attacks deal 20% increased Damage",
+          "Enemies you kill with Empowered Attacks have a 10% chance to Explode, dealing a tenth of their maximum Life as Fire Damage"
+        ]
+      },
+      {
+        "id": 37619,
+        "name": "Rhythm of Fire",
+        "hopFromDruid": 15,
+        "x": -6598.9,
+        "y": -4269.04,
+        "stats": [
+          "20% increased Fire Damage",
+          "5% Surpassing chance for Slam Skills to cause an Aftershock"
+        ]
+      },
+      {
+        "id": 8554,
+        "name": "Burning Nature",
+        "hopFromDruid": 16,
+        "x": -7739.15,
+        "y": -371.11,
+        "stats": [
+          "25% increased Fire Damage",
+          "15% increased Ignite Duration on Enemies"
+        ]
+      },
+      {
+        "id": 24438,
+        "name": "Ngamahu's Scorching",
+        "hopFromDruid": 16,
+        "x": -5524.8,
+        "y": 2410.92,
+        "stats": [
+          "Totems have 20% additional Physical Damage Reduction",
+          "50% reduced duration of Ignites inflicted on you while you have a Totem",
+          "Gain 10% of Damage as Extra Fire Damage while you have a Totem"
+        ]
+      },
+      {
+        "id": 41935,
+        "name": "Hide of the Bear",
+        "hopFromDruid": 16,
+        "x": -9155.13,
+        "y": -6541.86,
+        "stats": [
+          "25% increased Stun Threshold while Shapeshifted",
+          "40% increased Armour while Shapeshifted",
+          "+1% to Maximum Fire Resistance while Shapeshifted"
+        ]
+      },
+      {
+        "id": 43584,
+        "name": "Flare",
+        "hopFromDruid": 16,
+        "x": -3730.49,
+        "y": 3428.79,
+        "stats": [
+          "Gain 15% of Damage as Extra Fire Damage if you've consumed an Endurance Charge in the past 8 seconds"
+        ]
+      },
+      {
+        "id": 65016,
+        "name": "Intense Flames",
+        "hopFromDruid": 16,
+        "x": -2982.03,
+        "y": -6931.53,
+        "stats": [
+          "35% increased Damage with Hits against Burning Enemies"
+        ]
+      },
+      {
+        "id": 12940,
+        "name": "Cower Before the First Ones",
+        "hopFromDruid": 17,
+        "x": -5663.48,
+        "y": -10584.71,
+        "stats": [
+          "30% increased Fire Damage",
+          "30% increased Cold Damage",
+          "30% increased Lightning Damage",
+          "30% increased Chaos Damage",
+          "30% increased Physical Damage"
+        ],
+        "unlockConstraint": {
+          "ascendancy": "Oracle",
+          "nodes": [
+            5571
+          ]
+        }
+      },
+      {
+        "id": 21206,
+        "name": "Explosive Impact",
+        "hopFromDruid": 17,
+        "x": -2403.53,
+        "y": -6931.53,
+        "stats": [
+          "15% increased Area of Effect",
+          "Burning Enemies you kill have a 5% chance to Explode, dealing a",
+          "tenth of their maximum Life as Fire Damage"
+        ]
+      },
+      {
+        "id": 28542,
+        "name": "The Molten One's Gift",
+        "hopFromDruid": 17,
+        "x": -3819.0,
+        "y": 3968.02,
+        "stats": [
+          "+10% to Fire Resistance",
+          "15% increased effect of Fully Broken Armour",
+          "Fully Broken Armour you inflict also increases Fire Damage Taken from Hits"
+        ]
+      },
+      {
+        "id": 43939,
+        "name": "Melting Flames",
+        "hopFromDruid": 17,
+        "x": -8526.46,
+        "y": -5419.21,
+        "stats": [
+          "Enemies Ignited by you permanently take 1% increased Fire Damage for each second they have ever been Ignited by you, up to a maximum of 10%"
+        ]
+      },
+      {
+        "id": 53030,
+        "name": "Immolation",
+        "hopFromDruid": 17,
+        "x": -8778.46,
+        "y": -5561.24,
+        "stats": [
+          "25% increased Ignite Magnitude",
+          "+10 to Strength"
+        ]
+      },
+      {
+        "id": 56112,
+        "name": "Extinguishing Exhalation",
+        "hopFromDruid": 17,
+        "x": -8323.53,
+        "y": -3652.59,
+        "stats": [
+          "Remove Ignite when you Warcry"
+        ]
+      },
+      {
+        "id": 61354,
+        "name": "Infernal Limit",
+        "hopFromDruid": 17,
+        "x": -763.99,
+        "y": -9489.3,
+        "stats": [
+          "+1 to maximum Fire Infusions"
+        ]
+      },
+      {
+        "id": 36100,
+        "name": "Molten Claw",
+        "hopFromDruid": 18,
+        "x": -9522.16,
+        "y": -6739.15,
+        "stats": [
+          "Gain 8% of Damage as Extra Fire Damage while Shapeshifted"
+        ]
+      },
+      {
+        "id": 4627,
+        "name": "Climate Change",
+        "hopFromDruid": 19,
+        "x": 494.7,
+        "y": -8654.42,
+        "stats": [
+          "Gain 25% of Cold Damage as Extra Fire Damage against Frozen targets",
+          "20% increased Freeze Buildup"
+        ]
+      }
+    ],
+    "attack_and_melee": [
+      {
+        "id": 18465,
+        "name": "Primal Spirit",
+        "hopFromDruid": 8,
+        "x": -3595.14,
+        "y": -1520.81,
+        "stats": [
+          "15% increased Physical Damage while Shapeshifted",
+          "8% increased Skill Speed while Shapeshifted"
+        ],
+        "druidSwitchableFrom": "Cruel Fate"
+      },
+      {
+        "id": 5710,
+        "name": "Brutal",
+        "hopFromDruid": 9,
+        "x": -2864.46,
+        "y": 1160.01,
+        "stats": [
+          "10% increased Stun Buildup",
+          "16% increased Melee Damage",
+          "+10 to Strength"
+        ]
+      },
+      {
+        "id": 34308,
+        "name": "Personal Touch",
+        "hopFromDruid": 10,
+        "x": -4755.58,
+        "y": -2258.53,
+        "stats": [
+          "20% increased Attack Damage",
+          "12% increased Immobilisation Buildup"
+        ]
+      },
+      {
+        "id": 65193,
+        "name": "Viciousness",
+        "hopFromDruid": 10,
+        "x": -4519.41,
+        "y": -1849.46,
+        "stats": [
+          "3% increased Attack Speed per Enemy within 2 metres",
+          "+10 to Dexterity"
+        ]
+      },
+      {
+        "id": 11886,
+        "name": "Mauling Stuns",
+        "hopFromDruid": 11,
+        "x": -5067.78,
+        "y": -1582.83,
+        "stats": [
+          "40% increased Stun Buildup against enemies within 2 metres",
+          "20% increased Melee Damage against Heavy Stunned enemies"
+        ]
+      },
+      {
+        "id": 39857,
+        "name": "Mentorship",
+        "hopFromDruid": 11,
+        "x": -5647.86,
+        "y": -1915.04,
+        "stats": [
+          "Minions have 15% reduced Attack Speed",
+          "Minions have 15% reduced Cast Speed",
+          "Minions deal 100% increased Damage with Command Skills"
+        ],
+        "unlockConstraint": {
+          "ascendancy": "Oracle",
+          "nodes": [
+            5571
+          ]
+        }
+      },
+      {
+        "id": 45363,
+        "name": "Smash",
+        "hopFromDruid": 11,
+        "x": -3810.67,
+        "y": 1067.77,
+        "stats": [
+          "20% increased Melee Damage",
+          "40% increased Melee Damage against Heavy Stunned enemies"
+        ]
+      },
+      {
+        "id": 10873,
+        "name": "Bestial Rage",
+        "hopFromDruid": 13,
+        "x": -6239.27,
+        "y": -2888.72,
+        "stats": [
+          "Gain 1 Rage on Melee Hit",
+          "Every 10 Rage also grants 12% increased Physical Damage"
+        ]
+      },
+      {
+        "id": 39083,
+        "name": "Blood Rush",
+        "hopFromDruid": 13,
+        "x": -4542.4,
+        "y": 925.6,
+        "stats": [
+          "6% increased Skill Speed",
+          "6% of Skill Mana Costs Converted to Life Costs"
+        ]
+      },
+      {
+        "id": 57921,
+        "name": "Wolf's Claw",
+        "hopFromDruid": 13,
+        "x": -6121.57,
+        "y": -2601.55,
+        "stats": [
+          "40% increased Attack Damage if you have Shapeshifted to an Animal form Recently"
+        ]
+      },
+      {
+        "id": 32353,
+        "name": "Swift Claw",
+        "hopFromDruid": 14,
+        "x": -6138.12,
+        "y": -968.8,
+        "stats": [
+          "8% increased Skill Speed while Shapeshifted"
+        ]
+      },
+      {
+        "id": 10727,
+        "name": "Emboldening Casts",
+        "hopFromDruid": 15,
+        "x": -9137.76,
+        "y": -4542.71,
+        "stats": [
+          "12% increased Attack Damage for each different Non-Instant Spell you've used in the past 8 seconds"
+        ]
+      },
+      {
+        "id": 42070,
+        "name": "Saqawal's Guidance",
+        "hopFromDruid": 15,
+        "x": -6401.88,
+        "y": -5623.51,
+        "stats": [
+          "20% increased Elemental Damage with Attacks",
+          "15% increased Accuracy Rating",
+          "+10 to Dexterity"
+        ]
+      },
+      {
+        "id": 42660,
+        "name": "Commanding Rage",
+        "hopFromDruid": 15,
+        "x": -7912.15,
+        "y": -604.36,
+        "stats": [
+          "Every five Rage also grants you 2% increased Minion Attack Speed",
+          "Every Rage also grants you 1% increased Minion Damage"
+        ]
+      },
+      {
+        "id": 64240,
+        "name": "Battle Fever",
+        "hopFromDruid": 15,
+        "x": -7951.09,
+        "y": -155.26,
+        "stats": [
+          "4% increased Skill Speed",
+          "25% increased Physical Damage"
+        ]
+      },
+      {
+        "id": 1087,
+        "name": "Shockwaves",
+        "hopFromDruid": 16,
+        "x": -3903.7,
+        "y": 2820.63,
+        "stats": [
+          "25% increased Area of Effect if you've Stunned an Enemy with a Two Handed Melee Weapon Recently"
+        ]
+      },
+      {
+        "id": 10602,
+        "name": "Reaving",
+        "hopFromDruid": 16,
+        "x": -4710.06,
+        "y": 2516.93,
+        "stats": [
+          "8% increased Attack Speed with One Handed Weapons",
+          "+15 to Dexterity"
+        ]
+      },
+      {
+        "id": 20558,
+        "name": "Among the Hordes",
+        "hopFromDruid": 16,
+        "x": -8143.43,
+        "y": -2761.74,
+        "stats": [
+          "3% increased Movement Speed",
+          "15% increased Attack Damage",
+          "Minions have 10% increased Movement Speed"
+        ]
+      },
+      {
+        "id": 20963,
+        "name": "Calculated Hunter",
+        "hopFromDruid": 16,
+        "x": -9411.14,
+        "y": -875.71,
+        "stats": [
+          "5% reduced Skill Speed",
+          "50% increased Critical Damage Bonus against Unique Enemies"
+        ],
+        "unlockConstraint": {
+          "ascendancy": "Oracle",
+          "nodes": [
+            5571
+          ]
+        }
+      },
+      {
+        "id": 52392,
+        "name": "Singular Purpose",
+        "hopFromDruid": 16,
+        "x": -4548.94,
+        "y": 2820.63,
+        "stats": [
+          "5% reduced Attack Speed",
+          "20% increased Stun Buildup",
+          "40% increased Damage with Two Handed Weapons"
+        ]
+      },
+      {
+        "id": 21213,
+        "name": "Cirel of Tarth's Light",
+        "hopFromDruid": 17,
+        "x": -9354.92,
+        "y": -3744.48,
+        "stats": [
+          "+10% of Armour also applies to Elemental Damage",
+          "10% faster start of Energy Shield Recharge",
+          "10% increased Light Radius",
+          "10% increased Accuracy Rating",
+          "10% increased Area of Effect"
+        ]
+      },
+      {
+        "id": 27096,
+        "name": "Rustle of the Leaves",
+        "hopFromDruid": 17,
+        "x": -10631.36,
+        "y": -6410.36,
+        "stats": [
+          "40% increased Totem Placement speed",
+          "Spells Cast by Totems have 6% increased Cast Speed",
+          "Attacks used by Totems have 6% increased Attack Speed"
+        ],
+        "unlockConstraint": {
+          "ascendancy": "Oracle",
+          "nodes": [
+            5571
+          ]
+        }
+      },
+      {
+        "id": 42914,
+        "name": "Ball and Chain",
+        "hopFromDruid": 17,
+        "x": -10656.83,
+        "y": -4446.87,
+        "stats": [
+          "15% increased Damage with Flails",
+          "6% increased Attack Speed with Flails"
+        ]
+      },
+      {
+        "id": 45177,
+        "name": "Strike True",
+        "hopFromDruid": 17,
+        "x": -2570.08,
+        "y": 3675.95,
+        "stats": [
+          "20% increased Accuracy Rating",
+          "+10 to Dexterity"
+        ]
+      },
+      {
+        "id": 61404,
+        "name": "Equilibrium",
+        "hopFromDruid": 17,
+        "x": -8468.97,
+        "y": -2457.13,
+        "stats": [
+          "30% increased Attack Damage if you've Cast a Spell Recently",
+          "10% increased Cast Speed if you've Attacked Recently"
+        ]
+      }
+    ],
+    "critical": [
+      {
+        "id": 60014,
+        "name": "Scent of Blood",
+        "hopFromDruid": 8,
+        "x": -3919.17,
+        "y": -698.68,
+        "stats": [
+          "5% increased Movement Speed",
+          "20% increased Bleeding Duration",
+          "40% increased Magnitude of Bleeding you inflict with Critical Hits"
+        ],
+        "unlockConstraint": {
+          "ascendancy": "Oracle",
+          "nodes": [
+            5571
+          ]
+        }
+      },
+      {
+        "id": 8531,
+        "name": "Planned Departure",
+        "hopFromDruid": 12,
+        "x": -3276.2,
+        "y": -4571.18,
+        "stats": [
+          "35% increased Critical Damage Bonus against Enemies that have exited your Presence Recently"
+        ]
+      },
+      {
+        "id": 24483,
+        "name": "Direct Approach",
+        "hopFromDruid": 12,
+        "x": -3685.27,
+        "y": -4807.35,
+        "stats": [
+          "40% increased Critical Damage Bonus against Unique Enemies"
+        ]
+      },
+      {
+        "id": 43711,
+        "name": "Thornhide",
+        "hopFromDruid": 12,
+        "x": -6534.69,
+        "y": 360.58,
+        "stats": [
+          "+6% to Thorns Critical Hit Chance"
+        ]
+      },
+      {
+        "id": 27303,
+        "name": "Vulgar Methods",
+        "hopFromDruid": 13,
+        "x": -6242.72,
+        "y": 1242.89,
+        "stats": [
+          "10% reduced maximum Mana",
+          "35% increased Magnitude of Non-Damaging Ailments you inflict with Critical Hits",
+          "+15 to Strength"
+        ]
+      },
+      {
+        "id": 50562,
+        "name": "Barbaric Strength",
+        "hopFromDruid": 13,
+        "x": -5809.7,
+        "y": 1242.89,
+        "stats": [
+          "35% increased Critical Damage Bonus",
+          "10% increased Mana Cost of Skills",
+          "+15 to Strength"
+        ]
+      },
+      {
+        "id": 5501,
+        "name": "Critical Overload",
+        "hopFromDruid": 14,
+        "x": 0.0,
+        "y": -4439.9,
+        "stats": [
+          "20% increased Critical Spell Damage Bonus",
+          "20% increased Spell Damage if you've dealt a Critical Hit Recently"
+        ]
+      },
+      {
+        "id": 11428,
+        "name": "Exhaust All Power",
+        "hopFromDruid": 15,
+        "x": -7447.28,
+        "y": -5424.03,
+        "stats": [
+          "Archon recovery period expires 30% slower",
+          "15% increased effect of Archon Buffs on you",
+          "Archon Buffs also grant 30% increased Critical Damage Bonus"
+        ],
+        "unlockConstraint": {
+          "ascendancy": "Oracle",
+          "nodes": [
+            5571
+          ]
+        }
+      },
+      {
+        "id": 10398,
+        "name": "Sudden Escalation",
+        "hopFromDruid": 16,
+        "x": 295.49,
+        "y": -7475.75,
+        "stats": [
+          "8% increased Cast Speed if you've dealt a Critical Hit Recently",
+          "25% increased Spell Damage if you've dealt a Critical Hit Recently"
+        ]
+      },
+      {
+        "id": 17029,
+        "name": "Blade Catcher",
+        "hopFromDruid": 16,
+        "x": -4578.55,
+        "y": 3662.38,
+        "stats": [
+          "Defend with 200% of Armour against Critical Hits",
+          "+15 to Strength"
+        ]
+      },
+      {
+        "id": 20032,
+        "name": "Erraticism",
+        "hopFromDruid": 16,
+        "x": -5107.55,
+        "y": -7145.78,
+        "stats": [
+          "16% increased Cast Speed if you've dealt a Critical Hit Recently",
+          "10% reduced Critical Hit Chance"
+        ]
+      },
+      {
+        "id": 20963,
+        "name": "Calculated Hunter",
+        "hopFromDruid": 16,
+        "x": -9411.14,
+        "y": -875.71,
+        "stats": [
+          "5% reduced Skill Speed",
+          "50% increased Critical Damage Bonus against Unique Enemies"
+        ],
+        "unlockConstraint": {
+          "ascendancy": "Oracle",
+          "nodes": [
+            5571
+          ]
+        }
+      },
+      {
+        "id": 27388,
+        "name": "Aspiring Genius",
+        "hopFromDruid": 16,
+        "x": -7003.2,
+        "y": -5780.9,
+        "stats": [
+          "20% increased Mana Regeneration Rate",
+          "10% chance to Gain Arcane Surge when you deal a Critical Hit"
+        ]
+      },
+      {
+        "id": 28267,
+        "name": "Desensitisation",
+        "hopFromDruid": 16,
+        "x": -7812.34,
+        "y": -5515.53,
+        "stats": [
+          "25% increased Critical Damage Bonus",
+          "Hits against you have 25% reduced Critical Damage Bonus"
+        ]
+      },
+      {
+        "id": 56910,
+        "name": "Battle-hardened",
+        "hopFromDruid": 19,
+        "x": -409.19,
+        "y": 2766.11,
+        "stats": [
+          "Hits against you have 20% reduced Critical Damage Bonus",
+          "20% increased Armour and Evasion Rating",
+          "+5 to Strength and Dexterity"
+        ]
+      },
+      {
+        "id": 57388,
+        "name": "Overwhelming Strike",
+        "hopFromDruid": 19,
+        "x": -8255.09,
+        "y": 3926.17,
+        "stats": [
+          "25% increased Critical Damage Bonus for Attack Damage",
+          "30% more Stun Buildup with Critical Hits"
+        ]
+      },
+      {
+        "id": 58198,
+        "name": "Well of Power",
+        "hopFromDruid": 19,
+        "x": -6580.5,
+        "y": -8082.37,
+        "stats": [
+          "20% increased Critical Damage Bonus if you've consumed a Power Charge in the past 8 seconds",
+          "Recover 3% of maximum Mana when you consume a Power Charge"
+        ]
+      },
+      {
+        "id": 5284,
+        "name": "Shredding Force",
+        "hopFromDruid": 20,
+        "x": -3905.87,
+        "y": -9191.64,
+        "stats": [
+          "10% increased Critical Damage Bonus for each Enemy you've Pinned in the past 8 seconds, up to 50%"
+        ]
+      },
+      {
+        "id": 25823,
+        "name": "Rongokurai's Grace",
+        "hopFromDruid": 20,
+        "x": -9659.7,
+        "y": 2877.26,
+        "stats": [
+          "50% more Armour from Equipped Boots while you have a Totem",
+          "Hits against you have 50% reduced Critical Damage Bonus while you have a Totem",
+          "25% of Armour also applies to Elemental Damage while you have a Totem"
+        ]
+      },
+      {
+        "id": 31175,
+        "name": "Grip of Evil",
+        "hopFromDruid": 20,
+        "x": -1832.32,
+        "y": -8524.84,
+        "stats": [
+          "Minions have 40% increased Critical Damage Bonus"
+        ]
+      }
+    ],
+    "aoe": [
+      {
+        "id": 13233,
+        "name": "Radial Force",
+        "hopFromDruid": 7,
+        "x": -2880.6,
+        "y": -1668.56,
+        "stats": [
+          "10% increased Area of Effect",
+          "12% increased Immobilisation Buildup"
+        ]
+      },
+      {
+        "id": 64299,
+        "name": "Harbinger of Disaster",
+        "hopFromDruid": 8,
+        "x": -3423.49,
+        "y": -1976.64,
+        "stats": [
+          "10% increased Damage",
+          "10% increased Area Damage"
+        ],
+        "druidSwitchableFrom": "Bolstering Presence"
+      },
+      {
+        "id": 59767,
+        "name": "Reverberating Impact",
+        "hopFromDruid": 11,
+        "x": -3637.77,
+        "y": 1713.01,
+        "stats": [
+          "Break 25% increased Armour",
+          "12% increased Area of Effect for Attacks"
+        ]
+      },
+      {
+        "id": 16940,
+        "name": "Arcane Nature",
+        "hopFromDruid": 12,
+        "x": -5240.92,
+        "y": -3792.18,
+        "stats": [
+          "12% increased Area of Effect while you have Arcane Surge",
+          "30% increased Spell Damage while you have Arcane Surge"
+        ]
+      },
+      {
+        "id": 35918,
+        "name": "One For All",
+        "hopFromDruid": 12,
+        "x": -3796.83,
+        "y": -3979.31,
+        "stats": [
+          "40% increased Presence Area of Effect",
+          "8% reduced Area of Effect"
+        ]
+      },
+      {
+        "id": 43854,
+        "name": "All For One",
+        "hopFromDruid": 12,
+        "x": -3313.87,
+        "y": -3849.91,
+        "stats": [
+          "20% reduced Presence Area of Effect",
+          "12% increased Area of Effect"
+        ]
+      },
+      {
+        "id": 65243,
+        "name": "Enveloping Presence",
+        "hopFromDruid": 12,
+        "x": -6473.25,
+        "y": -450.3,
+        "stats": [
+          "30% increased Presence Area of Effect",
+          "Aura Skills have 6% increased Magnitudes"
+        ]
+      },
+      {
+        "id": 64443,
+        "name": "Impact Force",
+        "hopFromDruid": 13,
+        "x": -6572.9,
+        "y": 1155.33,
+        "stats": [
+          "20% increased Stun Buildup",
+          "25% increased Attack Area Damage",
+          "5% Surpassing chance for Slam Skills you use yourself to cause an Aftershock"
+        ]
+      },
+      {
+        "id": 16626,
+        "name": "Impact Area",
+        "hopFromDruid": 14,
+        "x": -7004.18,
+        "y": 906.33,
+        "stats": [
+          "12% increased Area of Effect if you have Stunned an Enemy Recently",
+          "12% increased Area of Effect for Attacks"
+        ]
+      },
+      {
+        "id": 29762,
+        "name": "Guttural Roar",
+        "hopFromDruid": 15,
+        "x": -8422.82,
+        "y": -1740.78,
+        "stats": [
+          "25% increased Warcry Speed",
+          "Warcries Debilitate Enemies",
+          "Warcry Skills have 25% increased Area of Effect"
+        ]
+      },
+      {
+        "id": 54814,
+        "name": "Profane Commander",
+        "hopFromDruid": 15,
+        "x": -4776.67,
+        "y": -6340.33,
+        "stats": [
+          "30% increased Presence Area of Effect",
+          "4% increased Spirit"
+        ]
+      },
+      {
+        "id": 1087,
+        "name": "Shockwaves",
+        "hopFromDruid": 16,
+        "x": -3903.7,
+        "y": 2820.63,
+        "stats": [
+          "25% increased Area of Effect if you've Stunned an Enemy with a Two Handed Melee Weapon Recently"
+        ]
+      },
+      {
+        "id": 14945,
+        "name": "Growing Swarm",
+        "hopFromDruid": 16,
+        "x": -4550.57,
+        "y": -5724.9,
+        "stats": [
+          "Minions have 20% increased Area of Effect",
+          "Minions have 20% increased Cooldown Recovery Rate"
+        ]
+      },
+      {
+        "id": 26070,
+        "name": "Bolstering Yell",
+        "hopFromDruid": 16,
+        "x": -5840.7,
+        "y": 2816.31,
+        "stats": [
+          "Empowered Attacks deal 30% increased Damage",
+          "Warcry Skills have 30% increased Area of Effect"
+        ]
+      },
+      {
+        "id": 50253,
+        "name": "Aftershocks",
+        "hopFromDruid": 16,
+        "x": -5918.9,
+        "y": 4039.3,
+        "stats": [
+          "Slam Skills you use yourself have 30% increased Aftershock Area of Effect"
+        ]
+      },
+      {
+        "id": 60269,
+        "name": "Roil",
+        "hopFromDruid": 16,
+        "x": 907.83,
+        "y": -6708.37,
+        "stats": [
+          "10% reduced Spell Area Damage",
+          "Spell Skills have 25% increased Area of Effect"
+        ]
+      },
+      {
+        "id": 5642,
+        "name": "Behemoth",
+        "hopFromDruid": 17,
+        "x": -7586.66,
+        "y": 2017.05,
+        "stats": [
+          "3% increased maximum Life",
+          "8% increased Area of Effect for Attacks",
+          "10% Surpassing chance for Slam Skills you use yourself to cause an Aftershock"
+        ]
+      },
+      {
+        "id": 7542,
+        "name": "Encompassing Domain",
+        "hopFromDruid": 17,
+        "x": -7443.5,
+        "y": -2242.61,
+        "stats": [
+          "10% increased Area Damage",
+          "12% increased Area of Effect if you have Stunned an Enemy Recently"
+        ]
+      },
+      {
+        "id": 8660,
+        "name": "Reverberation",
+        "hopFromDruid": 17,
+        "x": -5525.85,
+        "y": -5203.67,
+        "stats": [
+          "Spell Skills have 15% increased Area of Effect"
+        ]
+      },
+      {
+        "id": 10029,
+        "name": "Repulsion",
+        "hopFromDruid": 17,
+        "x": -5216.82,
+        "y": -5574.92,
+        "stats": [
+          "Area Skills have 20% chance to Knock Enemies Back on Hit",
+          "20% increased Spell Area Damage"
+        ]
+      },
+      {
+        "id": 21206,
+        "name": "Explosive Impact",
+        "hopFromDruid": 17,
+        "x": -2403.53,
+        "y": -6931.53,
+        "stats": [
+          "15% increased Area of Effect",
+          "Burning Enemies you kill have a 5% chance to Explode, dealing a",
+          "tenth of their maximum Life as Fire Damage"
+        ]
+      },
+      {
+        "id": 21213,
+        "name": "Cirel of Tarth's Light",
+        "hopFromDruid": 17,
+        "x": -9354.92,
+        "y": -3744.48,
+        "stats": [
+          "+10% of Armour also applies to Elemental Damage",
+          "10% faster start of Energy Shield Recharge",
+          "10% increased Light Radius",
+          "10% increased Accuracy Rating",
+          "10% increased Area of Effect"
+        ]
+      },
+      {
+        "id": 45400,
+        "name": "Mighty Trunk",
+        "hopFromDruid": 17,
+        "x": -10289.85,
+        "y": -6751.87,
+        "stats": [
+          "Totems gain +3% to all Maximum Elemental Resistances",
+          "20% increased Area of Effect for Skills used by Totems"
+        ],
+        "unlockConstraint": {
+          "ascendancy": "Oracle",
+          "nodes": [
+            5571
+          ]
+        }
+      },
+      {
+        "id": 48006,
+        "name": "Devastation",
+        "hopFromDruid": 17,
+        "x": -2304.22,
+        "y": 3578.46,
+        "stats": [
+          "15% increased Attack Area Damage",
+          "12% increased Area of Effect for Attacks"
+        ]
+      },
+      {
+        "id": 32071,
+        "name": "Primal Growth",
+        "hopFromDruid": 18,
+        "x": -10017.35,
+        "y": -1328.31,
+        "stats": [
+          "15% increased Area of Effect if you've Killed Recently",
+          "8% increased Area of Effect for Attacks"
+        ]
+      }
+    ],
+    "armour_and_energy_shield": [
+      {
+        "id": 28950,
+        "name": "Bastion of the Forest",
+        "hopFromDruid": 5,
+        "x": -2308.21,
+        "y": -1862.64,
+        "stats": [
+          "15% increased Armour",
+          "+15% of Armour also applies to Elemental Damage",
+          "10% faster start of Energy Shield Recharge",
+          "+5 to Strength and Intelligence"
+        ],
+        "druidSwitchableFrom": "Devoted Protector"
+      },
+      {
+        "id": 5777,
+        "name": "Natural Essence",
+        "hopFromDruid": 8,
+        "x": -3114.55,
+        "y": -2353.21,
+        "stats": [
+          "16% increased Armour",
+          "16% increased maximum Energy Shield",
+          "20% increased Elemental Ailment Threshold"
+        ],
+        "druidSwitchableFrom": "Deadly Swarm"
+      },
+      {
+        "id": 48649,
+        "name": "Insulating Hide",
+        "hopFromDruid": 8,
+        "x": -3943.26,
+        "y": -1152.64,
+        "stats": [
+          "20% faster start of Energy Shield Recharge while Shapeshifted",
+          "+20% of Armour also applies to Elemental Damage while Shapeshifted"
+        ]
+      },
+      {
+        "id": 40325,
+        "name": "Resolution",
+        "hopFromDruid": 9,
+        "x": -4660.51,
+        "y": -1707.81,
+        "stats": [
+          "25% increased Stun Threshold",
+          "10% increased Armour, Evasion and Energy Shield"
+        ]
+      },
+      {
+        "id": 2138,
+        "name": "Spiral into Insanity",
+        "hopFromDruid": 11,
+        "x": -2457.53,
+        "y": -3315.87,
+        "stats": [
+          "29% increased Chaos Damage",
+          "20% increased Armour, Evasion and Energy Shield"
+        ]
+      },
+      {
+        "id": 31724,
+        "name": "Iron Slippers",
+        "hopFromDruid": 11,
+        "x": -5081.34,
+        "y": -955.76,
+        "stats": [
+          "+2 to Armour per 1 Item Energy Shield on Equipped Boots",
+          "12% reduced Slowing Potency of Debuffs on You"
+        ]
+      },
+      {
+        "id": 32416,
+        "name": "Sturdy Metal",
+        "hopFromDruid": 11,
+        "x": -2993.07,
+        "y": 1727.22,
+        "stats": [
+          "80% increased Armour from Equipped Body Armour"
+        ]
+      },
+      {
+        "id": 59767,
+        "name": "Reverberating Impact",
+        "hopFromDruid": 11,
+        "x": -3637.77,
+        "y": 1713.01,
+        "stats": [
+          "Break 25% increased Armour",
+          "12% increased Area of Effect for Attacks"
+        ]
+      },
+      {
+        "id": 1546,
+        "name": "Spiral into Depression",
+        "hopFromDruid": 12,
+        "x": -2599.56,
+        "y": -3561.87,
+        "stats": [
+          "3% increased Movement Speed",
+          "25% increased Armour",
+          "25% increased maximum Energy Shield"
+        ]
+      },
+      {
+        "id": 2254,
+        "name": "Pure Energy",
+        "hopFromDruid": 13,
+        "x": 486.99,
+        "y": -3030.38,
+        "stats": [
+          "30% increased maximum Energy Shield",
+          "+10 to Intelligence"
+        ]
+      },
+      {
+        "id": 7721,
+        "name": "Relentless",
+        "hopFromDruid": 13,
+        "x": -2437.85,
+        "y": 1899.76,
+        "stats": [
+          "15% increased Armour",
+          "Regenerate 0.5% of maximum Life per second",
+          "+10 to Strength"
+        ]
+      },
+      {
+        "id": 27491,
+        "name": "Heavy Buffer",
+        "hopFromDruid": 13,
+        "x": -1486.7,
+        "y": -6231.67,
+        "stats": [
+          "40% increased maximum Energy Shield",
+          "5% of Damage taken bypasses Energy Shield"
+        ]
+      },
+      {
+        "id": 3896,
+        "name": "Vale Dweller",
+        "hopFromDruid": 14,
+        "x": -5382.28,
+        "y": 680.34,
+        "stats": [
+          "50% increased Armour while Bleeding",
+          "50% reduced Magnitude of Bleeding on You"
+        ],
+        "unlockConstraint": {
+          "ascendancy": "Oracle",
+          "nodes": [
+            5571
+          ]
+        }
+      },
+      {
+        "id": 9642,
+        "name": "Dampening Shield",
+        "hopFromDruid": 14,
+        "x": 303.52,
+        "y": -3928.97,
+        "stats": [
+          "28% increased maximum Energy Shield",
+          "Add 12% of maximum Energy Shield to your Stun Threshold",
+          "Add 12% of maximum Energy Shield to your Ailment Threshold"
+        ]
+      },
+      {
+        "id": 17973,
+        "name": "Rapid Recharge",
+        "hopFromDruid": 14,
+        "x": 657.08,
+        "y": -3928.97,
+        "stats": [
+          "12% increased Energy Shield Recharge Rate",
+          "12% faster start of Energy Shield Recharge"
+        ]
+      },
+      {
+        "id": 34531,
+        "name": "Hallowed",
+        "hopFromDruid": 14,
+        "x": -1692.81,
+        "y": -6600.67,
+        "stats": [
+          "Add 20% of maximum Energy Shield to your Stun Threshold",
+          "Add 20% of maximum Energy Shield to your Ailment Threshold"
+        ]
+      },
+      {
+        "id": 42077,
+        "name": "Essence Infusion",
+        "hopFromDruid": 14,
+        "x": -1279.86,
+        "y": -4132.44,
+        "stats": [
+          "12% faster start of Energy Shield Recharge",
+          "+12 to Intelligence"
+        ]
+      },
+      {
+        "id": 1823,
+        "name": "Illuminated Crown",
+        "hopFromDruid": 15,
+        "x": -2331.94,
+        "y": -6719.67,
+        "stats": [
+          "20% increased Light Radius",
+          "70% increased Energy Shield from Equipped Helmet"
+        ]
+      },
+      {
+        "id": 4931,
+        "name": "Dependable Ward",
+        "hopFromDruid": 15,
+        "x": -4117.42,
+        "y": -8299.44,
+        "stats": [
+          "+8% to Chaos Resistance",
+          "12% faster start of Energy Shield Recharge"
+        ]
+      },
+      {
+        "id": 62034,
+        "name": "Prism Guard",
+        "hopFromDruid": 15,
+        "x": -9765.33,
+        "y": 710.66,
+        "stats": [
+          "+30% of Armour also applies to Elemental Damage"
+        ]
+      },
+      {
+        "id": 3215,
+        "name": "Melding",
+        "hopFromDruid": 16,
+        "x": 1600.5,
+        "y": -4006.85,
+        "stats": [
+          "40% increased maximum Energy Shield",
+          "10% reduced maximum Mana"
+        ]
+      },
+      {
+        "id": 17029,
+        "name": "Blade Catcher",
+        "hopFromDruid": 16,
+        "x": -4578.55,
+        "y": 3662.38,
+        "stats": [
+          "Defend with 200% of Armour against Critical Hits",
+          "+15 to Strength"
+        ]
+      },
+      {
+        "id": 18959,
+        "name": "Ruinic Helm",
+        "hopFromDruid": 16,
+        "x": -4958.25,
+        "y": -7510.68,
+        "stats": [
+          "+1 to Maximum Energy Shield per 8 Item Armour on Equipped Helmet"
+        ]
+      },
+      {
+        "id": 19236,
+        "name": "Projectile Bulwark",
+        "hopFromDruid": 16,
+        "x": -9598.42,
+        "y": -542.54,
+        "stats": [
+          "30% increased Armour",
+          "Defend with 120% of Armour against Projectile Attacks"
+        ]
+      },
+      {
+        "id": 21453,
+        "name": "Breakage",
+        "hopFromDruid": 16,
+        "x": -8029.79,
+        "y": 408.45,
+        "stats": [
+          "Break 60% increased Armour",
+          "10% chance to Defend with 200% of Armour"
+        ]
+      }
+    ]
+  },
+  "druid_nearby_keystones": [
+    {
+      "id": 49547,
+      "name": "Scarred Faith",
+      "hopFromDruid": 9,
+      "x": -4997.46,
+      "y": -3305.76,
+      "stats": [
+        "5% of Physical Damage prevented Recouped as Energy Shield per monster Power",
+        "Energy Shield does not Recharge",
+        "You cannot Recover Energy Shield from Regeneration",
+        "You cannot Recover Energy Shield to above Armour"
+      ]
+    },
+    {
+      "id": 33979,
+      "name": "Conduit",
+      "hopFromDruid": 11,
+      "x": -3865.64,
+      "y": -6290.58,
+      "stats": [
+        "If you would gain a Charge, Allies in your Presence gain that Charge instead"
+      ]
+    },
+    {
+      "id": 52,
+      "name": "Zealot's Oath",
+      "hopFromDruid": 13,
+      "x": -8682.17,
+      "y": -4609.87,
+      "stats": [
+        "Excess Life Recovery from Regeneration is applied to Energy Shield",
+        "Energy Shield does not Recharge"
+      ]
+    },
+    {
+      "id": 16498,
+      "name": "Indomitable Will",
+      "hopFromDruid": 13,
+      "x": -3363.96,
+      "y": -7708.73,
+      "stats": [
+        "Modifiers which add a percentage of maximum Energy Shield to your Stun or Ailment Threshold add a percentage of maximum Mana to your Stun or Ailment Threshold instead"
+      ]
+    },
+    {
+      "id": 45918,
+      "name": "Mind Over Matter",
+      "hopFromDruid": 13,
+      "x": -4999.75,
+      "y": -8120.71,
+      "stats": [
+        "All Damage is taken from Mana before Life",
+        "50% less Mana Recovery Rate"
+      ]
+    },
+    {
+      "id": 49363,
+      "name": "Wildsurge Incantation",
+      "hopFromDruid": 14,
+      "x": -5055.46,
+      "y": -6045.71,
+      "stats": [
+        "Storm and Plant Spells:",
+        "deal 50% more damage",
+        "cost 50% less",
+        "have 75% less duration"
+      ]
+    },
+    {
+      "id": 51749,
+      "name": "Blood Magic",
+      "hopFromDruid": 14,
+      "x": -10158.37,
+      "y": 296.7,
+      "stats": [
+        "You have no Mana",
+        "Skill Mana Costs Converted to Life Costs"
+      ]
+    },
+    {
+      "id": 14540,
+      "name": "Unwavering Stance",
+      "hopFromDruid": 15,
+      "x": -6864.42,
+      "y": 3652.79,
+      "stats": [
+        "Cannot be Light Stunned",
+        "Hits taken while Sprinting only cause 35% Heavy Stun buildup",
+        "Movement Speed bonus from Sprinting is halved"
+      ]
+    },
+    {
+      "id": 55048,
+      "name": "Pain Attunement",
+      "hopFromDruid": 15,
+      "x": -8302.2,
+      "y": -6288.26,
+      "stats": [
+        "Deal 20% more Damage for 8 seconds when you are Hit by an Enemy when on Low Life",
+        "Hits against you have 50% more Critical Damage Bonus"
+      ]
+    },
+    {
+      "id": 61942,
+      "name": "Lord of the Wilds",
+      "hopFromDruid": 15,
+      "x": -9449.45,
+      "y": -4442.32,
+      "stats": [
+        "You can equip a non-Unique Sceptre while wielding a Talisman",
+        "50% less Spirit",
+        "Non-Minion Skills have 50% less Reservation Efficiency"
+      ]
+    },
+    {
+      "id": 42680,
+      "name": "Blackflame Covenant",
+      "hopFromDruid": 16,
+      "x": -1385.44,
+      "y": -8272.26,
+      "stats": [
+        "Fire Spells Convert 100% of Fire Damage to Chaos Damage",
+        "Chaos Damage from Fire Spells Contributes to Flammability and Ignite Magnitudes",
+        "Ignite inflicted with Fire Spells deals Chaos Damage instead of Fire Damage"
+      ]
+    },
+    {
+      "id": 44017,
+      "name": "Resolute Technique",
+      "hopFromDruid": 16,
+      "x": -7860.53,
+      "y": 2931.66,
+      "stats": [
+        "Accuracy Rating is Doubled",
+        "Never deal Critical Hits"
+      ]
+    },
+    {
+      "id": 46742,
+      "name": "Elemental Equilibrium",
+      "hopFromDruid": 16,
+      "x": -4102.54,
+      "y": -10310.91,
+      "stats": [
+        "Create Lightning Infusion Remnants instead of Fire",
+        "Create Cold Infusion Remnants instead of Lightning",
+        "Create Fire Infusion Remnants instead of Cold"
+      ]
+    },
+    {
+      "id": 37484,
+      "name": "Primal Hunger",
+      "hopFromDruid": 17,
+      "x": -10073.8,
+      "y": -2358.14,
+      "stats": [
+        "100% more Maximum Rage",
+        "Regenerate 1 Rage per second per 4 Rage spent Recently",
+        "No Rage effect"
+      ]
+    },
+    {
+      "id": 39935,
+      "name": "Necromantic Talisman",
+      "hopFromDruid": 17,
+      "x": -3184.23,
+      "y": -9385.96,
+      "stats": [
+        "All bonuses from Equipped Amulet apply to your Minions instead of you"
+      ]
+    },
+    {
+      "id": 45202,
+      "name": "Ancestral Bond",
+      "hopFromDruid": 17,
+      "x": -7401.08,
+      "y": -8152.26,
+      "stats": [
+        "Your Totem Limit is doubled",
+        "No Charge requirement for placing Totems",
+        "Totems reserve 75 Spirit each"
+      ]
+    },
+    {
+      "id": 11230,
+      "name": "Ritual Cadence",
+      "hopFromDruid": 18,
+      "x": 1508.38,
+      "y": -8295.43,
+      "stats": [
+        "Invocation Skills instead Trigger Spells every 2 seconds",
+        "Invocation Skills cannot gain Energy while Triggering Spells",
+        "Invoked Spells consume 50% less Energy"
+      ]
+    },
+    {
+      "id": 18684,
+      "name": "Avatar of Fire",
+      "hopFromDruid": 18,
+      "x": -10198.25,
+      "y": 3732.13,
+      "stats": [
+        "75% of Damage Converted to Fire Damage",
+        "Deal no Non-Fire Damage"
+      ]
+    },
+    {
+      "id": 47759,
+      "name": "Whispers of Doom",
+      "hopFromDruid": 19,
+      "x": 1436.89,
+      "y": -10147.25,
+      "stats": [
+        "You can apply an additional Curse",
+        "Double Activation Delay of Curses"
+      ]
+    },
+    {
+      "id": 56605,
+      "name": "Bulwark",
+      "hopFromDruid": 19,
+      "x": -4089.6,
+      "y": 6820.73,
+      "stats": [
+        "Dodge Roll cannot Avoid Damage",
+        "Take 30% less Damage from Hits while Dodge Rolling"
+      ]
+    },
+    {
+      "id": 32349,
+      "name": "Giant's Blood",
+      "hopFromDruid": 20,
+      "x": -8208.89,
+      "y": 7089.0,
+      "stats": [
+        "You can wield Two-Handed Axes, Maces and Swords in one hand",
+        "Triple Attribute requirements of Martial Weapons",
+        "Inherent Life granted by Strength is halved"
+      ]
+    },
+    {
+      "id": 59451,
+      "name": "Withering Disintegration",
+      "hopFromDruid": 20,
+      "x": 2310.72,
+      "y": -10683.79,
+      "stats": [
+        "Withered you inflict also increases Chaos Hit Damage Taken",
+        "You deal no Damage over Time"
+      ]
+    },
+    {
+      "id": 57513,
+      "name": "Eldritch Battery",
+      "hopFromDruid": 21,
+      "x": 3400.09,
+      "y": -9241.74,
+      "stats": [
+        "Convert 100% of maximum Energy Shield to maximum Mana",
+        "Mana Costs are Doubled"
+      ]
+    }
+  ],
+  "druid_nearby_jewel_sockets": [
+    {
+      "id": 57242,
+      "name": "Jewel Socket",
+      "hopFromDruid": 13,
+      "x": -6541.61,
+      "y": -2195.32
+    },
+    {
+      "id": 15484,
+      "name": "Jewel Socket",
+      "hopFromDruid": 14,
+      "x": -5514.35,
+      "y": 1129.67
+    },
+    {
+      "id": 60028,
+      "name": "Jewel Socket",
+      "hopFromDruid": 14,
+      "x": -4740.58,
+      "y": -4651.15
+    },
+    {
+      "id": 25970,
+      "name": "Jewel Socket",
+      "hopFromDruid": 15,
+      "x": -2692.78,
+      "y": -7262.53
+    },
+    {
+      "id": 27860,
+      "name": "Jewel Socket",
+      "hopFromDruid": 16,
+      "x": -8776.24,
+      "y": -545.92
+    },
+    {
+      "id": 58953,
+      "name": "Jewel Socket",
+      "hopFromDruid": 16,
+      "x": -6445.6,
+      "y": 2110.8
+    },
+    {
+      "id": 38615,
+      "name": "Jewel Socket",
+      "hopFromDruid": 17,
+      "x": -7764.62,
+      "y": -5890.92
+    },
+    {
+      "id": 344,
+      "name": "Jewel Socket",
+      "hopFromDruid": 18,
+      "x": -5725.85,
+      "y": -6752.96
+    },
+    {
+      "id": 28544,
+      "name": "Jewel Socket",
+      "hopFromDruid": 18,
+      "x": 1658.13,
+      "y": -6655.96
+    },
+    {
+      "id": 7960,
+      "name": "Jewel Socket",
+      "hopFromDruid": 19,
+      "x": -10374.96,
+      "y": -5695.09
+    },
+    {
+      "id": 17820,
+      "name": "Jewel Socket",
+      "hopFromDruid": 19,
+      "x": -8664.77,
+      "y": -7159.96
+    },
+    {
+      "id": 60234,
+      "name": "Jewel Socket",
+      "hopFromDruid": 19,
+      "x": -9267.33,
+      "y": -2719.58
+    },
+    {
+      "id": 11753,
+      "name": "Jewel Socket",
+      "hopFromDruid": 20,
+      "x": -2013.46,
+      "y": 5829.31
+    },
+    {
+      "id": 13511,
+      "name": "Jewel Socket",
+      "hopFromDruid": 20,
+      "x": -1025.74,
+      "y": -6816.0
+    },
+    {
+      "id": 26196,
+      "name": "Jewel Socket",
+      "hopFromDruid": 20,
+      "x": -11114.25,
+      "y": -4131.48
+    }
+  ],
+  "version_0_5_vs_1_0": {
+    "classes_added_in_1_0": [
+      "Duelist",
+      "Shadow"
+    ],
+    "classes_1_0_count": 10,
+    "classes_0_5_count": 8,
+    "jewel_sockets_1_0": 66,
+    "jewel_sockets_0_5": 18,
+    "keystones_1_0": 38,
+    "keystones_0_5": 33,
+    "notables_1_0": 1328,
+    "notables_0_5": 1193,
+    "druid_key_node_diffs": [
+      {
+        "id": 58646,
+        "name_1_0": "Reactive Growth",
+        "name_0_5": "Reactive Growth",
+        "stats_1_0": [
+          "Adapt to the highest Elemental Damage Type of each Hit you take",
+          "10% less Elemental Damage taken",
+          "10% less Damage taken of each Elemental Damage Type per matching Adaptation"
+        ],
+        "stats_0_5": [
+          "10% less Elemental Damage taken",
+          "Adapt to the highest Elemental Damage Type of each Hit you take",
+          "10% less Damage taken of each Elemental Damage Type per matching Adaptation"
+        ]
+      },
+      {
+        "id": 62523,
+        "name_1_0": "Turning of the Seasons",
+        "name_0_5": "Turning of the Seasons",
+        "stats_1_0": [
+          "Gain 10% of Damage as Extra Damage of a random Element",
+          "Enemies in your Presence have Exposure"
+        ],
+        "stats_0_5": [
+          "Enemies in your Presence have Exposure",
+          "Gain 10% of Damage as Extra Damage of a random Element"
+        ]
+      },
+      {
+        "id": 32905,
+        "name_1_0": "Entwined Realities",
+        "name_0_5": "Entwined Realities",
+        "stats_1_0": [
+          "Non-Keystone Passive Skills in Very Large Radius of allocated Keystone Passive Skills can be allocated without being connected to your tree"
+        ],
+        "stats_0_5": [
+          "Non-Keystone Passive Skills in Medium Radius of allocated Keystone Passive Skills can be allocated without being connected to your tree"
+        ]
+      },
+      {
+        "id": 52374,
+        "name_1_0": "Unnamed Heartwood",
+        "name_0_5": "Unnamed Heartwood",
+        "stats_1_0": [
+          "+1 to maximum number of Summoned Totems",
+          "Totems die 6 seconds after their Life is reduced to 0",
+          "50% increased Cost Efficiency of Skills used by Totems"
+        ],
+        "stats_0_5": [
+          "+1 to maximum number of Summoned Totems",
+          "Totems die 6 seconds after their Life is reduced to 0"
+        ]
+      },
+      {
+        "id": 18465,
+        "name_1_0": "Cruel Fate",
+        "name_0_5": "Cruel Fate",
+        "stats_1_0": [
+          "30% increased Critical Damage Bonus",
+          "20% increased Magnitude of Non-Damaging Ailments you inflict with Critical Hits"
+        ],
+        "stats_0_5": [
+          "20% increased Critical Damage Bonus",
+          "20% increased Magnitude of Non-Damaging Ailments you inflict with Critical Hits"
+        ]
+      },
+      {
+        "id": 57921,
+        "name_1_0": "Wolf's Claw",
+        "name_0_5": "Wolf's Howl",
+        "stats_1_0": [
+          "40% increased Attack Damage if you have Shapeshifted to an Animal form Recently"
+        ],
+        "stats_0_5": [
+          "30% increased Critical Hit Chance if you have Shapeshifted to an Animal form Recently"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,578 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-12-27",
+  "league": {
+    "name": "Conquerors of Wraeclast",
+    "slug": "conquerorsofwraeclast",
+    "patch_era": "PoE 2 1.0 / Post-0.5 Conquerors of Wraeclast",
+    "live_economy_snapshot": {
+      "source": "https://poe.ninja/poe2/api/economy/exchange/current/overview?league=Conquerors+of+Wraeclast&type=Currency",
+      "divine_to_exalted": 373.3,
+      "divine_to_chaos": 24.97,
+      "indexed_ladder_characters": 124034
+    }
+  },
+  "poe_ninja_viability": {
+    "verdict": "HYBRID_CURATED_PLUS_LIVE_PULSE_AND_POB2_IMPORT",
+    "summary_pt_br": "NAO existe endpoint JSON publico/suportado no poe.ninja para listar builds individuais, gemas ou equipamentos de PoE 2. O endpoint de busca de builds e interno, nao documentado, sujeito a bloqueio de IP e utiliza Protobuf com compressao binaria customizada (NDIC\\x02). POREM, dois endpoints JSON publicos e limpos (HTTP 200 sem CAPTCHA/auth) funcionam perfeitamente: /poe2/api/data/index-state e /poe2/api/data/build-index-state (este entrega total de personagens da liga e o Top 10 de Ascendancies com % de popularidade e tendencia ao vivo). Recomendacao arquitetural: Catalogo Curado Offline-First (PT-BR + EN) + Pulso Ao Vivo Opcional (build-index-state + economy_live.py) + Importacao de PoB2 XML/Share Code.",
+    "tested_endpoints": [
+      {
+        "url": "https://poe.ninja/poe2/api/data/index-state",
+        "http_status": 200,
+        "content_type": "application/json",
+        "auth_or_captcha": false,
+        "official_support": "undocumented_metadata",
+        "payload_summary": "Lists economyLeagues, oldEconomyLeagues, buildLeagues, oldBuildLeagues (active SC: Conquerors of Wraeclast)."
+      },
+      {
+        "url": "https://poe.ninja/poe2/api/data/build-index-state",
+        "http_status": 200,
+        "content_type": "application/json",
+        "auth_or_captcha": false,
+        "official_support": "undocumented_metadata",
+        "payload_summary": "Returns leagueBuilds[] with total indexed characters (124,034 in Conquerors of Wraeclast) and Top-10 ascendancy statistics (class, percentage, trend). Does NOT include classes outside Top 10, skill breakdowns, gem links, or gear.",
+        "live_top10_conquerors_of_wraeclast": [
+          {"class": "Master at Arms", "percentage": 22.65, "trend": -1},
+          {"class": "Acolyte of Chayula", "percentage": 13.28, "trend": -1},
+          {"class": "Knight", "percentage": 7.89, "trend": 1},
+          {"class": "Infiltrator", "percentage": 7.53, "trend": -1},
+          {"class": "Infernalist", "percentage": 5.57, "trend": 1},
+          {"class": "Gemling Legionnaire", "percentage": 5.31, "trend": -1},
+          {"class": "Deadeye", "percentage": 5.09, "trend": -1},
+          {"class": "Ritualist", "percentage": 4.73, "trend": 1},
+          {"class": "Assassin", "percentage": 4.61, "trend": 1},
+          {"class": "Titan", "percentage": 4.50, "trend": -1}
+        ]
+      },
+      {
+        "url": "https://poe.ninja/poe2/api/economy/exchange/current/overview?league=Conquerors+of+Wraeclast&type=Currency",
+        "http_status": 200,
+        "content_type": "application/json",
+        "auth_or_captcha": false,
+        "official_support": "officially_supported_public_api",
+        "payload_summary": "Official live currency exchange rates (1 Div = 373.3 Ex / 24.97 Chaos). Already integrated in poe2_farm_hub/economy_live.py."
+      },
+      {
+        "url": "https://poe.ninja/poe2/api/builds/{league}/overview",
+        "http_status": 404,
+        "content_type": null,
+        "auth_or_captcha": false,
+        "official_support": "unsupported_internal_protobuf",
+        "payload_summary": "Individual build search/profile routes are explicitly marked internal/unsupported by poe.ninja, use versioned Protobuf + NDIC\\x02 binary dictionary framing, and risk IP rate-ban if scraped."
+      }
+    ],
+    "recommended_architecture": [
+      "Layer 1 — Curated Offline-First Meta Catalog: Fast (<5ms) curated builds per Class -> Ascendancy with PT-BR mechanics, exact EN gem/item names, 2/4/6/8 ascendancy orders, Lvl 1->100 gem progression, and Starter/Mid/Endgame Div budgets.",
+      "Layer 2 — Non-Blocking Live League Pulse: Optional cached (30-60 min) GET to build-index-state for live league character count + Top-10 meta share/trend badges, paired with economy_live.py Divine->Ex/Chaos conversion.",
+      "Layer 3 — PoB2 XML / Share Code Import + Trade2 Pricing: Decode Base64+zlib PoB2 build codes locally so players can import any ladder/creator build and run Trade2 upgrade searches without scraping poe.ninja."
+    ]
+  },
+  "class_catalog": {
+    "class_en": "Druid",
+    "class_pt_br": "Druida",
+    "ascendancies": {
+      "Shaman": {
+        "name_en": "Shaman",
+        "name_pt_br": "Xama (Shaman)",
+        "identity_pt_br": "Hibrido elemental/fisico movido a Rage, Exposure em area (Presence), mitigacao elemental adaptativa e Spirit bonus via slots de Charm vazios ou Runas Bonded.",
+        "notables_reference": {
+          "Turning of the Seasons": "Inflicts Exposure (-30% Ele Res) on enemies in Presence; Gain 10% of Damage as Extra Damage of a random Element.",
+          "Furious Wellspring": "Removes natural Rage decay over time, adds Rage regeneration & max Rage, and adds a Rage cost to skills.",
+          "Sacred Flow": "+40 Spirit per empty Charm slot (up to +240 Spirit with all slots empty).",
+          "Wisdom of the Maji": "Unlocks Bonded modifiers (secondary hidden lines) on socketed Runes and Idols.",
+          "Reactive Growth": "Adapts to the highest elemental hit type taken, granting 10% less Elemental Damage taken per matching Adaptation.",
+          "Avatar of Evolution": "Deep defensive/elemental scaling upgrade following Reactive Growth.",
+          "Druidic Champion": "Grants More Spell Damage scaling from accumulated Rage.",
+          "Bringer of the Apocalypse": "Grants active skill Apocalypse (elemental storm/meteor cataclysm)."
+        },
+        "builds": [
+          {
+            "id": "druid_shaman_wyvern_flame_breath",
+            "title_en": "Shaman Wyvern — Flame Breath + Rend + Wing Blast + Devour",
+            "title_pt_br": "Shaman Wyvern — Flame Breath + Rend + Wing Blast + Devour",
+            "archetype": "Shapeshift Elemental/Melee Channeled Dragon",
+            "tier": "S- / A+",
+            "meta_tag": "Meta",
+            "endgame_difficulty": "Facil-Medio (2/5)",
+            "endgame_difficulty_score": 2,
+            "div_cost": {
+              "starter_div": "1 - 3 Div",
+              "midgame_div": "10 - 25 Div",
+              "endgame_div": "60 - 120+ Div",
+              "starter_div_num": 2,
+              "endgame_div_num": 80
+            },
+            "ascendancy_order": [
+              {
+                "points": 2,
+                "node_en": "Turning of the Seasons",
+                "reason_pt_br": "Power spike imediato no Ato 2/3: aplica Exposure (-30% Res Elemental) em todos os inimigos na sua Presence e adiciona 10% de dano como Extra Elemental aleatorio."
+              },
+              {
+                "points": 4,
+                "node_en": "Furious Wellspring",
+                "reason_pt_br": "Elimina o decaimento natural de Rage e gera regeneracao continua de Rage para sustentar canais longos de Flame Breath em bosses (alternativa defensiva early: Reactive Growth)."
+              },
+              {
+                "points": 6,
+                "node_en": "Sacred Flow",
+                "reason_pt_br": "Concede +40 Spirit por slot de Charm vazio, liberando Heralds/Auras extras e defensivas de Spirit sem sacrificar stats no Amulet/Armour."
+              },
+              {
+                "points": 8,
+                "node_en": "Wisdom of the Maji",
+                "reason_pt_br": "Ativa os modificadores Bonded secretos em Runas e Idolos (Skill Speed / Dano Elemental / ES). Em mapas T16+ muito rippy ou Uber Bosses, pode trocar para Reactive Growth."
+              }
+            ],
+            "leveling_and_gems_1_to_100": [
+              {
+                "phase": "Lvl 1 - 5 (Ato 1 Pre-Wyvern)",
+                "goal_pt_br": "Atravesse o inicio do Ato 1 com Bear/Wolf ou Volcano + Contagion ate destravar a forma Wyvern no nivel 6.",
+                "skills": [
+                  "Volcano / Maul / Contagion (temporario ate Nivel 6)"
+                ]
+              },
+              {
+                "phase": "Lvl 6 - 13 (Desbloqueio Wyvern no Talisman)",
+                "goal_pt_br": "Equipe um Talisman e selecione o icone de Wyvern no inventario (nao precisa dropar Uncut Gem para a forma). Rend e custo 0 de mana e prepara Heavy Stun; Wing Blast finaliza packs.",
+                "skills": [
+                  "Rend + Rapid Attacks + Stun Buildup",
+                  "Wing Blast + Impact Shockwave + Magnified Area"
+                ]
+              },
+              {
+                "phase": "Lvl 14 - 30 (Ato 1-2 Sustain & Power Charges)",
+                "goal_pt_br": "Adicione Devour para consumir corpos durante o clear, recuperando Vida instantaneamente e gerando Power Charges para buffar o Rend (10s de alcance e dano extras).",
+                "skills": [
+                  "Rend + Rapid Attacks + Magnified Area + Stun Buildup",
+                  "Wing Blast + Impact Shockwave + Close Combat",
+                  "Devour + Rapid Recovery"
+                ]
+              },
+              {
+                "phase": "Lvl 31 - 64 (Ato 3-6 Transicao Bossing)",
+                "goal_pt_br": "Introduza Flame Breath (canalizado aereo) e Oil Barrage (consumidor de Power Charges em single target). Comece a escalar Energy Shield aproveitando o bonus inato da Wyvern (+50% faster start of ES recharge).",
+                "skills": [
+                  "Flame Breath + Fire Attunement (Added Fire) + Ignition + Elemental Armament + Momentum",
+                  "Rend + Magnified Area + Rapid Attacks + Stun Buildup + Blazing Critical",
+                  "Oil Barrage + Elemental Armament + Concentrated Area + Rapid Attacks",
+                  "Wing Blast + Culmination + Impact Shockwave",
+                  "Devour + Rapid Recovery"
+                ]
+              },
+              {
+                "phase": "Lvl 65 - 100 (Endgame T15/T16 & Pinnacle Bosses)",
+                "goal_pt_br": "Desbloqueie a Lineage Support Ailith's Chimes (Req Lvl 65, +5 Dex) em Pounce ou Wing Blast para gerar Power Charges maximos contra bosses sem precisar de corpos. Faca transicao para ES puro / Chaos Inoculation (CI).",
+                "skills": [
+                  "Flame Breath (6L Boss Melt): Flame Breath + Fire Attunement + Ignition + Elemental Armament + Momentum (ou Burgeon) + Wildfire (Ignite Proliferation) / Fiery Death",
+                  "Rend (6L Clear): Rend + Magnified Area + Rapid Attacks + Stun Buildup + Blazing Critical + Close Combat (ou Elemental Armament)",
+                  "Wing Blast (4L Stun/Utility): Wing Blast + Culmination + Impact Shockwave + Ailith's Chimes",
+                  "Pounce (2-3L Charge Loop): Pounce + Ailith's Chimes (alternativa ao Wing Blast para encher Power Charges em boss)",
+                  "Devour (2L Map Sustain): Devour + Rapid Recovery",
+                  "Oil Barrage (5L Single Target Alt): Oil Barrage + Elemental Armament + Concentrated Area + Rapid Attacks + Fire Penetration",
+                  "Spirit Buffs: Herald of Ash / Herald of Ice + Grim Feast (ou Ghost Dance / ES Aura conforme Spirit do Sacred Flow)"
+                ]
+              }
+            ],
+            "key_synergy_gear": {
+              "uniques": [
+                {
+                  "name_en": "Ailith's Chimes (Lineage Support Gem)",
+                  "slot": "Support Gem (Req Lvl 65)",
+                  "role_pt_br": "Resolve 100% da geracao de Power Charges em lutas de boss ao converter Combo gasto em Power Charges garantidos."
+                },
+                {
+                  "name_en": "The Three Dragons",
+                  "slot": "Helmet (Opcional / Variante Elemental)",
+                  "role_pt_br": "Faz seu dano de Fogo aplicar Shock e dano de Raio aplicar Freeze, multiplicando o dano do Flame Breath empoderado com Power Charge."
+                },
+                {
+                  "name_en": "Crown of Eyes",
+                  "slot": "Helmet (Variante Hibrida Druidic Champion)",
+                  "role_pt_br": "Converte aumentos de Spell Damage em Attack Damage, criando sinergia absurda se combinar com scaling de Rage/Spell."
+                },
+                {
+                  "name_en": "Defiance of Destiny",
+                  "slot": "Amulet (Endgame Tank opcional se Life/Hybrid)",
+                  "role_pt_br": "Recupera vida antes de tomar hit, tornando o canal parado do Flame Breath quase imortal em mapas juiced."
+                }
+              ],
+              "rares_priority_pt_br": [
+                "Talisman (Arma 2H Martial — Slot #1 de DPS): Altissimo Flat Physical + % Increased Physical / Flat Fire, Attack Speed, Critical Strike Chance/Bonus e soquetes com Skill Speed Runes (ativam Bonded com Wisdom of the Maji).",
+                "Body Armour & Helmet: Base de Energy Shield puro (para transicao CI no T15+) ou Armour/ES hibrido, Resistencias Elementais capadas (75%) e Spirit no Body/Amulet.",
+                "Gloves & Rings: Flat Physical/Fire Damage to Attacks, Attack Speed, Accuracy (se nao usar Hits Cannot Be Evaded) e Max ES/Life.",
+                "Boots: 30-35% Movement Speed, Max ES/Life e Chaos Resistance (antes do CI)."
+              ]
+            },
+            "mechanics_explanation_pt_br": "A build de Shaman Wyvern gira em torno de um ciclo fluido de dois recursos: Power Charges e Rage. A forma de Wyvern e destravada direto no Talisman no nivel 6 e concede +50% mais rapido inicio de recarga de Energy Shield, facilitando uma defesa solida de ES/CI no endgame. No clear de mapas, voce golpeia com Rend (custo 0 de mana) para aplicar dano em arco e preparar Heavy Stun; em seguida dispara Wing Blast com Impact Shockwave para explodir o pack inteiro com stun em cadeia, enquanto Devour consome corpos para curar e manter Power Charges sempre no maximo (o que buffa alcance e dano do Rend por 10 segundos). Contra bosses, o combo muda para gerar Combo/Charges via Rend + Pounce/Wing Blast (com Ailith's Chimes) e decolar usando Flame Breath: o jato de fogo consome Rage continuamente para estender o canal e gasta Power Charge para adicionar dano de Raio massivo e reduzir o dreno de Rage, enquanto Turning of the Seasons aplica -30% Exposure automaticamente apenas por voce estar perto do boss."
+          },
+          {
+            "id": "druid_shaman_bear_slam_rampage",
+            "title_en": "Shaman Bear — Rampage + Furious Slam + Walking Calamity",
+            "title_pt_br": "Shaman Urso — Rampage + Furious Slam + Walking Calamity",
+            "archetype": "Shapeshift Heavy Tank / Fire-Phys Slammer",
+            "tier": "A",
+            "meta_tag": "Meta / Tank All-Content",
+            "endgame_difficulty": "Facil (1/5)",
+            "endgame_difficulty_score": 1,
+            "div_cost": {
+              "starter_div": "1 - 2 Div",
+              "midgame_div": "8 - 20 Div",
+              "endgame_div": "45 - 90 Div",
+              "starter_div_num": 1.5,
+              "endgame_div_num": 65
+            },
+            "ascendancy_order": [
+              {
+                "points": 2,
+                "node_en": "Furious Wellspring",
+                "reason_pt_br": "Mantem Rage cheio entre packs para alimentar Furious Slam e Rampage sem depender de aquecimento lento."
+              },
+              {
+                "points": 4,
+                "node_en": "Turning of the Seasons",
+                "reason_pt_br": "Exposure automatico em Presence (-30% Res) + 10% Extra Elemental — perfeito quando converte dano de Urso para Fogo."
+              },
+              {
+                "points": 6,
+                "node_en": "Reactive Growth",
+                "reason_pt_br": "Camada absurda de mitigacao elemental adaptativa somada ao Armour stacking pesado da forma de Urso."
+              },
+              {
+                "points": 8,
+                "node_en": "Sacred Flow",
+                "reason_pt_br": "Mais Spirit para rodar Herald of Ash + Walking Calamity + defensivas (ou Bringer of the Apocalypse para variante cataclismo)."
+              }
+            ],
+            "leveling_and_gems_1_to_100": [
+              {
+                "phase": "Lvl 1 - 30 (Ato 1-3 Melee Bear)",
+                "goal_pt_br": "Use Maul no clique esquerdo para entrar na forma de Urso instantaneamente e encadeie Furious Slam no botao direito para criar fissuras explosivas.",
+                "skills": [
+                  "Maul + Rapid Attacks + Rage / Stun Buildup",
+                  "Furious Slam + Aftershock + Fist of War + Fire Infusion"
+                ]
+              },
+              {
+                "phase": "Lvl 31 - 64 (Ato 4-6 Rampage & Walking Calamity)",
+                "goal_pt_br": "Adicione Rampage para correr pelos mapas a 120%+ de velocidade atropelando packs enquanto Walking Calamity faz chover meteoros passivos ao redor.",
+                "skills": [
+                  "Rampage + Rapid Attacks + Magnified Area + Elemental Armament",
+                  "Furious Slam + Fist of War + Heavy Swing + Fire Attunement",
+                  "Ferocious Roar + Premeditation (enche Rage e buffa os proximos slams)",
+                  "Walking Calamity + Magnified Area + Elemental Focus"
+                ]
+              },
+              {
+                "phase": "Lvl 65 - 100 (Endgame Fury of the King Fire Bear)",
+                "goal_pt_br": "Equipe o Talisman unico Fury of the King para converter 80% do dano fisico de Urso em Fogo, ganhar Glory passivo e derreter T16/Bosses com tankiness extrema.",
+                "skills": [
+                  "Rampage (6L Clear): Rampage + Rapid Attacks + Magnified Area + Fire Attunement + Elemental Armament + Close Combat",
+                  "Furious Slam (6L Boss): Furious Slam + Fist of War + Heavy Swing + Fire Penetration + Elemental Armament + Concentrated Area",
+                  "Ferocious Roar (3L Warcry): Ferocious Roar + Premeditation + Second Wind",
+                  "Walking Calamity (4L Passive AoE): Walking Calamity + Magnified Area + Fire Attunement + Elemental Focus",
+                  "Maul (3L Utility): Maul + Rapid Attacks + Armour Break",
+                  "Spirit Buffs: Herald of Ash + Scavenged Plating / Armour Buffs"
+                ]
+              }
+            ],
+            "key_synergy_gear": {
+              "uniques": [
+                {
+                  "name_en": "Fury of the King (Ashbark Talisman)",
+                  "slot": "Talisman (2H Weapon — BiS Endgame)",
+                  "role_pt_br": "Adiciona 503-713 Flat Fire, converte 80% Phys de Bear Skills em Fire, concede Molten Crash, gera 2-5 Glory a cada 2s e aplica Exposure em Presence."
+                },
+                {
+                  "name_en": "Defiance of Destiny",
+                  "slot": "Amulet",
+                  "role_pt_br": "Transforma o Urso com Armour alta em um tanque praticamente imortal contra multihits em Breach/Delirium/Ritual."
+                }
+              ],
+              "rares_priority_pt_br": [
+                "Body Armour / Helm / Gloves: Altissimo Armour puro, Maximum Life, Resistencias Elementais (75%) e Strength.",
+                "Boots: 30-35% Movement Speed (escala diretamente a velocidade do Rampage), Life e Chaos Res.",
+                "Rings: Flat Physical/Fire Damage, Attack Speed, Life e Mana/Life Leech."
+              ]
+            },
+            "mechanics_explanation_pt_br": "Alternativa ultra-tanque e de baixissima complexidade dentro do Shaman para quem prefere atropelar mapas sem gerenciar janelas apertadas de canalizacao. No clear, voce segura Rampage e atravessa o mapa inteiro em alta velocidade enquanto Walking Calamity e Herald of Ash limpam tudo ao redor. Em bosses, usa Ferocious Roar para lotar a barra de Rage e empoderar os proximos golpes, descarregando Furious Slam com Fist of War. Com o Talisman unico Fury of the King, 80% do dano vira Fogo puro, criando sinergia direta com Turning of the Seasons e permitindo farmar T16 e Simulacrum de forma super segura."
+          }
+        ]
+      },
+      "Oracle": {
+        "name_en": "Oracle",
+        "name_pt_br": "Oraculo (Oracle)",
+        "identity_pt_br": "Ascendancy ofensiva de manipulacao de destino, criticos inevitaveis (Forced Outcome), arvore passiva secreta (The Unseen Path) e saltos sem conexao ao redor de Keystones (Entwined Realities).",
+        "notables_reference": {
+          "Forced Outcome": "Inevitable Critical Hits — forca criticos de forma deterministica, eliminando a necessidade de stackar Crit Chance pesado no gear e focando 100% em Crit Damage Multiplier.",
+          "The Unseen Path": "Walk the Paths Not Taken — revela e libera notables exclusivos de Oracle ocultos na arvore passiva do Druida.",
+          "Entwined Realities": "Permite alocar passivas nao-Keystone em Raio Muito Grande ao redor de Keystones alocadas sem precisar conecta-las.",
+          "The Lesser Harm": "Inimigos tem Crit Chance Unlucky e Dano de Hit Unlucky contra voce (camada defensiva top para endgame).",
+          "Fateful Vision": "Concede Align Fate — projecoes temporais (visages) que repetem suas magias; CDR aumenta frequencia.",
+          "Harmony Within": "Dano de hit e absorvido pela Mana antes da Vida se Mana atual > Vida (engine de MoM/EB).",
+          "Converging Paths": "Concede a skill Moment of Vulnerability.",
+          "Unnamed Heartwood": "+1 Max Totems e eficiencia de totens."
+        },
+        "builds": [
+          {
+            "id": "druid_oracle_wyvern_crit_flame_breath",
+            "title_en": "Oracle Wyvern Crit — Flame Breath + Rend + Forced Outcome",
+            "title_pt_br": "Oracle Wyvern Crit — Flame Breath + Rend + Forced Outcome",
+            "archetype": "Shapeshift Guaranteed-Crit Boss Melter Dragon",
+            "tier": "S",
+            "meta_tag": "Meta / Boss Melter",
+            "endgame_difficulty": "Medio (3/5)",
+            "endgame_difficulty_score": 3,
+            "div_cost": {
+              "starter_div": "3 - 5 Div",
+              "midgame_div": "18 - 35 Div",
+              "endgame_div": "80 - 150+ Div",
+              "starter_div_num": 4,
+              "endgame_div_num": 110
+            },
+            "ascendancy_order": [
+              {
+                "points": 2,
+                "node_en": "Forced Outcome",
+                "reason_pt_br": "Motor absoluto da build: garante Critical Hits inevitaveis! NUNCA pegue Resolute Technique. Permite ignorar Crit Chance no gear e investir tudo em Crit Damage Multiplier (Barbaric Strength / Overwhelming Strike)."
+              },
+              {
+                "points": 4,
+                "node_en": "The Unseen Path",
+                "reason_pt_br": "Desbloqueia os notables ocultos exclusivos de Oracle na arvore do Druida, dando multiplicadores massivos de Shapeshift, Crit Multi e ES."
+              },
+              {
+                "points": 6,
+                "node_en": "Entwined Realities",
+                "reason_pt_br": "Salta direto para clusters pesados de Crit Damage Bonus, Energy Shield e Cooldown Recovery ao redor das suas Keystones (ex: Chaos Inoculation) economizando 10-15 pontos de viagem."
+              },
+              {
+                "points": 8,
+                "node_en": "The Lesser Harm",
+                "reason_pt_br": "Torna o Crit e o Dano dos inimigos Unlucky contra voce — fundamental para sobreviver enquanto canaliza Flame Breath parado em Uber Bosses."
+              }
+            ],
+            "leveling_and_gems_1_to_100": [
+              {
+                "phase": "Lvl 1 - 5 (Ato 1 Pre-Wyvern)",
+                "goal_pt_br": "Use skills basicas de Druida ate nivel 6, entao equipe um Talisman e ative Wyvern Form imediatamente.",
+                "skills": [
+                  "Volcano / Contagion / Maul (Lvl 1-5)"
+                ]
+              },
+              {
+                "phase": "Lvl 6 - 30 (Ato 1-2 Wyvern Crit Setup)",
+                "goal_pt_br": "Jogue de Rend + Wing Blast + Devour. Assim que pegar Forced Outcome na 1a Ascendancy, troque todo foco de arvore para Critical Damage Bonus e Flat Damage.",
+                "skills": [
+                  "Rend + Rapid Attacks + Magnified Area + Blazing Critical",
+                  "Wing Blast + Impact Shockwave + Stun Buildup",
+                  "Devour + Rapid Recovery"
+                ]
+              },
+              {
+                "phase": "Lvl 31 - 64 (Ato 3-6 Flame Breath & Herald Chains)",
+                "goal_pt_br": "Adicione Flame Breath, Oil Barrage e Herald of Ice. Evite depender de Pounce para nao cancelar a forma de dragao acidentalmente; use Devour e Blink (com CDR) para mobilidade.",
+                "skills": [
+                  "Flame Breath + Fire Attunement + Elemental Armament + Ignition + Critical Damage",
+                  "Rend + Magnified Area + Rapid Attacks + Blazing Critical + Elemental Armament",
+                  "Herald of Ice + Magnified Area + Cold Infusion / Polcirkeln tech",
+                  "Blink + Ingenuity (CDR) para zoom no mapa"
+                ]
+              },
+              {
+                "phase": "Lvl 65 - 100 (Endgame CI + Forced Outcome Boss Delete)",
+                "goal_pt_br": "Transicione para Chaos Inoculation (CI) + 8k-12k Energy Shield. Prepare Power Charges via combo (Wing Blast / Ailith's Chimes), aplique Rend no boss e derreta Uber/Pinnacle em segundos com Flame Breath critico garantido.",
+                "skills": [
+                  "Flame Breath (6L Pinnacle Melter): Flame Breath + Fire Attunement + Elemental Armament + Critical Damage Bonus + Ignition + Momentum (ou Wildfire)",
+                  "Rend (6L Clear): Rend + Magnified Area + Rapid Attacks + Blazing Critical + Elemental Armament + Close Combat",
+                  "Oil Barrage (5L Burst Alt): Oil Barrage + Critical Damage Bonus + Elemental Armament + Concentrated Area + Rapid Attacks",
+                  "Wing Blast (3-4L Combo/Charges): Wing Blast + Culmination + Ailith's Chimes + Rapid Attacks",
+                  "Devour (2L Gap Closer/Sustain): Devour + Rapid Recovery",
+                  "Blink (2L Mobility): Blink + Ingenuity (Cooldown Recovery)",
+                  "Herald of Ice (4L Screen Pop): Herald of Ice + Magnified Area + Cold Penetration + Ice Bite"
+                ]
+              }
+            ],
+            "key_synergy_gear": {
+              "uniques": [
+                {
+                  "name_en": "Ailith's Chimes (Lineage Support Gem)",
+                  "slot": "Support Gem (Req Lvl 65)",
+                  "role_pt_br": "Converte Combo em Power Charges para empoderar Flame Breath com Lightning extra e menos dreno de Rage em bosses."
+                },
+                {
+                  "name_en": "Polcirkeln",
+                  "slot": "Ring (Opcional para Speed Clear)",
+                  "role_pt_br": "Permite que inimigos Chilled tambem explodam com Herald of Ice, transformando um Rend em explosoes de tela inteira."
+                },
+                {
+                  "name_en": "Crown of Eyes",
+                  "slot": "Helmet (Variante High-Budget)",
+                  "role_pt_br": "Aproveita nodos de Spell Damage da arvore oculta do Oracle para escalar ataques de Wyvern."
+                }
+              ],
+              "rares_priority_pt_br": [
+                "Talisman (BiS): Flat Physical/Fire altissimo, +Critical Damage Bonus (prioridade maxima — NAO precisa gastar prefixo/sufixo em Crit Chance alto gracas ao Forced Outcome!), Attack Speed e Skill Speed Runes.",
+                "Body Armour / Helmet / Focus-Equiv: Puro Energy Shield alto (meta 8k-12k ES com CI) e Resistencias Elementais.",
+                "Belt & Boots: Cooldown Recovery Rate (para spam de Blink), 35% Movement Speed e Max ES.",
+                "Amulet & Rings: Critical Damage Bonus, Flat Fire/Phys to Attacks, % Increased ES e Spirit (para Herald of Ice + Blink)."
+              ]
+            },
+            "mechanics_explanation_pt_br": "A versao de Oracle Wyvern Crit troca a comodidade passiva de Rage do Shaman pelo maior teto de burst single-target da classe. O segredo e o node Forced Outcome: ele forca Critical Hits inevitaveis, permitindo abandonar Critical Strike Chance na arvore e nos itens (ATENCAO: jamais pegue Resolute Technique!) e empilhar 100% de Critical Damage Multiplier via Barbaric Strength, Overwhelming Strike e notables secretos de The Unseen Path + Entwined Realities. Diferente de versoes antigas, voce dispensa Pounce no endgame para nunca sair da forma de Dragao, usando Blink (com CDR) e Devour para voar pelo mapa enquanto Rend + Herald of Ice explodem packs inteiros. Em bosses, gera Power Charges com combo/Ailith's Chimes, aproxima-se e canaliza Flame Breath com criticos garantidos para deletar barras de vida em segundos. Exige posicionamento mais cuidadoso que o Shaman, compensado por The Lesser Harm e CI com alto ES."
+          },
+          {
+            "id": "druid_oracle_frost_wolf_lunar_assault",
+            "title_en": "Oracle Frost Wolf — Lunar Assault + Shred + Cross Slash",
+            "title_pt_br": "Oracle Lobo Glacial — Lunar Assault + Shred + Cross Slash",
+            "archetype": "Shapeshift Melee Cold Freeze / Detonation",
+            "tier": "A-",
+            "meta_tag": "Off-Meta / High-Speed Freeze",
+            "endgame_difficulty": "Medio-Alto (4/5)",
+            "endgame_difficulty_score": 4,
+            "div_cost": {
+              "starter_div": "3 - 6 Div",
+              "midgame_div": "15 - 30 Div",
+              "endgame_div": "65 - 120 Div",
+              "starter_div_num": 4,
+              "endgame_div_num": 90
+            },
+            "ascendancy_order": [
+              {
+                "points": 2,
+                "node_en": "Forced Outcome",
+                "reason_pt_br": "Criticos garantidos no combo de Lunar Assault + Cross Slash multiplicam tanto o dano quanto o acumulo de Freeze."
+              },
+              {
+                "points": 4,
+                "node_en": "The Unseen Path",
+                "reason_pt_br": "Libera notables secretos de Oracle para ataque/shapeshift e eficiencia de Energy Shield."
+              },
+              {
+                "points": 6,
+                "node_en": "Entwined Realities",
+                "reason_pt_br": "Permite capturar clusters de Cold/Crit Multiplier e ES ao redor de CI sem gastar pontos mortos."
+              },
+              {
+                "points": 8,
+                "node_en": "The Lesser Harm",
+                "reason_pt_br": "Protecao essencial para um melee de curta distancia em T16+ (inimigos dao dano e crit Unlucky)."
+              }
+            ],
+            "leveling_and_gems_1_to_100": [
+              {
+                "phase": "Lvl 1 - 30 (Ato 1-3 Werewolf Freeze Loop)",
+                "goal_pt_br": "Equipe Talisman em forma de Lobo: engaje com Lunar Assault para congelar, use Shred para arrancar Ice Fragments e finalize com Cross Slash.",
+                "skills": [
+                  "Lunar Assault + Cold Infusion + Rapid Attacks + Glaciation",
+                  "Shred + Rapid Attacks + Cold Penetration",
+                  "Cross Slash + Concentrated Area + Heavy Swing"
+                ]
+              },
+              {
+                "phase": "Lvl 31 - 100 (Endgame 10k+ ES CI Frost Wolf)",
+                "goal_pt_br": "Adicione Arctic Howl (Flat Cold + Exposure), Lunar Blessing (moonbeams automaticos) e Savage Fury para janelas de burst em bosses congelados.",
+                "skills": [
+                  "Lunar Assault (6L Clear/Engage): Lunar Assault + Cold Penetration + Rapid Attacks + Magnified Area + Critical Damage Bonus + Ice Bite",
+                  "Cross Slash (6L Boss Detonator): Cross Slash + Concentrated Area + Critical Damage Bonus + Elemental Armament + Close Combat + Cold Penetration",
+                  "Shred (4L Fragment Ripper): Shred + Rapid Attacks + Martial Tempo + Glaciation",
+                  "Arctic Howl (3L Buff/Exposure): Arctic Howl + Cold Exposure + Persistence",
+                  "Lunar Blessing (3L Moonbeams): Lunar Blessing + Persistence + Elemental Armament",
+                  "Savage Fury (2L Boss Burst): Savage Fury + Persistence",
+                  "Spirit Buffs: Herald of Ice + Grim Feast (CI 10k+ ES)"
+                ]
+              }
+            ],
+            "key_synergy_gear": {
+              "uniques": [
+                {
+                  "name_en": "Polcirkeln",
+                  "slot": "Ring (Opcional Clear)",
+                  "role_pt_br": "Aumenta explosoes em cadeia de Herald of Ice nos packs congelados."
+                }
+              ],
+              "rares_priority_pt_br": [
+                "Talisman: Altissimo Flat Cold + Physical Damage, Attack Speed e Critical Damage Bonus.",
+                "Armour / Helm / Gloves / Boots: Base pura de Energy Shield (meta 10k+ ES com Chaos Inoculation), Ailment/Freeze Magnitude e 35% Movement Speed."
+              ]
+            },
+            "mechanics_explanation_pt_br": "Build Off-Meta ultra estilosa e veloz para quem quer jogar de Lobisomem glacial com controle de grupo total. Voce salta nos packs com Lunar Assault (arco de luar gelado que congela instantaneamente), rasga Ice Fragments do alvo congelado usando Shred (custo minimo/zero de mana) e junta todos os fragmentos numa detonacao massiva com Cross Slash. Com Arctic Howl, Lunar Blessing e Savage Fury ativos, o Oracle com Forced Outcome deleta bosses congelados enquanto perma-congela mobs em T16. Pede mais investimento em gear de ES/Talisman para brilhar no endgame profundo, por isso fica como alternativa Off-Meta de altissimo fator diversao."
+          },
+          {
+            "id": "druid_oracle_plant_entangle_caster",
+            "title_en": "Oracle Plant Caster — Entangle + Thunderstorm + Thrashing Vines",
+            "title_pt_br": "Oracle Plantas Caster — Entangle + Thunderstorm + Thrashing Vines",
+            "archetype": "Ranged Nature Spell Caster / Overgrown DoT & Burst",
+            "tier": "S Mapper / A Bossing",
+            "meta_tag": "Meta / League Starter",
+            "endgame_difficulty": "Facil (2/5)",
+            "endgame_difficulty_score": 2,
+            "div_cost": {
+              "starter_div": "0.5 - 2 Div",
+              "midgame_div": "8 - 18 Div",
+              "endgame_div": "40 - 80 Div",
+              "starter_div_num": 1,
+              "endgame_div_num": 55
+            },
+            "ascendancy_order": [
+              {
+                "points": 2,
+                "node_en": "The Unseen Path",
+                "reason_pt_br": "Libera notables secretos de spell/natureza exclusivos de Oracle ja no inicio da campanha."
+              },
+              {
+                "points": 4,
+                "node_en": "Entwined Realities",
+                "reason_pt_br": "Salta direto para grandes clusters de Spell Damage, Area e Mana/ES ao redor das Keystones (MoM / EB)."
+              },
+              {
+                "points": 6,
+                "node_en": "Harmony Within",
+                "reason_pt_br": "Ativa a camada defensiva de Mana absorvendo hits antes da Vida, sinergizando com Eldritch Battery + Mind Over Matter."
+              },
+              {
+                "points": 8,
+                "node_en": "Fateful Vision",
+                "reason_pt_br": "Invoca visages temporais (Align Fate) que repetem suas magias de vinhas/tempestade, multiplicando o DPS em bosses."
+              }
+            ],
+            "leveling_and_gems_1_to_100": [
+              {
+                "phase": "Lvl 1 - 35 (Ato 1-3 Entangle + Thunderstorm)",
+                "goal_pt_br": "Lance Entangle para prender packs com vinhas e jogue Thunderstorm por cima para ativar o estado Overgrown (multiplicador enorme de dano). Defesa inicial de Armour + Armour Applies to Elemental Damage.",
+                "skills": [
+                  "Entangle + Accelerated Growth + Magnified Area + Considered Casting",
+                  "Thunderstorm + Persistence + Arcane Tempo + Lightning Infusion"
+                ]
+              },
+              {
+                "phase": "Lvl 36 - 100 (Endgame Thrashing Vines + MoM/EB)",
+                "goal_pt_br": "Adicione Thrashing Vines para chicotear bosses a distancia segura. No endgame, converta custos de cast para Vida (Atalui's Bloodletting / Lifetap) + Blood Transfusion para proteger sua piscina gigante de Mana/ES (MoM + EB).",
+                "skills": [
+                  "Entangle (6L Clear): Entangle + Accelerated Growth + Magnified Area + Considered Casting + Spell Echo + Atalui's Bloodletting (ou Lifetap)",
+                  "Thrashing Vines (6L Bossing): Thrashing Vines + Concentrated Area + Considered Casting + Arcane Tempo + Brutality / Physical Spell Scaling + Atalui's Bloodletting",
+                  "Thunderstorm (4L Overgrown Enabler): Thunderstorm + Persistence + Magnified Area + Overabundance",
+                  "Align Fate (Visage Sync via Fateful Vision): sincronize casts com suas projecoes temporais",
+                  "Spirit Buffs: Archmage / Clarity / Grim Feast conforme pool de Mana/ES"
+                ]
+              }
+            ],
+            "key_synergy_gear": {
+              "uniques": [
+                {
+                  "name_en": "Atalui's Bloodletting (Support Gem / Tech)",
+                  "slot": "Support Gem",
+                  "role_pt_br": "Desloca o custo das magias para Vida para que sua piscina gigante de Mana+ES fique 100% reservada para absorver dano via MoM + Harmony Within."
+                }
+              ],
+              "rares_priority_pt_br": [
+                "Wand/Staff + Focus: +Levels to Physical/All Spell Gems, % Spell Damage, Cast Speed e Maximum Mana.",
+                "Body Armour / Helm / Boots: Maximum Mana, Energy Shield (para Eldritch Battery), Resistencias Elementais e 30-35% Movement Speed."
+              ]
+            },
+            "mechanics_explanation_pt_br": "A melhor alternativa ranged e barata (League Starter S-Tier Mapper) dentro do Oracle para quem prefere nao entrar corpo-a-corpo. Voce cobre a tela com vinhas usando Entangle (com Accelerated Growth gerando explosoes de natureza e Blind nos inimigos) e solta Thunderstorm em cima para deixar o terreno Overgrown, multiplicando o dano automaticamente. Em bosses, invoca Thrashing Vines a distancia segura enquanto suas projecoes de Fateful Vision repetem os casts. No endgame, o combo de Mind Over Matter + Eldritch Battery + Harmony Within + custo em Vida cria uma defesa gigantesca de eHP com custo inicial abaixo de 2 Divines."
+          }
+        ]
+      }
+    }
+  }
+}

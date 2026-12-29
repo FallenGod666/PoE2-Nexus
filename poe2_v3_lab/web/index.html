@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PoE2 Nexus — Otimizador Multi-Slot & Co-Piloto Ao Vivo</title>
+  <link rel="icon" type="image/png" href="data:image/png;base64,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" />
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <!-- Global Sticky Top Bar (Full Cockpit Mode) -->
+  <header id="topbar" class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-cluster">
+        <div class="brand-badge">
+          <span class="brand-icon" aria-hidden="true">🚀</span>
+          <div class="brand-copy">
+            <span class="brand-title">PoE2 Nexus <span class="brand-version">Lab</span></span>
+            <span class="brand-sub">ToS-Safe · 60 FPS Cockpit</span>
+          </div>
+        </div>
+      </div>
+
+      <nav class="pillar-switcher" role="tablist" aria-label="Módulos PoE2 Nexus Lab">
+        <button
+          id="tab-optimizer"
+          class="pillar-pill active"
+          role="tab"
+          aria-selected="true"
+          aria-controls="view-optimizer"
+          data-tab="optimizer"
+          type="button"
+        >
+          <span class="pill-icon">🧠</span>
+          <span class="pill-text">Pilar 1: Otimizador Multi-Slot <small>("Tenho X Divines")</small></span>
+        </button>
+        <button
+          id="tab-copilot"
+          class="pillar-pill"
+          role="tab"
+          aria-selected="false"
+          aria-controls="view-copilot"
+          data-tab="copilot"
+          type="button"
+        >
+          <span class="pill-icon">📡</span>
+          <span class="pill-text">Pilar 2: Co-Piloto de Mapa &amp; Caixa-Preta</span>
+          <span id="copilot-alert-dot" class="pill-alert-dot hidden" title="Alerta recente no Co-Piloto"></span>
+        </button>
+      </nav>
+
+      <div class="telemetry-cluster">
+        <div id="topbar-zone-pill" class="status-pill zone-unknown" title="Zona atual detectada pelo Co-Piloto">
+          <span class="status-dot"></span>
+          <span id="topbar-zone-text">⏸️ Aguardando</span>
+        </div>
+
+        <div id="topbar-econ-pill" class="status-pill econ-pill" title="Taxa ao vivo poe.ninja">
+          <span id="topbar-econ-dot" class="econ-dot baseline"></span>
+          <span id="topbar-econ-text" class="tabular">1 Div = --c</span>
+        </div>
+
+        <button id="btn-popout-hud" class="btn-popout" type="button" title="Abrir Mini-HUD compacto em janela flutuante">
+          📌 Abrir Mini-HUD Pop-Out
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Compact Pop-Out Header (Only visible when ?popout=copilot) -->
+  <header id="popout-header" class="popout-header hidden">
+    <div class="popout-header-left">
+      <span class="popout-brand">📡 PoE2 Co-Piloto HUD</span>
+      <span id="popout-sse-badge" class="sse-badge connecting">● Conectando</span>
+    </div>
+    <div class="popout-header-right">
+      <span id="popout-econ-text" class="popout-econ tabular">1 Div = --c</span>
+      <a class="popout-expand-link" href="/" target="_blank" rel="noopener noreferrer" title="Abrir painel completo">↗ Completo</a>
+    </div>
+  </header>
+
+  <!-- Main Scrollable Workspace -->
+  <main id="app-main" class="app-main">
+    <!-- ==================== PILAR 1: MULTI-SLOT BUDGET OPTIMIZER ==================== -->
+    <section id="view-optimizer" class="pillar-view active" role="tabpanel" aria-labelledby="tab-optimizer">
+      <!-- Control Deck -->
+      <div class="card deck-card">
+        <div class="card-header-row">
+          <div>
+            <h1 class="section-title">🧠 Otimizador Multi-Slot — <span class="text-gold">"Tenho X Divines"</span></h1>
+            <p class="section-subtitle">Combina 2–4 peças sinérgicas simultaneamente mantendo Caps de Resistência, Atributos das Gemas e Spirit intactos.</p>
+          </div>
+          <div class="deck-status-chip" id="opt-mode-indicator">
+            ⚡ Modo Simulação Instantânea (&lt;0.2s)
+          </div>
+        </div>
+
+        <form id="opt-form" class="opt-form" autocomplete="off">
+          <div class="opt-grid-top">
+            <!-- Build Selector -->
+            <div class="field-group field-build">
+              <label for="opt-build-select" class="field-label">Build PoB2 (Auto-Auditoria ao trocar)</label>
+              <div class="input-with-btn">
+                <select id="opt-build-select" class="input-control">
+                  <option value="">Carregando builds...</option>
+                </select>
+                <button id="opt-refresh-builds" class="btn-ghost btn-icon-only" type="button" title="Recarregar builds PoB2">↻</button>
+              </div>
+            </div>
+
+            <!-- Budget Input -->
+            <div class="field-group field-budget">
+              <label for="opt-budget" class="field-label">Orçamento Total (Divines)</label>
+              <div class="budget-row">
+                <div class="input-prefix-wrap">
+                  <span class="input-prefix">💎</span>
+                  <input id="opt-budget" type="number" class="input-control tabular" value="8.0" min="0.5" max="500" step="0.5" required>
+                  <span class="input-suffix">Div</span>
+                </div>
+                <div class="quick-chips" role="group" aria-label="Atalhos de orçamento">
+                  <button type="button" class="chip-btn" data-budget="4">4d</button>
+                  <button type="button" class="chip-btn active" data-budget="8">8d</button>
+                  <button type="button" class="chip-btn" data-budget="15">15d</button>
+                  <button type="button" class="chip-btn" data-budget="30">30d</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Goal Segmented Toggle -->
+            <div class="field-group field-goal">
+              <span class="field-label">Objetivo do Solver</span>
+              <div id="opt-goal-group" class="segmented-control" role="radiogroup" aria-label="Objetivo">
+                <button type="button" class="seg-btn" data-goal="dps">⚔️ Full DPS</button>
+                <button type="button" class="seg-btn" data-goal="ehp">🛡️ EHP</button>
+                <button type="button" class="seg-btn active" data-goal="balanced">⚖️ Equilibrado</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Constraints & Mode Row -->
+          <div class="opt-grid-mid">
+            <div class="constraints-box">
+              <span class="field-label">Travas Matemáticas (Zero Quebra de Build)</span>
+              <div class="constraints-pills">
+                <label class="constraint-pill">
+                  <span>🔥 Min Ele Res</span>
+                  <input id="opt-min-ele" type="number" class="mini-num tabular" value="75" min="0" max="90" step="1">
+                  <span>%</span>
+                </label>
+                <label class="constraint-pill">
+                  <span>🟣 Min Chaos Res</span>
+                  <input id="opt-min-chaos" type="number" class="mini-num tabular" value="0" min="-60" max="75" step="5">
+                  <span>%</span>
+                </label>
+                <label class="constraint-check">
+                  <input id="opt-keep-attrs" type="checkbox" checked>
+                  <span>✅ Manter Str/Dex/Int das Gemas</span>
+                </label>
+                <label class="constraint-check">
+                  <input id="opt-keep-spirit" type="checkbox" checked>
+                  <span>✅ Manter Spirit</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="mode-switch-box">
+              <span class="field-label">Fonte de Candidatos</span>
+              <div id="opt-mode-group" class="mode-segmented">
+                <button type="button" class="mode-btn active" data-live="false">
+                  <strong>⚡ Simulação Rápida</strong>
+                  <small>&lt;0.2s — Testar Solver Agora</small>
+                </button>
+                <button type="button" class="mode-btn" data-live="true">
+                  <strong>🌐 Busca Real Trade2</strong>
+                  <small>Trade2 Live + PoB2 LuaJIT</small>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Slot Selector (Auto vs Manual Override) -->
+          <div class="slots-filter-row">
+            <div class="slots-filter-head">
+              <span class="field-label">Slots Alvo:</span>
+              <button type="button" id="opt-slots-auto-btn" class="chip-btn active">🎯 Automático (Piores Slots da Auditoria)</button>
+              <span class="slots-hint">ou clique nos slots abaixo para travar seleção manual</span>
+            </div>
+            <div id="opt-slot-chips" class="slot-chips-wrap"></div>
+          </div>
+
+          <!-- CTA Row -->
+          <div class="opt-cta-row">
+            <button id="opt-run-btn" type="submit" class="btn-gold-cta">
+              <span class="cta-icon">🧠</span>
+              <span>Montar Carrinho de Upgrade Otimizado</span>
+            </button>
+          </div>
+        </form>
+
+        <!-- Live Job Progress Bar -->
+        <div id="opt-progress-panel" class="progress-panel hidden" aria-live="polite">
+          <div class="progress-head">
+            <span id="opt-progress-stage" class="progress-stage">Iniciando solver multi-slot...</span>
+            <span id="opt-progress-meta" class="progress-meta tabular">0%</span>
+          </div>
+          <div class="progress-track">
+            <div id="opt-progress-fill" class="progress-fill" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Build Audit Summary Card -->
+      <div id="opt-audit-container" class="card audit-card">
+        <div class="loading-placeholder">Auditando build selecionada...</div>
+      </div>
+
+      <!-- Optimal Multi-Slot Shopping Cart Output -->
+      <div id="opt-results-container" class="opt-results-wrap hidden">
+        <!-- Populated dynamically by optimizer_view.js -->
+      </div>
+    </section>
+
+    <!-- ==================== PILAR 2: LIVE SESSION CO-PILOT & BLACK BOX ==================== -->
+    <section id="view-copilot" class="pillar-view" role="tabpanel" aria-labelledby="tab-copilot">
+      <!-- Compact Pop-Out HUD Container (Shown only in ?popout=copilot mode) -->
+      <div id="copilot-popout-root" class="popout-hud hidden"></div>
+
+      <!-- Full Co-Pilot Dashboard (Hidden in ?popout=copilot mode) -->
+      <div id="copilot-full-root" class="copilot-full">
+        <!-- 1. Live Flight Recorder Strip -->
+        <div class="card flight-recorder-card">
+          <div class="flight-top-row">
+            <div class="flight-zone-block">
+              <div id="cp-zone-badge" class="zone-hero-badge zone-unknown">
+                <span class="zone-pulse-dot"></span>
+                <div class="zone-hero-copy">
+                  <strong id="cp-zone-headline">⏸️ Aguardando Zona</strong>
+                  <span id="cp-zone-sub">Inicie o Watcher ou use o Simulador abaixo</span>
+                </div>
+              </div>
+              <span id="cp-sse-pill" class="sse-badge connecting">● Conectando SSE...</span>
+            </div>
+
+            <div class="flight-timers">
+              <div class="timer-tile">
+                <span class="timer-label">⏱️ Tempo no Mapa</span>
+                <div class="timer-value-row">
+                  <strong id="cp-map-timer" class="timer-digits tabular">00:00</strong>
+                  <span id="cp-map-pace" class="pace-tag tabular">Alvo 04:00</span>
+                </div>
+              </div>
+              <div class="timer-tile">
+                <span class="timer-label">🏠 Tempo em Hideout</span>
+                <strong id="cp-hideout-timer" class="timer-digits tabular muted">00:00</strong>
+              </div>
+              <div class="timer-tile">
+                <span class="timer-label">📊 Média / Mapa</span>
+                <strong id="cp-avg-map-timer" class="timer-digits tabular">00:00</strong>
+              </div>
+            </div>
+
+            <div class="flight-watcher-controls">
+              <button id="cp-watch-toggle" type="button" class="btn-cyan">
+                ▶️ Iniciar Client.txt Watcher
+              </button>
+              <div class="watcher-path-row">
+                <span id="cp-path-status" class="path-status">Client.txt: verificando...</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Optional Custom Client.txt Path Input (Toggleable) -->
+          <div class="watcher-path-bar">
+            <label for="cp-client-path" class="path-label">Caminho <code>Client.txt</code>:</label>
+            <input id="cp-client-path" type="text" class="input-control input-sm" placeholder="C:\Program Files (x86)\Grinding Gear Games\Path of Exile 2\logs\Client.txt">
+            <button id="cp-apply-path" type="button" class="btn-ghost btn-sm">Aplicar</button>
+          </div>
+        </div>
+
+        <!-- 2. Interactive 1-Click Test Simulator Bar -->
+        <div class="card simulator-card">
+          <div class="sim-header">
+            <span class="sim-title">🧪 Testar Ao Vivo (Simulador 1-Clique)</span>
+            <span class="sim-hint">Dispara eventos reais na SSE &amp; Caixa-Preta sem precisar abrir o PoE 2</span>
+          </div>
+          <div class="sim-buttons">
+            <button type="button" class="sim-btn sim-emerald" data-sim="enter_map">🗺️ Entrar Mapa</button>
+            <button type="button" class="sim-btn sim-cyan" data-sim="enter_hideout">🏠 Voltar Hideout</button>
+            <button type="button" class="sim-btn sim-gold" data-sim="drop_jackpot">💎 Drop Jackpot</button>
+            <button type="button" class="sim-btn sim-crimson" data-sim="death_oneshot">💀 Simular Morte (Autópsia)</button>
+            <button type="button" class="sim-btn sim-crimson-glow" data-sim="whisper_scam">🚨 Simular Whisper Scam</button>
+            <button type="button" class="sim-btn sim-emerald" data-sim="whisper_fair">✅ Whisper Justo</button>
+            <button type="button" class="sim-btn sim-amber" data-sim="waystone_deadly">⚠️ Waystone Mortal</button>
+          </div>
+        </div>
+
+        <!-- 3. Break-Even & Realized Div/h Speedometer -->
+        <div class="card breakeven-card">
+          <div class="breakeven-head">
+            <div>
+              <h2 class="card-title">💰 Break-Even &amp; Velocímetro de Lucro Real</h2>
+              <p class="card-sub" id="cp-session-mechanic-sub">Mecânica ativa: Ritual · Acompanhamento líquido em tempo real</p>
+            </div>
+            <div id="cp-breakeven-badge" class="breakeven-status-pill crimson">
+              0.0% Recuperado
+            </div>
+          </div>
+
+          <!-- Huge Animated Break-Even Progress Bar -->
+          <div class="breakeven-bar-wrap">
+            <div class="breakeven-track">
+              <div id="cp-breakeven-fill" class="breakeven-fill crimson" style="width: 0%"></div>
+              <div class="breakeven-marker" style="left: 50%" title="50% Recuperado"></div>
+              <div class="breakeven-marker marker-100" style="left: 100%" title="100% Break-Even"></div>
+            </div>
+            <div class="breakeven-scale tabular">
+              <span>0% (Investimento)</span>
+              <span>50% (Meio Caminho)</span>
+              <span class="text-emerald">100%+ (LUCRO LÍQUIDO!)</span>
+            </div>
+          </div>
+
+          <!-- 5 KPI Tiles -->
+          <div class="kpi-grid-5">
+            <div class="kpi-tile">
+              <span class="kpi-label">Mapas Rodados</span>
+              <strong id="cp-kpi-maps" class="kpi-value tabular">0 / 20</strong>
+            </div>
+            <div class="kpi-tile">
+              <span class="kpi-label">Investimento</span>
+              <strong id="cp-kpi-invest" class="kpi-value tabular text-muted">5.00 Div</strong>
+            </div>
+            <div class="kpi-tile">
+              <span class="kpi-label">Bruto Acumulado</span>
+              <strong id="cp-kpi-gross" class="kpi-value tabular text-cyan">0.00 Div</strong>
+            </div>
+            <div class="kpi-tile">
+              <span class="kpi-label">Lucro Líquido</span>
+              <strong id="cp-kpi-net" class="kpi-value tabular text-crimson">-5.00 Div</strong>
+            </div>
+            <div class="kpi-tile kpi-highlight">
+              <span class="kpi-label">⚡ Seu Div/h Real</span>
+              <strong id="cp-kpi-divh" class="kpi-value tabular text-gold">0.00 Div/h</strong>
+            </div>
+          </div>
+
+          <!-- Quick + Registrar Drop Bar + Session Config -->
+          <div class="session-actions-grid">
+            <!-- Quick Drop Logger -->
+            <div class="subpanel">
+              <div class="subpanel-head">
+                <span class="subpanel-title">💎 Registrar Drop Rápido</span>
+                <span class="subpanel-hint">Preço automático via poe.ninja</span>
+              </div>
+              <form id="cp-drop-form" class="drop-form">
+                <input id="cp-drop-name" type="text" class="input-control" placeholder="Nome do item (ex: Divine Orb, Audience...)" required>
+                <input id="cp-drop-qty" type="number" class="input-control input-qty tabular" value="1" min="1" max="999" title="Quantidade">
+                <input id="cp-drop-val" type="number" class="input-control input-val tabular" placeholder="Div (auto)" min="0" step="0.01" title="Valor manual opcional em Divines">
+                <button type="submit" class="btn-emerald">+ Registrar Drop</button>
+              </form>
+              <div class="popular-drops">
+                <span class="popular-label">1-Clique:</span>
+                <button type="button" class="drop-chip" data-drop="Divine Orb">💎 Divine Orb</button>
+                <button type="button" class="drop-chip" data-drop="Omen of Whittling">🔮 Omen of Whittling</button>
+                <button type="button" class="drop-chip" data-drop="An Audience with the King">👑 Audience with the King</button>
+                <button type="button" class="drop-chip" data-drop="Breachstone">🟣 Breachstone</button>
+                <button type="button" class="drop-chip" data-drop="Distilled Isolation">🧪 Distilled Isolation</button>
+              </div>
+              <div id="cp-drops-log" class="drops-log-list"></div>
+            </div>
+
+            <!-- Session Config Mini-Form -->
+            <div class="subpanel">
+              <div class="subpanel-head">
+                <span class="subpanel-title">⚙️ Configurar Sessão de Farm</span>
+                <button id="cp-reset-session" type="button" class="btn-danger-ghost btn-xs">🔄 Resetar Sessão</button>
+              </div>
+              <form id="cp-config-form" class="config-form">
+                <div class="config-grid">
+                  <label class="cfg-field">
+                    <span>Mecânica</span>
+                    <select id="cp-cfg-mechanic" class="input-control input-sm">
+                      <option value="ritual">Ritual</option>
+                      <option value="abyss">Abyss</option>
+                      <option value="breach">Breach</option>
+                      <option value="delirium">Delirium</option>
+                      <option value="vaal_temple">Vaal Temple</option>
+                      <option value="tablets_boss_rush">Tablets &amp; Boss Rush</option>
+                      <option value="expedition">Expedition</option>
+                      <option value="trials">Trials (Sekhema/Chaos)</option>
+                    </select>
+                  </label>
+                  <label class="cfg-field">
+                    <span>Meta Mapas</span>
+                    <input id="cp-cfg-maps" type="number" class="input-control input-sm tabular" value="20" min="1" max="500">
+                  </label>
+                  <label class="cfg-field">
+                    <span>Investimento (Div)</span>
+                    <input id="cp-cfg-invest" type="number" class="input-control input-sm tabular" value="5.0" min="0" step="0.5">
+                  </label>
+                  <label class="cfg-field">
+                    <span>Alvo Min/Mapa</span>
+                    <input id="cp-cfg-target-min" type="number" class="input-control input-sm tabular" value="4.0" min="0.5" max="30" step="0.5">
+                  </label>
+                </div>
+                <button type="submit" class="btn-ghost btn-sm btn-full">💾 Aplicar Configuração da Sessão</button>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. Three Live Intelligence Cards -->
+        <div class="intel-grid-3">
+          <!-- Card 1: Instant Clipboard Triage (Waystone / Item) -->
+          <div class="card intel-card">
+            <div class="intel-head">
+              <h3 class="intel-title">📋 Triagem Instantânea (Waystone / Item)</h3>
+              <span class="intel-badge badge-cyan">Ctrl+V Auto</span>
+            </div>
+            <p class="intel-desc">Cole um Waystone (<code>Ctrl+C</code> no PoE 2) para ver <strong>RODAR vs. REROLLAR</strong> contra as defesas da sua build, ou cole qualquer item para cotação live.</p>
+
+            <div class="clipboard-input-wrap">
+              <textarea
+                id="cp-clipboard-input"
+                class="clipboard-textarea"
+                rows="4"
+                placeholder="Cole aqui (Ctrl+V) o texto de um Waystone ou Item do PoE 2...&#10;Ex: Waystone (Tier 15) ou Divine Orb"
+              ></textarea>
+              <div class="clipboard-actions">
+                <button id="cp-clipboard-analyze" type="button" class="btn-gold-sm">🔍 Analisar Agora</button>
+                <button id="cp-clipboard-clear" type="button" class="btn-ghost btn-sm">Limpar</button>
+              </div>
+            </div>
+
+            <div id="cp-triage-result" class="triage-result">
+              <div class="empty-intel">Aguardando Waystone ou Item... Clique em <strong>⚠️ Waystone Mortal</strong> no simulador para ver a triagem ao vivo!</div>
+            </div>
+
+            <div id="cp-defenses-strip" class="defenses-mini-strip"></div>
+          </div>
+
+          <!-- Card 2: Death Autopsy -->
+          <div class="card intel-card">
+            <div class="intel-head">
+              <h3 class="intel-title">💀 Autópsia de Morte ("Por que eu morri?")</h3>
+              <span id="cp-death-count" class="intel-badge badge-crimson tabular">0 mortes</span>
+            </div>
+            <p class="intel-desc">Correlaciona cada morte no <code>Client.txt</code> com os mods mortais do Waystone ativo e os Max Hits do seu PoB2.</p>
+            <div id="cp-death-feed" class="intel-feed">
+              <div class="empty-intel">✅ Nenhuma morte registrada nesta sessão. Continue vivo, Exilado!</div>
+            </div>
+          </div>
+
+          <!-- Card 3: Anti-Scam Whisper Shield -->
+          <div class="card intel-card">
+            <div class="intel-head">
+              <h3 class="intel-title">🛡️ Escudo Anti-Scam (Trade Whispers)</h3>
+              <span id="cp-whisper-count" class="intel-badge badge-amber tabular">0 whispers</span>
+            </div>
+            <p class="intel-desc">Monitora whispers <code>@From</code> em tempo real comparando a oferta do comprador com o valor real no <code>poe.ninja</code>.</p>
+            <div id="cp-whisper-feed" class="intel-feed">
+              <div class="empty-intel">🛡️ Escudo ativo. Whispers de trade aparecerão aqui com alerta instantâneo de Scam / Lowball / Justo.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. Pure-SVG Realized Div/h vs League Meta Chart -->
+        <div class="card chart-card">
+          <div class="chart-head">
+            <div>
+              <h2 class="card-title">📊 Seu Div/h Real vs. Meta da Liga</h2>
+              <p class="card-sub">Comparativo em tempo real do seu rendimento realizado por mecânica contra a referência da liga (SVG puro · 60 FPS)</p>
+            </div>
+            <div class="chart-legend">
+              <span class="legend-item"><i class="legend-swatch swatch-real"></i> Seu Div/h Real</span>
+              <span class="legend-item"><i class="legend-swatch swatch-meta"></i> Meta da Liga</span>
+            </div>
+          </div>
+          <div id="cp-svg-chart-wrap" class="svg-chart-wrap">
+            <!-- Rendered dynamically in pure SVG by copilot_view.js -->
+          </div>
+          <div id="cp-chart-tooltip" class="chart-tooltip hidden"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Toast Stack -->
+  <div id="toast-stack" class="toast-stack" aria-live="polite"></div>
+
+  <!-- Local Vanilla ES6 Scripts (Zero CDN) -->
+  <script defer src="/optimizer_view.js"></script>
+  <script defer src="/copilot_view.js"></script>
+  <script defer src="/app.js"></script>
+</body>
+</html>

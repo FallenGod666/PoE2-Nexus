@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PoE2 Nexus — Build Architect (Lvl 1 → 100)</title>
+  <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAJCUlEQVR42nWXyY8kRxXGfy9yrczaq7prenraPZ4e22JsAx6WAyCEEFw4I46+wc0n/hSEhDggZIkLd7hYgGQJCwECjMw2bbtnoaeX2quyKvcIDlXdXd02KVWGMipexpdv+eJ7AihAA863v3TwVq7lzSTTrxiDBwiblwDmavbi8WLOAHJ1u1prMCKkvqv+4yjz9jt/+uhHQA4oEeDVF7d7t7aavzybZF8/HsakuUYbgyCY9VsEMMZsbC5oowFBiayAsGnDJVJZ33zHYrfj06vb754OZ9/7x9H5mcV9vNdaO7/++Cz52qPnUQHI+kIErkZABJHVhkWRs7+3SxD4TGdzbEtx3ebKTmQFIi+0ORklZYl68U43/MpROPqF9c1799/qz4vvH55EebViOeutPuUyKECMwXNt8jTlG1//KqbIOTs9w/dctNZrX32aNSgR8VylBrM0DyvO3c82ukNVavOD42GsPVtZWnPpvEtDA0oMtoAYzZ1el4ql+MLDz1GrhcRJQq/bJvRdeu0GoktsAXUDh6xRaA2erazjYaxzbX6g0kzfT3OtlBK1mVhmHXPbAlcpLGMweUq1GlLxbRq1kLPH/8IlxvF9PEcRVDykLBA0toCtQJurjLhwjlKiklyrNNP3bSPiGGOQa5432EpwlCJJMkSgWa3w4OHreL5QCx3i5YKaRNQcmCtQgUerXsG+9wL98wFRnJIVmiDwyDSU2lwFR8BoMIhjr+DJ2t0rIGLAwvDlB3vkpaE/mHBwcIAipT8asX37gGdHh2hbkeeGwCopLJ/FYkq7UcP3bjEbj7l/sEsax7z3wbPrFX1VTKiLcl0hW5WTpaAoNM/Px4Ttber1kNOTJyzTku3WDrPT53SqNm4lQFyHO9tVqhR4KiBOSxbRiLsv3iZo3eKjZ2egDZbcDMUKhbpiktWgMCgRLDGUheHp4SNKo/DDJkVc0j9+QpREaGPTCCooDaNJjHKFChlZlNLu3KI0Dn/74x8whUFh8EWwZYO41j5Q1zJVDJYIaE0jrHDw0j38ikNearLc0J+cU201ebXRwYwWmP+e0JnPYZbwglvDrQbUGh6W5XD09BlexaO9vUXgWBRGr4nqem2qixmz/lPrEl3k7NzqkSwnOH6Ih2I0POV2t4ceTnn/g3/x7PiEaDIjT3Ki0YTDw0NqWUGr1uC/x0/o+hVc18e3Dc1mA1MUGK25mQj2hfcFwRjNznaXRr2GkHE6iNitdsjNkttbXZYnp4R5Rt2yefl2h7ETkFVCHtrPOY0T8tGYcX/MVrtBSyniTNNfLrEduLO3yzJOOB9NMaI2PLBBPa5js4wihmenaMum29tHyhxT8bhjeSxmEf1Us9/b5pX7B7z0hYcUWcorOz2SepPjaUyRZuwrh8gSqq5NKRXSEmaTEXmaYNvWVSYKqItkKMuSJE5ob23z4PNv0Gy2mQ1OkMDgKOF5v4/OC77SCvhMw+P1XkDUH/OGyXmwW6Va5HyxEWIVOfP5DAuNqSl8nRCEVVrbO4jtkuc55UYo7BUpGDrtFq8/eJlmq8nZk0e4Jma73cDyPHxRVOIMFfv8pbR4lPvc7p/xHbfk/hc7/PxwRq4UTcem4vvc7rX5KNNMErh3b4/+6XMmsWZn9xadrS3Ozs4ZzxZrAKvjj7IsOHp8hPlYE7qGhifMoxHa9bFLTXexRGvDcrGknj/lJ8c2P/zWAVv7IfL7xyyzgt/OC7Zd4WwwZS4QA+liju8oqrUqiyQmiyKM0ZdMZF+Ihul0zmwyoVELyX2XrPQIbMWWL8zmOZERojil16zQtjQPG8LgwxN+9qzGfq/GvL/gXBRPp1M6QYC4wk7VZbo0zI3HbBARTabM04JirSGu8YAohee5OJZCpynRYk6UC0ViMErYazfxHYs8WtBRisPC4nCe8eM/H/L34zEehvMoohP67HWblCI4EjJOSk7PTljOZ7ieh+PYWEpdEpF9pViEotAoZeH6LqFnEacLFnFAo+LwKI3Z3b8DiwV/OBmSuR6PsoyXfJuG5/Dv4Zz9XgurXuOf8xk7YchkHpHHM3qNGlFSkucleamvnQv2pVhYj8PJDMuUbHWa3NpqMI9i9NJg+TYzy0YVBlwH4iV7zRBjhN8dD6kFFTzPZ1BolllJ4miGywV3t9ucDyLO+1MKpTBiXRGRWQO45CYRLKVQCNF8wbIaUBYpeVAnDBscPjmiWavy2t09+tMpe3d3mIymdIMK2902/5nPWMymtDvbPB1P8CxNWWgm0wVi2yigMBtKUW4CMIJZK8g4L1jMZhzc32O2zDl8/IT9dpdWxeKjdIHl27w/nJLGCZarmMyn7NTqLIImRyfPqdfqVP2Ak+cDFqUGUWhzU6SBvcmEIlAYATFoA/VGlUQ7nJ89o+opRss5PlVafoXMzhgvCzKt2W1VEAmYLBJOJ+e4lqbIluR+B8t1yHWGWBeaeVOVgL06Ba5NUxiouA6eIzw+fITRUGk2CAOHJ5Mp2dyjG1rc6nUYDEYMJinjZEGRx+z3OsRxQX8wJokTthohp9OYpLxxEl4eRpcn4aZiEXINHxwN0HolSJNkSFivUquF5NGS2NRZzibYaMbaJo6XbLUa9PsR48mcRENuYDjPKRAwwicEswFbMLkIzmbLIwKFhlIES6BY50U6mVMqiyROcQOLUVxgWQ7JMkHnJdN5wnA0Rdk2RgkYQ6LXH3tTJYsgmFx5rvrQdyytDfr6gtWmJYrSCDmQocjyAsRmNplQWgF5aRFHEZblUhaaQlkUBjJtKMwqvCJXShtAG6M9R2nPVR8qR8lPdzsVlWa6VP+nJdEIhRG0CJMoZpmVzKIFcZyQRhGzrGSW5gyiGFCUWm4GFVn/lECa6XK3U1GOkp9aHwejv75W737TiLrbn6WFpdZ92acYG1YvLg1oI4gY0kKzzAr05arLEv/khxhj4lSX+73Q2W257/1m+uFblowoQ9/+1Qu92pcDz34xzkoptFk1osg1121WsAgkWUGSF8iFwtlsnbkZc/BdWw52QrXX9d89G06/2/94MZXr7fnLb5Vav7m8aM9ljUA2UGy26DeRyafgMJcku27P1dvv/OnRZXv+Px8tne8t3w5YAAAAAElFTkSuQmCC" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- ====================================================================
+       STICKY TOP BAR (Compact, Zero Blur Lag, Zero CDN)
+       ==================================================================== -->
+  <header class="top-bar" role="banner">
+    <div class="top-bar-inner">
+      <div class="top-bar-left">
+        <button id="btn-brand-home" class="brand-btn" type="button" title="Voltar para Classes e Builds">
+          <span class="brand-icon" aria-hidden="true">🏛️</span>
+          <span class="brand-text">
+            <span class="brand-title">PoE2 Nexus • Build Architect</span>
+            <span class="brand-sub">Lvl 1 → 100 • Passive Tree Oficial</span>
+          </span>
+        </button>
+
+        <button id="btn-back-classes" class="btn btn-ghost btn-sm hidden" type="button">
+          ← Voltar às Classes
+        </button>
+      </div>
+
+      <div class="top-bar-right">
+        <div id="ladder-pulse-pill" class="pulse-pill" title="Pulso ao vivo da liga e cotação Divine">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span id="ladder-pulse-text">Carregando pulso da liga...</span>
+        </div>
+
+        <div id="tree-version-pill" class="meta-chip mono" title="Versão carregada da Passive Skill Tree oficial do PoB2">
+          Tree --
+        </div>
+
+        <button id="btn-open-import-modal" class="btn btn-gold btn-sm" type="button">
+          📥 Importar Build do PoB2
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ====================================================================
+       MAIN SCROLLABLE WORKSPACE (Natural Document Flow — Zero Scroll Traps)
+       ==================================================================== -->
+  <main class="main-shell" role="main">
+
+    <!-- ==================================================================
+         VIEW 1: GUIDED 3-STEP DISCOVERY HOME (Classe → Ascendência → Builds)
+         ================================================================== -->
+    <section id="view-discovery" class="view-section">
+      <div class="discovery-hero">
+        <div class="hero-copy">
+          <span class="hero-kicker">⚔️ ARQUITETURA DE BUILDS • PATH OF EXILE 2</span>
+          <h1 class="hero-title">Escolha sua Classe, domine a Ascendência e evolua do Lvl 1 ao 100 sem nós perdidos.</h1>
+          <p class="hero-desc">
+            Passive Tree oficial interativa em 60 FPS, roadmaps passo a passo de Campanha até Pinnacles, sinergias de gemas, itens com link 1-clique no Trade2 e comparação ao vivo com o seu PoB2.
+          </p>
+        </div>
+
+        <div class="hero-stats" id="hero-stats-strip">
+          <div class="stat-tile">
+            <span class="stat-label">Builds Verificadas</span>
+            <strong class="stat-val" id="stat-total-builds">--</strong>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-label">Passive Tree</span>
+            <strong class="stat-val mono" id="stat-tree-nodes">5,000+ nós</strong>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-label">Ascendências</span>
+            <strong class="stat-val" id="stat-asc-count">⚔️ 27 Ascendências</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 1: 10 CLASSES -->
+      <section class="step-block" aria-labelledby="step1-heading">
+        <div class="step-header">
+          <div class="step-title-wrap">
+            <span class="step-badge">PASSO 1</span>
+            <h2 id="step1-heading" class="step-title">Escolha sua Classe</h2>
+            <span class="step-hint" id="step1-hint">Clique em uma classe para filtrar Ascendências e Builds</span>
+          </div>
+          <button id="btn-show-all-classes" class="btn btn-ghost btn-xs" type="button">
+            🌐 Ver Todas as Classes
+          </button>
+        </div>
+
+        <div id="class-grid" class="class-grid" role="list">
+          <div class="skeleton-card">Carregando classes do PoE 2...</div>
+        </div>
+      </section>
+
+      <!-- STEP 2: ASCENDANCIES OF SELECTED CLASS -->
+      <section id="ascendancy-section" class="step-block" aria-labelledby="step2-heading">
+        <div class="step-header">
+          <div class="step-title-wrap">
+            <span class="step-badge step-badge-teal">PASSO 2</span>
+            <h2 id="step2-heading" class="step-title">Ascendências</h2>
+            <span class="step-hint" id="step2-hint">Selecione uma ascendência ou veja todas da classe</span>
+          </div>
+          <div id="ascendancy-top10-legend" class="step-legend hidden">
+            📈 Badge % = Popularidade ao vivo no poe.ninja (Top 10 da Liga)
+          </div>
+        </div>
+
+        <div id="ascendancy-grid" class="ascendancy-grid" role="list"></div>
+      </section>
+
+      <!-- STEP 3: BUILDS CATALOG -->
+      <section id="builds-section" class="step-block" aria-labelledby="step3-heading">
+        <div class="step-header step-header-wrap">
+          <div class="step-title-wrap">
+            <span class="step-badge step-badge-gold">PASSO 3</span>
+            <h2 id="step3-heading" class="step-title">Builds da Ascendência</h2>
+            <span id="builds-count-pill" class="count-pill">0 builds</span>
+          </div>
+
+          <div class="builds-filter-bar">
+            <div class="pill-group" role="group" aria-label="Filtrar Meta ou Off-Meta">
+              <button class="filter-pill active" data-meta-filter="all" type="button">Todas</button>
+              <button class="filter-pill" data-meta-filter="meta" type="button">🔥 META</button>
+              <button class="filter-pill" data-meta-filter="offmeta" type="button">🧪 OFF-META</button>
+              <button class="filter-pill" data-meta-filter="custom" type="button">✨ Meus PoB2</button>
+            </div>
+
+            <div class="search-wrap">
+              <span class="search-ico" aria-hidden="true">🔍</span>
+              <input id="input-build-search" class="input-field input-sm" type="search"
+                     placeholder="Filtrar por skill, build, tag..." autocomplete="off" />
+            </div>
+          </div>
+        </div>
+
+        <div id="builds-grid" class="builds-grid"></div>
+      </section>
+    </section>
+
+    <!-- ==================================================================
+         VIEW 2: FULL BUILD DEEP-DIVE STUDIO
+         ================================================================== -->
+    <section id="view-detail" class="view-section hidden">
+      <!-- STICKY COMPACT BUILD HEADER -->
+      <div id="build-sticky-header" class="build-sticky-header">
+        <div class="build-hdr-main">
+          <div class="build-hdr-badges" id="detail-hdr-badges"></div>
+          <h1 class="build-hdr-title" id="detail-hdr-title">Carregando build...</h1>
+          <div class="build-hdr-meta" id="detail-hdr-meta"></div>
+        </div>
+
+        <div class="build-hdr-actions">
+          <a id="btn-open-mobalytics" class="btn btn-surface btn-sm btn-open-external" href="#" target="_blank" rel="noopener noreferrer" title="Abrir guias desta ascendência no Mobalytics (no seu navegador padrão)">
+            📖 Mobalytics
+          </a>
+          <a id="btn-open-maxroll" class="btn btn-surface btn-sm btn-open-external" href="#" target="_blank" rel="noopener noreferrer" title="Abrir guias de PoE 2 no Maxroll (no seu navegador padrão)">
+            📘 Maxroll
+          </a>
+          <button id="btn-export-pob-xml" class="btn btn-emerald btn-sm" type="button" title="Baixar arquivo .xml pronto para abrir no Path of Building 2">
+            📤 Exportar PoB2 .xml
+          </button>
+          <button id="btn-quick-compare-pob" class="btn btn-violet btn-sm" type="button" title="Comparar sua árvore do PoB2 diretamente no Canvas">
+            🆚 Comparar com Meu PoB2
+          </button>
+        </div>
+      </div>
+
+      <!-- 5 FAST PILL TABS -->
+      <nav id="detail-tabs" class="detail-tabs" role="tablist" aria-label="Seções da Build">
+        <button class="tab-pill active" data-tab="tree" role="tab" aria-selected="true" type="button">
+          🌳 Passive Tree Interativa (Lvl 1 → 100)
+        </button>
+        <button class="tab-pill" data-tab="roadmap" role="tab" aria-selected="false" type="button">
+          🗺️ Roadmap Lvl 1 → 100
+        </button>
+        <button class="tab-pill" data-tab="gems" role="tab" aria-selected="false" type="button">
+          💎 Gemas &amp; Como Tudo Funciona
+        </button>
+        <button class="tab-pill" data-tab="gear" role="tab" aria-selected="false" type="button">
+          🛡️ Itens de Sinergia (Leveling → Endgame)
+        </button>
+        <button class="tab-pill" data-tab="pob" role="tab" aria-selected="false" type="button">
+          🆚 Comparar / Importar PoB2
+        </button>
+      </nav>
+
+      <!-- ================================================================
+           TAB 1: INTERACTIVE PASSIVE TREE (Lvl 1 -> 100) — CROWN JEWEL
+           ================================================================ -->
+      <div id="tab-tree" class="tab-panel active" role="tabpanel">
+        <!-- Interactive Level Progression Bar -->
+        <div class="level-bar-card">
+          <div class="level-bar-top">
+            <div class="level-steps" id="level-step-pills" role="group" aria-label="Marcos de Nível">
+              <button class="lvl-pill" data-level="15" type="button">Lvl 15</button>
+              <button class="lvl-pill" data-level="30" type="button">Lvl 30</button>
+              <button class="lvl-pill" data-level="50" type="button">Lvl 50</button>
+              <button class="lvl-pill" data-level="70" type="button">Lvl 70</button>
+              <button class="lvl-pill" data-level="85" type="button">Lvl 85</button>
+              <button class="lvl-pill active" data-level="100" type="button">Lvl 100</button>
+            </div>
+
+            <div class="level-counters">
+              <span class="counter-chip counter-emerald">
+                Pontos Alocados: <strong id="lbl-points-main" class="mono">0 / 123</strong>
+              </span>
+              <span class="counter-chip counter-gold">
+                Ascendência: <strong id="lbl-points-asc" class="mono">0 / 8</strong>
+              </span>
+            </div>
+          </div>
+
+          <div class="level-slider-row">
+            <input id="level-range-slider" class="level-slider" type="range" min="0" max="5" step="1" value="5"
+                   aria-label="Selecionar nível da árvore passiva" />
+            <div class="level-stage-summary">
+              <strong id="lbl-stage-title" class="stage-title-text">Carregando faixa de nível...</strong>
+              <span id="lbl-stage-tip" class="stage-tip-text"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Compare Mode Active Banner (hidden unless comparing PoB2) -->
+        <div id="tree-compare-banner" class="compare-banner hidden">
+          <div class="compare-banner-left">
+            <span class="compare-pill-badge">🆚 MODO COMPARAÇÃO ATIVO</span>
+            <span id="tree-compare-summary" class="compare-banner-text"></span>
+          </div>
+          <div class="compare-banner-actions">
+            <button id="btn-goto-diff-tab" class="btn btn-ghost btn-xs" type="button">Ver Detalhes do Diff</button>
+            <button id="btn-exit-compare" class="btn btn-crimson btn-xs" type="button">✕ Sair da Comparação</button>
+          </div>
+        </div>
+
+        <!-- Tree Canvas + Side Inspector -->
+        <div class="tree-workspace">
+          <div class="tree-stage-card">
+            <!-- Canvas Toolbar -->
+            <div class="tree-toolbar">
+              <div class="toolbar-left">
+                <button id="btn-focus-build" class="btn btn-surface btn-xs" type="button" title="Centralizar nos nós desta build">
+                  🎯 Focar na Build
+                </button>
+                <button id="btn-focus-asc" class="btn btn-surface btn-xs" type="button" title="Aproximar no cluster de Ascendência">
+                  ✨ Focar Ascendência
+                </button>
+                <button id="btn-focus-full" class="btn btn-surface btn-xs" type="button" title="Ver toda a Passive Tree oficial do PoE 2">
+                  🌐 Árvore Completa
+                </button>
+                <div class="zoom-pair">
+                  <button id="btn-zoom-in" class="btn btn-surface btn-xs mono" type="button" title="Aproximar (+)">+</button>
+                  <button id="btn-zoom-out" class="btn btn-surface btn-xs mono" type="button" title="Afastar (-)">−</button>
+                </div>
+              </div>
+
+              <div class="toolbar-right">
+                <div class="node-search-box">
+                  <span class="search-ico" aria-hidden="true">🔍</span>
+                  <input id="input-node-search" class="input-field input-xs" type="search"
+                         placeholder="Buscar nó ou stat (ex: Fire, Rage, Crit)..." autocomplete="off" />
+                  <span id="node-search-count" class="node-search-count mono hidden">0</span>
+                  <button id="btn-node-search-next" class="btn btn-cyan btn-xs hidden" type="button" title="Ir para o próximo nó encontrado">
+                    Próximo ↵
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- 60 FPS Canvas Viewport -->
+            <div id="tree-canvas-wrap" class="tree-canvas-wrap">
+              <canvas id="passive-tree-canvas" aria-label="Árvore de Passivas Oficial do Path of Exile 2"></canvas>
+
+              <!-- Loading overlay -->
+              <div id="tree-loading-overlay" class="tree-loading-overlay">
+                <div class="spinner" aria-hidden="true"></div>
+                <span>Carregando 5,000+ nós da Passive Tree oficial...</span>
+              </div>
+
+              <!-- Crisp Floating Node Tooltip -->
+              <div id="tree-tooltip" class="tree-tooltip hidden" role="tooltip"></div>
+
+              <!-- Compact Bottom-Left Legend -->
+              <div id="tree-legend" class="tree-legend">
+                <span class="leg-item"><i class="leg-dot leg-emerald"></i> Alocado (Lvls anteriores)</span>
+                <span class="leg-item"><i class="leg-dot leg-gold"></i> Novo neste Level</span>
+                <span class="leg-item"><i class="leg-dot leg-blue"></i> Planejado até Lvl 100</span>
+                <span class="leg-item"><i class="leg-dot leg-cyan"></i> Busca</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Side Inspector: Ascendancy Order + Notables of Current Level Bracket -->
+          <aside class="tree-side-panel">
+            <div class="side-card">
+              <div class="side-card-hdr">
+                <h3>✨ Ordem de Ascendência</h3>
+                <span class="mono muted-xs">2 / 4 / 6 / 8 pts</span>
+              </div>
+              <div id="tree-ascendancy-list" class="asc-order-list"></div>
+            </div>
+
+            <div class="side-card">
+              <div class="side-card-hdr">
+                <h3>⭐ Próximos Notáveis desta Faixa</h3>
+                <span id="side-notables-count" class="count-pill count-pill-xs">0</span>
+              </div>
+              <p class="side-hint">Clique em qualquer notável para dar zoom direto nele na árvore.</p>
+              <div id="tree-notables-list" class="notables-list"></div>
+            </div>
+          </aside>
+        </div>
+      </div>
+
+      <!-- ================================================================
+           TAB 2: ROADMAP LVL 1 -> 100 (Saved Checkboxes)
+           ================================================================ -->
+      <div id="tab-roadmap" class="tab-panel hidden" role="tabpanel">
+        <div class="panel-top-bar">
+          <div>
+            <h2 class="panel-heading">🗺️ Roadmap Progressivo: Lvl 1 → 100</h2>
+            <p class="panel-sub">Marque cada etapa concluída — seu progresso é salvo automaticamente no seu PC.</p>
+          </div>
+          <div class="roadmap-progress-box">
+            <div class="progress-label-row">
+              <span>Progresso Geral</span>
+              <strong id="roadmap-pct-label" class="mono">0%</strong>
+            </div>
+            <div class="progress-track">
+              <div id="roadmap-pct-fill" class="progress-fill" style="width: 0%;"></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="roadmap-timeline" class="roadmap-timeline"></div>
+      </div>
+
+      <!-- ================================================================
+           TAB 3: GEMAS & COMO TUDO FUNCIONA (Progressão por Level + Sinergias)
+           ================================================================ -->
+      <div id="tab-gems" class="tab-panel hidden" role="tabpanel">
+        <!-- Interactive Gem Level Progression Bar (Synced with Passive Tree Level) -->
+        <div class="level-bar-card gems-level-bar">
+          <div class="level-bar-top">
+            <div class="level-steps" id="gems-level-pills" role="group" aria-label="Progressão de Gemas por Nível">
+              <button class="lvl-pill" data-gem-level="15" type="button">Ato 1 • Lvl 15</button>
+              <button class="lvl-pill" data-gem-level="30" type="button">Atos 2–3 • Lvl 30</button>
+              <button class="lvl-pill" data-gem-level="50" type="button">Atos 4–6 • Lvl 50</button>
+              <button class="lvl-pill" data-gem-level="70" type="button">Mapas • Lvl 70</button>
+              <button class="lvl-pill" data-gem-level="85" type="button">T15/T16 • Lvl 85</button>
+              <button class="lvl-pill active" data-gem-level="100" type="button">Min-Max • Lvl 100</button>
+            </div>
+            <button id="btn-gems-jump-tree" class="btn btn-surface btn-xs" type="button" title="Abrir a Passive Tree exatamente neste mesmo nível">
+              🌳 Ver Árvore neste Level
+            </button>
+          </div>
+          <div id="gems-stage-guide" class="gems-stage-guide"></div>
+        </div>
+
+        <div class="gems-synergy-grid">
+          <section class="section-card">
+            <div class="section-card-hdr">
+              <h2 id="gems-section-heading">💎 Links de Gemas &amp; Suportes</h2>
+              <span class="muted-xs">Ordem de prioridade da esquerda para a direita • 100% PoE 2 1.0</span>
+            </div>
+            <div id="gems-list" class="gems-list"></div>
+          </section>
+
+          <section class="section-card">
+            <div class="section-card-hdr">
+              <h2>🧠 Como o Combo Funciona na Prática</h2>
+              <span class="badge-pill badge-teal">Sinergias Reais</span>
+            </div>
+            <div id="synergy-deep-dive" class="synergy-deep-dive"></div>
+          </section>
+        </div>
+
+        <section class="section-card pros-cons-card">
+          <div class="section-card-hdr">
+            <h2>⚖️ Análise Honesta: Prós &amp; Contras</h2>
+          </div>
+          <div id="detail-pros-cons" class="pros-cons-grid"></div>
+        </section>
+      </div>
+
+      <!-- ================================================================
+           TAB 4: ITENS DE SINERGIA (Leveling -> Transição -> Endgame BiS)
+           ================================================================ -->
+      <div id="tab-gear" class="tab-panel hidden" role="tabpanel">
+        <div class="panel-top-bar">
+          <div>
+            <h2 class="panel-heading">🛡️ Itens de Sinergia (Leveling → Endgame BiS)</h2>
+            <p class="panel-sub">Cada equipamento explica exatamente por que cria sinergia na build, com busca em 1 clique no Trade2.</p>
+          </div>
+          <div class="pill-group" id="gear-phase-filters" role="group" aria-label="Filtrar Fase dos Itens">
+            <button class="filter-pill active" data-gear-phase="all" type="button">Todos</button>
+            <button class="filter-pill" data-gear-phase="twink" type="button">⚡ Set Twink (Atos 1→3)</button>
+            <button class="filter-pill" data-gear-phase="leveling" type="button">🌱 Leveling</button>
+            <button class="filter-pill" data-gear-phase="transition" type="button">⚔️ Transição / Mapas</button>
+            <button class="filter-pill" data-gear-phase="endgame" type="button">👑 Endgame BiS</button>
+          </div>
+        </div>
+
+        <div id="gear-groups-container" class="gear-groups-container"></div>
+      </div>
+
+      <!-- ================================================================
+           TAB 5: COMPARAR / IMPORTAR PoB2 (.xml)
+           ================================================================ -->
+      <div id="tab-pob" class="tab-panel hidden" role="tabpanel">
+        <div class="pob-studio-grid">
+          <!-- Left: Local PoB2 Build Picker -->
+          <section class="section-card">
+            <div class="section-card-hdr">
+              <h2>📂 Seus Arquivos Locais do PoB2 (.xml)</h2>
+              <button id="btn-refresh-local-pob" class="btn btn-ghost btn-xs" type="button">↻ Atualizar</button>
+            </div>
+            <p id="pob-dir-path" class="muted-xs mono path-line">Detectando pasta de builds do Path of Building 2...</p>
+
+            <div id="local-pob-list" class="local-pob-list"></div>
+
+            <div class="pob-target-row">
+              <label for="select-compare-level" class="form-label">Comparar contra o marco:</label>
+              <select id="select-compare-level" class="input-field input-sm">
+                <option value="auto">Automático (próximo marco ≥ nível do seu char)</option>
+                <option value="15">Lvl 15</option>
+                <option value="30">Lvl 30</option>
+                <option value="50">Lvl 50</option>
+                <option value="70">Lvl 70</option>
+                <option value="85">Lvl 85</option>
+                <option value="100">Lvl 100 (Endgame Completo)</option>
+              </select>
+            </div>
+
+            <div class="pob-action-row">
+              <button id="btn-run-compare-selected" class="btn btn-violet" type="button" disabled>
+                🆚 Comparar com Este Guia
+              </button>
+              <button id="btn-import-selected-as-guide" class="btn btn-gold" type="button" disabled>
+                📥 Importar como Guia Interativo
+              </button>
+            </div>
+
+            <details class="xml-paste-details">
+              <summary>📋 Ou colar conteúdo XML do PoB2 manualmente</summary>
+              <div class="xml-paste-body">
+                <input id="input-paste-title" class="input-field input-sm" type="text" placeholder="Nome opcional da build (para importar)" />
+                <textarea id="textarea-paste-xml" class="xml-textarea mono" rows="5" placeholder="Cole aqui o conteúdo <PathOfBuilding2>...</PathOfBuilding2>"></textarea>
+                <div class="pob-action-row">
+                  <button id="btn-compare-pasted-xml" class="btn btn-violet btn-sm" type="button">🆚 Comparar XML Colado</button>
+                  <button id="btn-import-pasted-xml" class="btn btn-gold btn-sm" type="button">📥 Importar XML Colado</button>
+                </div>
+              </div>
+            </details>
+          </section>
+
+          <!-- Right: Diff Result Inspector -->
+          <section class="section-card">
+            <div class="section-card-hdr">
+              <h2>📊 Diagnóstico da Comparação (Seu Char vs Guia)</h2>
+              <button id="btn-view-diff-on-tree" class="btn btn-emerald btn-xs hidden" type="button">
+                🌳 Ver Diff na Passive Tree
+              </button>
+            </div>
+            <div id="pob-diff-result" class="pob-diff-result">
+              <div class="empty-state">
+                <span class="empty-icon">🆚</span>
+                <h3>Selecione um arquivo .xml do seu PoB2</h3>
+                <p>Mostraremos a porcentagem exata de aderência, quais notáveis ainda faltam alocar e acenderemos o diff ao vivo na Passive Tree interativa.</p>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ====================================================================
+       MODAL: IMPORTAR BUILD DO PoB2 (Global Quick Action)
+       ==================================================================== -->
+  <div id="modal-pob-import" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modal-import-title">
+    <div class="modal-card">
+      <div class="modal-hdr">
+        <div>
+          <h2 id="modal-import-title">📥 Importar Build do Path of Building 2</h2>
+          <p class="muted-xs">Transforme qualquer arquivo .xml do PoB2 em um guia interativo Lvl 1 → 100 com árvore 100% conectada.</p>
+        </div>
+        <button id="btn-close-import-modal" class="btn btn-ghost btn-xs" type="button" aria-label="Fechar">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="modal-section">
+          <div class="modal-section-hdr">
+            <span class="form-label">Builds detectadas no seu PoB2:</span>
+            <button id="btn-modal-refresh-pob" class="btn btn-ghost btn-xs" type="button">↻ Recarregar</button>
+          </div>
+          <div id="modal-pob-list" class="local-pob-list local-pob-list-compact"></div>
+        </div>
+
+        <div class="modal-section">
+          <label for="modal-custom-title" class="form-label">Título personalizado (opcional):</label>
+          <input id="modal-custom-title" class="input-field" type="text" placeholder="Ex: Meu Druid Wyvern Endgame" />
+        </div>
+
+        <details class="xml-paste-details">
+          <summary>📋 Prefere colar o XML direto?</summary>
+          <div class="xml-paste-body">
+            <textarea id="modal-xml-textarea" class="xml-textarea mono" rows="5" placeholder="<PathOfBuilding2>...</PathOfBuilding2>"></textarea>
+          </div>
+        </details>
+      </div>
+
+      <div class="modal-ftr">
+        <button id="btn-cancel-import-modal" class="btn btn-ghost" type="button">Cancelar</button>
+        <button id="btn-confirm-import-modal" class="btn btn-gold" type="button">🚀 Importar &amp; Abrir Guia</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Stack -->
+  <div id="toast-root" class="toast-root" aria-live="polite"></div>
+
+  <script src="tree_canvas.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>
