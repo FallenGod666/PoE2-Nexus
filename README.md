@@ -33,6 +33,53 @@ O **PoE2 Nexus** foi desenhado do zero para seguir estritamente os Termos de Ser
 
 ---
 
+---
+
+## 📸 Galeria — PoE2 Nexus na Prática
+
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <img src="assets/screenshots/01_build_architect_hub.jpg" alt="Build Architect — Classes, Ascendâncias e Builds" /><br/>
+      <sub><strong>🏛️ Build Architect</strong> — 27 Ascendâncias, Tiers &amp; Popularidade Ao Vivo</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="assets/screenshots/02_passive_tree_60fps.jpg" alt="Passive Tree Oficial 60 FPS Lvl 1 a 100" /><br/>
+      <sub><strong>🌳 Passive Tree Oficial 60 FPS</strong> — 5.023 Nós + Slider Lvl 1 → 100</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <img src="assets/screenshots/03_gem_progression.jpg" alt="Progressão de Gemas por Ato validada no PoB2" /><br/>
+      <sub><strong>💎 Progressão de Gemas por Ato</strong> — 100% Validada no PoB2 1.0</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="assets/screenshots/04_twink_sets_gear.jpg" alt="Sets Twink Completos e Busca no Trade2" /><br/>
+      <sub><strong>⚡ Sets Twink (10 Slots) + Vendor Regex</strong> — Busca 1-Clique no Trade2</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <img src="assets/screenshots/05_farm_hub_live.jpg" alt="Farm Hub Live Ranking Div/h" /><br/>
+      <sub><strong>💰 Farm Hub Live (Div/h)</strong> — Ranking Ao Vivo Sincronizado com poe.ninja</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="assets/screenshots/06_farm_hub_drops_live.jpg" alt="Tabela de Drops e Preços Ao Vivo" /><br/>
+      <sub><strong>📊 Drops de Alto Valor &amp; Cotação Live</strong> — Atlas 1.0, Tablets e ROI</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <img src="assets/screenshots/07_vaal_temple_9x9.jpg" alt="Solver Determinístico Templo Vaal 9x9" /><br/>
+      <sub><strong>🏛️ Templo Vaal 9×9 (Pop-Out)</strong> — Solver Determinístico Architect → Atziri</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="assets/screenshots/08_multi_slot_optimizer.jpg" alt="Otimizador Multi-Slot Tenho X Divines" /><br/>
+      <sub><strong>🧠 Otimizador Multi-Slot ("Tenho X Divines")</strong> — Antes → Depois + Craft vs Comprar</sub>
+    </td>
+  </tr>
+</table>
+
 ## ✨ Os 5 Pilares do PoE2 Nexus
 
 ### 🏛️ 1. Build Architect (`Lvl 1 → 100`)
