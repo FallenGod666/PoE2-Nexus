@@ -1329,9 +1329,15 @@ class PoE2NexusGUI(ctk.CTk):
         self.label_v3_badge.configure(text="⏳ Iniciando...", fg_color="#3b2609", text_color="#fbbf24")
         self._set_status("Abrindo Nexus Lab...", "#c4b5fd")
 
+        active_profile = self._get_active_profile_name()
+
         def _worker():
             try:
-                ok, info = ctrl.open_lab(tab=tab, popout_copilot=popout_copilot)
+                ok, info = ctrl.open_lab(
+                    tab=tab,
+                    popout_copilot=popout_copilot,
+                    profile=active_profile,
+                )
             except Exception as exc:
                 ok, info = False, str(exc)
 
@@ -1357,9 +1363,11 @@ class PoE2NexusGUI(ctk.CTk):
         if ctrl is None or not xml_path:
             return
 
+        active_profile = self._get_active_profile_name()
+
         def _worker():
             try:
-                ctrl.sync_active_build(xml_path)
+                ctrl.sync_active_build(xml_path, profile=active_profile)
             except Exception:
                 pass
 

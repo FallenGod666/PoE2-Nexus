@@ -26,6 +26,8 @@ from __future__ import annotations
 
 import copy
 import itertools
+import json
+import math
 import os
 from pathlib import Path
 import re
@@ -228,12 +230,149 @@ def _format_price_text(price_div: float, rates: Optional[Dict[str, Any]] = None)
     return f"{max(1, chaos)}c"
 
 
-def _build_trade2_search_url(league: str, query_hint: str = "") -> str:
+_TRADE2_SLOT_CATEGORY: Dict[str, str] = {
+    "Helmet": "armour.helmet",
+    "Body Armour": "armour.chest",
+    "Gloves": "armour.gloves",
+    "Boots": "armour.boots",
+    "Amulet": "accessory.amulet",
+    "Ring 1": "accessory.ring",
+    "Ring 2": "accessory.ring",
+    "Belt": "accessory.belt",
+    "Weapon 1": "weapon",
+    "Weapon 2": "weapon",
+}
+
+_LIVE_TRADE_URL_CACHE: Dict[Tuple[str, str, str, int], str] = {}
+_LIVE_TRADE_URL_LOCK = threading.Lock()
+
+
+def _build_trade2_query_payload(
+    slot: str = "",
+    base_type: str = "",
+    max_price_div: Optional[float] = None,
+    rarity: str = "RARE",
+) -> Dict[str, Any]:
+    """Build a valid PoE 2 Trade2 JSON query payload (never plain text in ?q=)."""
+    query: Dict[str, Any] = {
+        "status": {"option": "online"},
+        "stats": [{"type": "and", "filters": []}],
+    }
+    filters: Dict[str, Any] = {}
+    type_filters: Dict[str, Any] = {}
+
+    cat = _TRADE2_SLOT_CATEGORY.get(str(slot or "").strip())
+    if cat:
+        type_filters["category"] = {"option": cat}
+    if str(rarity or "").strip().upper() == "UNIQUE":
+        type_filters["rarity"] = {"option": "unique"}
+    elif cat:
+        type_filters["rarity"] = {"option": "nonunique"}
+
+    if type_filters:
+        filters["type_filters"] = {"filters": type_filters}
+
+    if max_price_div is not None and float(max_price_div) > 0:
+        max_div = max(1, int(math.ceil(float(max_price_div) * 1.25)))
+        filters["trade_filters"] = {
+            "filters": {
+                "price": {"option": "divine", "max": max_div},
+            }
+        }
+
+    if filters:
+        query["filters"] = filters
+
+    return {"query": query, "sort": {"price": "asc"}}
+
+
+def _build_trade2_search_url(
+    league: str,
+    query_hint: str = "",
+    slot: str = "",
+    base_type: str = "",
+    max_price_div: Optional[float] = None,
+    rarity: str = "RARE",
+) -> str:
+    """Return a valid Trade2 search URL (JSON ?q= payload — never plain text that breaks Trade2)."""
     lq = urllib.parse.quote(league or _DEFAULT_LEAGUE)
     base = f"https://www.pathofexile.com/trade2/search/poe2/{lq}"
-    if query_hint:
-        return f"{base}?q={urllib.parse.quote(query_hint)}"
+    if slot:
+        payload = _build_trade2_query_payload(
+            slot=slot, base_type=base_type, max_price_div=max_price_div, rarity=rarity
+        )
+        encoded = urllib.parse.quote(json.dumps(payload, separators=(",", ":")))
+        return f"{base}?q={encoded}"
     return base
+
+
+def resolve_live_trade2_url_for_slot(
+    league: str = "",
+    slot: str = "",
+    base_type: str = "",
+    max_price_div: Optional[float] = None,
+    rarity: str = "RARE",
+) -> str:
+    """
+    Create a REAL live Trade2 search ID via official POST /api/trade2/search/poe2/{league}
+    so clicking 'Buscar Equivalente no Trade2' always opens real live listings without
+    ever triggering 'Failed to load search state. The search is no longer valid.'.
+    """
+    import urllib.request
+
+    league_clean = (league or _DEFAULT_LEAGUE).strip()
+    slot_clean = str(slot or "").strip()
+    rarity_clean = str(rarity or "RARE").strip().upper()
+    price_bucket = int(math.ceil(float(max_price_div or 0.0))) if max_price_div else 0
+    cache_key = (league_clean.lower(), slot_clean.lower(), rarity_clean, price_bucket)
+
+    with _LIVE_TRADE_URL_LOCK:
+        cached = _LIVE_TRADE_URL_CACHE.get(cache_key)
+        if cached:
+            return cached
+
+    fallback_url = _build_trade2_search_url(
+        league_clean,
+        slot=slot_clean,
+        base_type=base_type,
+        max_price_div=max_price_div,
+        rarity=rarity_clean,
+    )
+    if not slot_clean:
+        return fallback_url
+
+    payload = _build_trade2_query_payload(
+        slot=slot_clean,
+        base_type=base_type,
+        max_price_div=max_price_div,
+        rarity=rarity_clean,
+    )
+    lq = urllib.parse.quote(league_clean, safe="")
+    api_url = f"https://www.pathofexile.com/api/trade2/search/poe2/{lq}"
+    req = urllib.request.Request(
+        api_url,
+        data=json.dumps(payload, separators=(",", ":")).encode("utf-8"),
+        headers={
+            "Content-Type": "application/json",
+            "Accept": "application/json",
+            "User-Agent": "PoE2-Nexus/3.4 (MultiSlotOptimizer)",
+        },
+        method="POST",
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=4.0) as resp:
+            data = json.loads(resp.read().decode("utf-8", errors="replace"))
+        qid = str(data.get("id") or "").strip()
+        if qid:
+            live_url = f"https://www.pathofexile.com/trade2/search/poe2/{lq}/{qid}"
+            with _LIVE_TRADE_URL_LOCK:
+                if len(_LIVE_TRADE_URL_CACHE) >= 128:
+                    _LIVE_TRADE_URL_CACHE.clear()
+                _LIVE_TRADE_URL_CACHE[cache_key] = live_url
+            return live_url
+    except Exception:
+        pass
+    return fallback_url
 
 
 # ---------------------------------------------------------------------------
@@ -1746,8 +1885,15 @@ def _generate_instant_candidates(
             "spirit_delta": int(spirit_d),
             "life_delta": int(life_d),
             "es_delta": int(es_d),
-            "trade_url": _build_trade2_search_url(league, f"{name} {base}"),
-            "whisper": f"@{seller} Hi, I would like to buy your {name}, {base} listed for {price_text} in {league}",
+            "trade_url": _build_trade2_search_url(
+                league,
+                slot=slot,
+                base_type=base,
+                max_price_div=price,
+                rarity=rarity,
+            ),
+            "is_simulated": True,
+            "whisper": "",
             "buy_vs_craft": bvc,
             "mods": mods,
             "rarity": rarity,
@@ -2401,6 +2547,7 @@ def _fetch_live_trade_candidates(
                     "life_delta": int(cand_det["life"] - int(eq_det.get("life") or 0)),
                     "es_delta": int(cand_det["es"] - int(eq_det.get("es") or 0)),
                     "trade_url": slot_trade_url,
+                    "is_simulated": False,
                     "whisper": str(up.get("whisper") or ""),
                     "buy_vs_craft": bvc,
                     "mods": mods[:6],

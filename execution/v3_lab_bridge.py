@@ -1,5 +1,5 @@
 """
-PoE2 Nexus — Native v3.0 Lab (Multi-Slot Budget Optimizer & Session Co-Pilot) Bridge.
+PoE2-Nexus — Native v3.0 Lab (Multi-Slot Budget Optimizer & Session Co-Pilot) Bridge.
 
 Manages the embedded `poe2_v3_lab.server` ThreadingHTTPServer in-process on a
 lightweight daemon thread on port `8780` (strictly isolated from Farm Hub on
@@ -32,6 +32,7 @@ import sys
 import threading
 import time
 from typing import Any, List, Optional, Tuple
+import urllib.parse
 import urllib.request
 import webbrowser
 
@@ -220,6 +221,7 @@ class V3LabController:
         self._port: int = 0
         self._url: str = ""
         self._atexit_registered: bool = False
+        self._pending_synced_build: Tuple[str, str] = ("", "")
 
     def _get_active_copilot_fast(self) -> Optional[Any]:
         """Return the active CopilotEngine if already instantiated, without triggering imports/init."""
@@ -308,6 +310,12 @@ class V3LabController:
                 )
 
             actual_port = int(srv.server_port)
+            pend_path, pend_prof = self._pending_synced_build
+            if pend_path and hasattr(srv, "set_synced_build"):
+                try:
+                    srv.set_synced_build(pend_path, profile=pend_prof)
+                except Exception:
+                    pass
             thread = threading.Thread(
                 target=srv.serve_forever,
                 kwargs={"poll_interval": 0.2},
@@ -334,7 +342,12 @@ class V3LabController:
         _wait_until_healthy(host, actual_port, timeout=2.0)
         return url
 
-    def open_lab(self, tab: str = "optimizer", popout_copilot: bool = False) -> Tuple[bool, str]:
+    def open_lab(
+        self,
+        tab: str = "optimizer",
+        popout_copilot: bool = False,
+        profile: Optional[str] = None,
+    ) -> Tuple[bool, str]:
         """
         Ensure the v3.0 Lab server is running and open the Lab (or Mini-HUD popout)
         in a native chromeless Edge/Chrome `--app` window (falling back to default browser).
@@ -342,14 +355,16 @@ class V3LabController:
         """
         try:
             base_url = self.ensure_started()
+            prof_clean = str(profile or "").strip()
+            prof_qs = f"&profile={urllib.parse.quote(prof_clean)}" if prof_clean else ""
             if popout_copilot:
-                target_url = f"{base_url}/?popout=copilot"
+                target_url = f"{base_url}/?popout=copilot{prof_qs}"
                 win_size = POPOUT_COPILOT_WINDOW_SIZE
             elif str(tab or "").strip().lower() == "copilot":
-                target_url = f"{base_url}/?tab=copilot"
+                target_url = f"{base_url}/?tab=copilot{prof_qs}"
                 win_size = LAB_WINDOW_SIZE
             else:
-                target_url = f"{base_url}/?tab=optimizer"
+                target_url = f"{base_url}/?tab=optimizer{prof_qs}"
                 win_size = LAB_WINDOW_SIZE
 
             launched = _launch_desktop_window(target_url, window_size=win_size)
@@ -489,7 +504,7 @@ class V3LabController:
             pass
         return self.get_status()
 
-    def sync_active_build(self, xml_path: Optional[str]) -> bool:
+    def sync_active_build(self, xml_path: Optional[str], profile: Optional[str] = None) -> bool:
         """
         Audit `xml_path` quietly via `poe2_v3_lab.budget_optimizer.audit_build(...)`
         and push extracted defenses into `CopilotEngine.set_active_build_defenses(...)`.
@@ -513,12 +528,22 @@ class V3LabController:
             if hasattr(copilot, "set_active_build_defenses"):
                 copilot.set_active_build_defenses(audit)
 
+            prof_clean = str(profile or "").strip()
+            with self._lock:
+                self._pending_synced_build = (clean_path, prof_clean)
+
             srv = self._server
-            if srv is not None and hasattr(srv, "persist_copilot_state"):
-                try:
-                    srv.persist_copilot_state()
-                except Exception:
-                    pass
+            if srv is not None:
+                if hasattr(srv, "set_synced_build"):
+                    try:
+                        srv.set_synced_build(clean_path, profile=prof_clean)
+                    except Exception:
+                        pass
+                if hasattr(srv, "persist_copilot_state"):
+                    try:
+                        srv.persist_copilot_state()
+                    except Exception:
+                        pass
             return True
         except Exception:
             return False

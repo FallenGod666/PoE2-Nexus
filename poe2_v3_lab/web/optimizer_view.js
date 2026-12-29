@@ -19,6 +19,7 @@
   ];
 
   const state = {
+    profile: '',
     builds: [],
     selectedBuildPath: '',
     currentAudit: null,
@@ -62,6 +63,12 @@
      DOM Wiring
      ------------------------------------------------------------------------ */
   function init() {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      state.profile = (params.get('profile') || '').trim();
+    } catch {
+      state.profile = '';
+    }
     renderSlotChips();
     wireEvents();
     loadBuilds();
@@ -95,22 +102,49 @@
       refreshBtn.addEventListener('click', () => loadBuilds(true));
     }
 
-    // Open Trade2 links in the user's real default browser (preserving logged-in credentials)
+    // Open Trade2 links in the user's real default browser (resolving live Trade2 search for simulated items)
     document.addEventListener('click', (e) => {
+      const switchBtn = e.target.closest('[data-switch-live]');
+      if (switchBtn) {
+        state.useLiveTrade = true;
+        document.querySelectorAll('#opt-mode-group .mode-btn').forEach((b) => {
+          b.classList.toggle('active', b.dataset.live === 'true');
+        });
+        const ind = document.getElementById('opt-mode-indicator');
+        if (ind) ind.textContent = '🌐 Modo Busca Real Trade2 + PoB2 LuaJIT';
+        if (lab() && typeof lab().toast === 'function') {
+          lab().toast('🌐 Modo Busca Real Trade2 ativado! Clique em Montar Carrinho para anúncios ao vivo.', 'info');
+        }
+        return;
+      }
+
       const link = e.target.closest('a.btn-trade-link');
       if (!link) return;
       const href = link.getAttribute('href');
       if (!href || !/^https:\/\//i.test(href)) return;
       e.preventDefault();
+      const payload = {
+        url: href,
+        slot: link.dataset.slot || '',
+        base_type: link.dataset.base || '',
+        price_div: link.dataset.priceDiv ? Number(link.dataset.priceDiv) : null,
+        rarity: link.dataset.rarity || 'RARE',
+        is_simulated: link.dataset.simulated === 'true',
+      };
       fetch('/api/open-external', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ url: href }),
+        body: JSON.stringify(payload),
       })
         .then((res) => {
           if (!res.ok) throw new Error('HTTP ' + res.status);
-          if (lab() && typeof lab().showToast === 'function') {
-            lab().showToast('🌐 Abrindo Trade2 no seu navegador padrão...', 'info');
+          if (lab() && typeof lab().toast === 'function') {
+            lab().toast(
+              payload.is_simulated
+                ? '🔍 Abrindo busca real equivalente no Trade2 no seu navegador...'
+                : '🌐 Abrindo anúncio no Trade2 no seu navegador padrão...',
+              'info'
+            );
           }
         })
         .catch(() => {
@@ -239,28 +273,33 @@
   async function loadBuilds(showToast = false) {
     const select = document.getElementById('opt-build-select');
     try {
-      const data = await lab().apiFetch('/api/optimizer/builds');
-      const builds = Array.isArray(data.builds) ? data.builds : [];
+      const qs = state.profile ? `?profile=${encodeURIComponent(state.profile)}` : '';
+      const data = await lab().apiFetch(`/api/optimizer/builds${qs}`);
+      const allBuilds = Array.isArray(data.builds) ? data.builds : [];
+      const realBuilds = allBuilds.filter((b) => !b.is_demo);
+      // Hide synthetic Demo build whenever the user has real PoB2 XML builds!
+      const builds = realBuilds.length ? realBuilds : allBuilds;
       state.builds = builds;
 
       if (select) {
         if (!builds.length) {
-          select.innerHTML = '<option value="">Nenhuma build encontrada</option>';
+          select.innerHTML = '<option value="">Nenhuma build PoB2 encontrada</option>';
         } else {
           select.innerHTML = builds
-            .map((b) => {
-              const tag = b.is_demo ? '★ ' : '📄 ';
-              return `<option value="${esc(b.path)}">${esc(tag + b.label)}</option>`;
-            })
+            .map((b) => `<option value="${esc(b.path)}">${esc('📄 ' + b.label)}</option>`)
             .join('');
         }
       }
 
       if (builds.length) {
+        const preferred = String(data.preferred_build_path || '').trim();
         const prevExists = builds.some((b) => b.path === state.selectedBuildPath);
         if (!prevExists) {
-          const demo = builds.find((b) => b.is_demo) || builds[0];
-          state.selectedBuildPath = demo.path;
+          if (preferred && builds.some((b) => b.path === preferred)) {
+            state.selectedBuildPath = preferred;
+          } else {
+            state.selectedBuildPath = builds[0].path;
+          }
         }
         if (select) select.value = state.selectedBuildPath;
         await auditSelectedBuild();
@@ -285,7 +324,10 @@
     try {
       const data = await lab().apiFetch('/api/optimizer/audit', {
         method: 'POST',
-        body: JSON.stringify({ build_path: state.selectedBuildPath }),
+        body: JSON.stringify({
+          build_path: state.selectedBuildPath,
+          profile: state.profile,
+        }),
       });
       state.currentAudit = data.audit;
       renderAudit(data.audit);
@@ -744,6 +786,11 @@
       item.trade_url && /^https?:\/\//i.test(item.trade_url)
         ? item.trade_url
         : 'https://www.pathofexile.com/trade2/search/poe2';
+    const isSimulated = Boolean(item.is_simulated) || !String(item.whisper || '').trim();
+    const tradeBtnLabel = isSimulated ? '🔍 Buscar Equivalente no Trade2' : '🛒 Ir para Hideout (Trade2)';
+    const secondBtnHtml = isSimulated
+      ? `<button type="button" class="btn-ghost btn-sm" data-switch-live="true" title="Ativar Busca Real Trade2 para anúncios e whispers reais">🌐 Usar Busca Real</button>`
+      : `<button type="button" class="btn-ghost btn-sm" data-copy-whisper="${esc(item.whisper || '')}">📋 Copiar Whisper</button>`;
 
     return `
       <article class="item-card">
@@ -784,12 +831,18 @@
         </div>
 
         <div class="item-actions">
-          <a class="btn-trade-link" href="${esc(safeUrl)}" target="_blank" rel="noopener noreferrer">
-            🛒 Ir para Hideout (Trade2)
+          <a class="btn-trade-link"
+             href="${esc(safeUrl)}"
+             data-slot="${esc(item.slot || '')}"
+             data-base="${esc(item.base_type || '')}"
+             data-price-div="${esc(String(item.price_div || ''))}"
+             data-rarity="${esc(item.rarity || 'RARE')}"
+             data-simulated="${isSimulated ? 'true' : 'false'}"
+             target="_blank"
+             rel="noopener noreferrer">
+            ${tradeBtnLabel}
           </a>
-          <button type="button" class="btn-ghost btn-sm" data-copy-whisper="${esc(item.whisper || '')}">
-            📋 Copiar Whisper
-          </button>
+          ${secondBtnHtml}
         </div>
       </article>
     `;

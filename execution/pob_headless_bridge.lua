@@ -1,4 +1,4 @@
--- PoE2-Bot Headless Bridge for Path of Building Community (PoE2)
+-- PoE2-Nexus Headless Bridge for Path of Building Community (PoE2)
 -- Runs strictly against the user's local Path of Building (PoE2) Lua engine (zero game memory access).
 
 local pobDir = _POB_DIR or "."
@@ -379,13 +379,23 @@ function pob_load_build_xml(xmlText, buildName)
 		end
 	end
 
-	-- Coleta todos os Jewel Sockets ativos na árvore (preenchidos E vazios, ordenados igual ao PoB2!)
+	-- Coleta apenas os Jewel Sockets REALMENTE ALOCADOS na árvore ativa do personagem (preenchidos E vazios!)
 	local jewelSockets = { }
 	if build.itemsTab and build.itemsTab.slots then
+		local allocNodes = (build.spec and build.spec.allocNodes) or nil
 		local rawSocks = { }
 		for slotName, slot in pairs(build.itemsTab.slots) do
-			if slot.nodeId and not slot.inactive and (not slot.shown or slot.shown()) then
-				table.insert(rawSocks, { nodeId = tonumber(slot.nodeId) or 0, slotName = slotName, slot = slot })
+			if slot.nodeId and not slot.inactive then
+				local nid = tonumber(slot.nodeId) or slot.nodeId
+				local isAllocated = false
+				if allocNodes ~= nil then
+					isAllocated = (allocNodes[nid] ~= nil) or (allocNodes[slot.nodeId] ~= nil) or (allocNodes[tostring(nid)] ~= nil)
+				else
+					isAllocated = (not slot.shown or slot.shown())
+				end
+				if isAllocated then
+					table.insert(rawSocks, { nodeId = tonumber(slot.nodeId) or 0, slotName = slotName, slot = slot })
+				end
 			end
 		end
 		table.sort(rawSocks, function(a, b) return a.nodeId < b.nodeId end)

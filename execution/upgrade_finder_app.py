@@ -74,7 +74,7 @@ except ImportError:
     )
 
 
-# Paleta moderna Dark Obsidian / Indigo / Emerald (coesa com todo o PoE2 Nexus)
+# Paleta moderna Dark Obsidian / Indigo / Emerald (coesa com todo o PoE2-Nexus)
 BG_APP = "#090d16"
 BG_CARD = "#111827"
 BG_CARD_INNER = "#0d1424"
@@ -1072,9 +1072,6 @@ class _UpgradeFinderMixin:
                 "weapon_category": "",
                 "stats": {},
             }
-        if not jewel_slot_keys:
-            jewel_slot_keys = ["Jewel #1"]
-
         all_slots = base_slots + jewel_slot_keys
         cur_slot = self.combo_slot.get()
         self.combo_slot.configure(values=all_slots)
@@ -1590,7 +1587,7 @@ class _UpgradeFinderMixin:
 
 
 class UpgradeFinderWindow(_UpgradeFinderMixin, ctk.CTkToplevel):
-    """Janela integrada ao PoE2 Nexus (abre sempre à frente da janela principal)."""
+    """Janela integrada ao PoE2-Nexus (abre sempre à frente da janela principal)."""
 
     def __init__(self, master, pob_dir="", builds_dir="", initial_build_path=""):
         super().__init__(master)

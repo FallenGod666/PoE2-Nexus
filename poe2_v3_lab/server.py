@@ -343,7 +343,65 @@ class V3LabHTTPServer(ThreadingHTTPServer):
         self.web_dir = Path(web_dir if web_dir is not None else get_web_dir()).resolve()
         self.verbose = verbose
         self._shutdown_event = threading.Event()
+        self._profile_lock = threading.Lock()
+        self.profile_builds: Dict[str, str] = {}
+        self.synced_active_build: str = ""
+        try:
+            saved = self.state_persister.load()
+            if isinstance(saved, dict) and isinstance(saved.get("profile_builds"), dict):
+                self.profile_builds = {
+                    str(k).strip(): str(v).strip()
+                    for k, v in saved["profile_builds"].items()
+                    if str(k).strip() and str(v).strip()
+                }
+        except Exception:
+            pass
         super().__init__(server_address, V3LabRequestHandler)
+
+    def set_profile_build(self, profile: str, build_path: str) -> None:
+        prof = str(profile or "").strip()
+        bpath = str(build_path or "").strip()
+        if not prof or not bpath:
+            return
+        with self._profile_lock:
+            self.profile_builds[prof] = bpath
+        self.persist_copilot_state()
+
+    def set_synced_build(self, build_path: str, profile: str = "") -> None:
+        bpath = str(build_path or "").strip()
+        prof = str(profile or "").strip()
+        if not bpath:
+            return
+        with self._profile_lock:
+            self.synced_active_build = bpath
+            if prof:
+                self.profile_builds[prof] = bpath
+        if prof:
+            self.persist_copilot_state()
+
+    def get_preferred_build_path(self, builds: List[dict], profile: str = "") -> str:
+        real_builds = [b for b in builds if not b.get("is_demo")]
+        if not real_builds:
+            return str(builds[0].get("path") or "") if builds else ""
+
+        real_paths = {str(b.get("path") or "") for b in real_builds}
+        prof = str(profile or "").strip()
+        with self._profile_lock:
+            saved_for_prof = self.profile_builds.get(prof, "") if prof else ""
+            synced = self.synced_active_build
+
+        if saved_for_prof and saved_for_prof in real_paths:
+            return saved_for_prof
+        if synced and synced in real_paths:
+            return synced
+        if prof:
+            prof_low = prof.lower()
+            for b in real_builds:
+                lbl = str(b.get("label") or "").strip().lower()
+                stem = Path(str(b.get("path") or "")).stem.lower()
+                if prof_low == lbl or prof_low == stem:
+                    return str(b.get("path") or "")
+        return str(real_builds[0].get("path") or "")
 
     def persist_copilot_state(self, state: Optional[dict] = None) -> None:
         try:
@@ -351,6 +409,10 @@ class V3LabHTTPServer(ThreadingHTTPServer):
                 snapshot = self.copilot.export_state()
             else:
                 snapshot = state if isinstance(state, dict) else self.copilot.get_state()
+            if isinstance(snapshot, dict):
+                with self._profile_lock:
+                    if self.profile_builds:
+                        snapshot["profile_builds"] = dict(self.profile_builds)
             self.state_persister.save(snapshot)
         except Exception:
             pass
@@ -556,6 +618,8 @@ class V3LabRequestHandler(BaseHTTPRequestHandler):
             return
 
         if path == "/api/optimizer/builds":
+            qs = urllib.parse.parse_qs(parsed.query)
+            profile = (qs.get("profile") or [""])[0].strip()
             try:
                 opt = _import_sibling("budget_optimizer")
                 builds = opt.list_available_builds()
@@ -565,7 +629,16 @@ class V3LabRequestHandler(BaseHTTPRequestHandler):
                     {"ok": False, "error": f"optimizer_error: {exc}"},
                 )
                 return
-            self._send_json(HTTPStatus.OK, {"ok": True, "builds": builds})
+            preferred = self.server.get_preferred_build_path(builds, profile=profile)
+            self._send_json(
+                HTTPStatus.OK,
+                {
+                    "ok": True,
+                    "builds": builds,
+                    "preferred_build_path": preferred,
+                    "profile": profile,
+                },
+            )
             return
 
         if path.startswith("/api/optimizer/job/"):
@@ -662,6 +735,26 @@ class V3LabRequestHandler(BaseHTTPRequestHandler):
 
     def _handle_open_external(self, body: dict) -> None:
         raw_url = body.get("url")
+        is_simulated = bool(body.get("is_simulated", False))
+        slot = str(body.get("slot") or "").strip()
+
+        if is_simulated and slot:
+            try:
+                opt = _import_sibling("budget_optimizer")
+                league = str(body.get("league") or "").strip()
+                base_type = str(body.get("base_type") or "").strip()
+                rarity = str(body.get("rarity") or "RARE").strip()
+                price_div = body.get("price_div")
+                raw_url = opt.resolve_live_trade2_url_for_slot(
+                    league=league,
+                    slot=slot,
+                    base_type=base_type,
+                    max_price_div=float(price_div) if price_div is not None else None,
+                    rarity=rarity,
+                )
+            except Exception:
+                pass
+
         if not isinstance(raw_url, str) or not raw_url.strip():
             self._send_json(HTTPStatus.BAD_REQUEST, {"ok": False, "error": "url must be a non-empty string"})
             return
@@ -711,6 +804,14 @@ class V3LabRequestHandler(BaseHTTPRequestHandler):
                 {"ok": False, "error": f"audit_failed: {exc}"},
             )
             return
+
+        # Persist selected build per profile when user picks a real PoB2 XML
+        req_profile = str(body.get("profile") or "").strip()
+        if req_profile and isinstance(audit, dict) and not audit.get("is_demo"):
+            try:
+                self.server.set_profile_build(req_profile, build_path)
+            except Exception:
+                pass
 
         # Sync audited build defenses into Co-Pilot engine so Death Autopsy & Waystone checks stay accurate.
         copilot = self.server.copilot
