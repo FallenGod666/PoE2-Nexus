@@ -20,6 +20,11 @@ _build_architect_datas = [
     ('poe2_build_architect\\web', 'poe2_build_architect/web'),
 ]
 
+_workbench_datas = [
+    ('poe2_workbench\\web', 'poe2_workbench/web'),
+    ('poe2_workbench\\workbench_bridge.lua', 'poe2_workbench'),
+]
+
 a = Analysis(
     ['execution\\app_gui.py'],
     pathex=['.', 'execution', 'vaal_temple_builder'],
@@ -29,7 +34,7 @@ a = Analysis(
         ('icon.ico', '.'),
         ('assets\\poe2_nexus_icon.png', 'assets'),
         ('execution\\pob_headless_bridge.lua', '.'),
-    ] + _farm_hub_datas + _v3_lab_datas + _build_architect_datas,
+    ] + _farm_hub_datas + _v3_lab_datas + _build_architect_datas + _workbench_datas,
     hiddenimports=[
         'app_paths',
         'version',
@@ -67,6 +72,13 @@ a = Analysis(
         'poe2_build_architect.gem_validator',
         'poe2_build_architect.gem_progression',
         'poe2_build_architect.leveling_regex',
+        'workbench_bridge',
+        'poe2_workbench',
+        'poe2_workbench.server',
+        'poe2_workbench.engine_manager',
+        'poe2_workbench.icon_resolver',
+        'poe2_workbench.workbench_engine',
+        'poe2_workbench.workbench_optimizer',
         'temple_engine',
         'temple_rules',
     ],

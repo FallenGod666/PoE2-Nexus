@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark" />
+  <title>PoE2 Nexus — Character Workbench</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <!-- TOP NAVIGATION & BUILD CONTROLS -->
+  <header class="topbar" role="banner">
+    <div class="topbar-row">
+      <div class="brand-cluster">
+        <span class="brand-glyph" aria-hidden="true">🧬</span>
+        <div class="brand-titles">
+          <span class="brand-name">PoE2 Nexus <span class="brand-accent">Workbench</span></span>
+          <span class="brand-sub">60 FPS Local Engine • 100% ToS-Safe</span>
+        </div>
+      </div>
+
+      <div class="build-controls">
+        <label class="sr-only" for="build-select">Selecionar Build</label>
+        <select id="build-select" class="select-ctrl" title="Builds locais (.xml)">
+          <option value="">Carregando builds...</option>
+        </select>
+
+        <button id="btn-reload-build" class="btn btn-ghost" type="button" title="Recarregar build do disco">↻</button>
+        <button id="btn-import-open" class="btn btn-indigo" type="button">📥 Importar PoB / pobb.in</button>
+        <button id="btn-save-build" class="btn btn-emerald" type="button" disabled>💾 Salvar XML</button>
+        <button id="btn-ggg-sync" class="btn btn-muted" type="button" disabled title="Aguardando Grinding Gear Games reabrir registros de novos clientes OAuth">
+          🔄 Sync GGG (Em breve)
+        </button>
+      </div>
+
+      <div class="engine-cluster">
+        <span id="engine-pill" class="pill pill-muted">Verificando motor...</span>
+        <button id="btn-install-engine" class="btn btn-gold hidden" type="button">
+          ⬇️ Baixar Motor de Cálculo
+        </button>
+      </div>
+    </div>
+
+    <!-- 6 PRODUCTION TABS (STRICTLY MATCHING SPEC.md) -->
+    <nav class="tab-bar" role="tablist" aria-label="Abas do Character Workbench">
+      <button class="tab-btn active" type="button" role="tab" aria-selected="true" data-tab="home">🏠 Home</button>
+      <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="tree">🌳 Tree</button>
+      <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="items">🛡️ Items</button>
+      <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="skills">💎 Skills</button>
+      <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="config">⚙️ Config</button>
+      <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="optimizer">⚡ Otimizar Build</button>
+    </nav>
+  </header>
+
+  <!-- ENGINE MISSING BANNER (SHOWN ONLY IF ENGINE NOT FOUND) -->
+  <div id="engine-setup-banner" class="setup-banner hidden">
+    <div class="setup-banner-inner">
+      <div>
+        <strong>⚙️ Motor de Cálculo Local do PoE2 Nexus não encontrado</strong>
+        <p id="engine-setup-msg">Clique no botão ao lado para baixar automaticamente o motor portátil (Path of Building Community — Licença MIT) em segundo plano, sem precisar abrir ou configurar o PoB2.</p>
+      </div>
+      <div class="setup-actions">
+        <div id="engine-progress-wrap" class="progress-wrap hidden">
+          <div class="progress-bar"><div id="engine-progress-fill" class="progress-fill" style="width:0%"></div></div>
+          <span id="engine-progress-text" class="mono">0%</span>
+        </div>
+        <button id="btn-banner-install" class="btn btn-gold" type="button">⬇️ Baixar Motor de Cálculo</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3-COLUMN SOLVED-EXILE-STYLE WORKSPACE -->
+  <div class="cockpit-grid">
+    <!-- PERSISTENT LEFT STATS SIDEBAR -->
+    <aside class="stats-sidebar" aria-label="Estatísticas do Personagem">
+      <div class="dps-hero">
+        <div class="dps-label">Full DPS</div>
+        <div id="stat-full-dps" class="dps-value tabular">—</div>
+      </div>
+
+      <div class="pools-grid">
+        <div class="pool-card pool-life">
+          <span class="pool-k">Life</span>
+          <strong id="stat-life" class="pool-v tabular">—</strong>
+          <div class="pool-bar"></div>
+        </div>
+        <div class="pool-card pool-es">
+          <span class="pool-k">Energy Shield</span>
+          <strong id="stat-es" class="pool-v tabular">—</strong>
+          <div class="pool-bar"></div>
+        </div>
+        <div class="pool-card pool-ward">
+          <span class="pool-k">Ward</span>
+          <strong id="stat-ward" class="pool-v tabular">—</strong>
+          <div class="pool-bar"></div>
+        </div>
+        <div class="pool-card pool-mana">
+          <span class="pool-k">Mana</span>
+          <strong id="stat-mana" class="pool-v tabular">—</strong>
+          <div class="pool-bar"></div>
+        </div>
+        <div class="pool-card pool-spirit">
+          <span class="pool-k">Spirit</span>
+          <strong id="stat-spirit" class="pool-v tabular">—</strong>
+          <div class="pool-bar"></div>
+        </div>
+        <div class="pool-card pool-ehp">
+          <span class="pool-k">Effective HP</span>
+          <strong id="stat-ehp" class="pool-v tabular">—</strong>
+          <div class="pool-bar"></div>
+        </div>
+      </div>
+
+      <div class="sidebar-block">
+        <label class="sidebar-label" for="main-skill-select">Main Skill</label>
+        <select id="main-skill-select" class="select-ctrl full-w"></select>
+      </div>
+
+      <div class="sidebar-block">
+        <div class="sidebar-heading">Offense</div>
+        <dl class="kv-list tabular" id="offense-kv"></dl>
+      </div>
+
+      <div class="sidebar-block">
+        <div class="sidebar-heading">Defences &amp; Resistances</div>
+        <div class="res-strip tabular" id="res-strip"></div>
+        <dl class="kv-list tabular" id="defence-kv"></dl>
+      </div>
+
+      <div class="sidebar-block">
+        <div class="sidebar-heading">Attributes</div>
+        <div class="attr-strip tabular" id="attr-strip"></div>
+      </div>
+    </aside>
+
+    <!-- CENTER TABBED WORKSPACE -->
+    <main class="center-stage" id="center-stage">
+      <!-- TAB 1: HOME (PAPER DOLL + SKILLS) -->
+      <section class="tab-panel active" id="panel-home" data-panel="home">
+        <div class="char-banner">
+          <div>
+            <h1 id="char-name" class="char-title">Selecione uma Build</h1>
+            <div class="char-sub-row">
+              <div class="level-editor" title="Alterar nível do personagem manualmente (recalcula PoB2 e trava o Otimizador)">
+                <span class="level-lbl">Level</span>
+                <button id="btn-lvl-dec" class="lvl-step" type="button" aria-label="Diminuir nível">−</button>
+                <input id="char-level-input" class="lvl-input tabular" type="number" min="1" max="100" value="1" />
+                <button id="btn-lvl-inc" class="lvl-step" type="button" aria-label="Aumentar nível">+</button>
+              </div>
+              <span id="char-sub" class="char-sub">Carregue um personagem no seletor acima ou importe um código PoB / pobb.in.</span>
+            </div>
+          </div>
+          <div class="char-badges">
+            <span id="badge-passives" class="chip">🌳 — passivas</span>
+            <span id="badge-dirty" class="chip chip-warn hidden">● Alterações não salvas</span>
+          </div>
+        </div>
+
+        <div class="home-split">
+          <!-- LEFT: GEAR PAPER DOLL + FLASKS/CHARMS + JEWELS + PASSIVES/NOTABLES -->
+          <div class="home-gear-col">
+            <div class="section-head">
+              <h2>Gear</h2>
+              <div class="seg-toggle" id="weapon-set-toggle">
+                <button type="button" class="seg-btn active" data-wset="set1">Set I</button>
+                <button type="button" class="seg-btn" data-wset="set2">Set II</button>
+              </div>
+            </div>
+
+            <div class="paper-doll-stage">
+              <div id="paper-doll" class="poe-paper-doll" aria-label="Equipamentos do personagem"></div>
+
+              <div id="flasks-charms-row" class="flasks-charms-row" aria-label="Flasks e Charms"></div>
+
+              <div class="jewels-section">
+                <div class="jewels-title">Jewels</div>
+                <div id="jewels-row" class="jewels-grid"></div>
+              </div>
+            </div>
+
+            <div class="passives-section">
+              <div class="passives-head">
+                <span class="passives-title">Passives</span>
+                <span id="passives-allocated-label" class="passives-count tabular">0 allocated</span>
+              </div>
+              <div class="notables-card">
+                <button type="button" id="btn-toggle-notables" class="notables-toggle" aria-expanded="true">
+                  <span class="notables-toggle-left">
+                    <strong>Notables</strong>
+                    <span id="notables-count" class="muted-sm tabular">0</span>
+                    <span id="notables-chevron" class="notables-chevron">▾</span>
+                  </span>
+                </button>
+                <div id="notables-grid" class="notables-grid"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT: 2-COLUMN SOLVED-STYLE SKILLS WITH REAL GEM ICONS -->
+          <div class="home-skills-col">
+            <div class="section-head">
+              <h2>Skills</h2>
+              <span class="muted-sm">★ Clique para definir Main Skill</span>
+            </div>
+            <div id="home-skills-grid" class="solved-skills-grid"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: PASSIVE SKILL TREE (60 FPS INTERACTIVE CANVAS) -->
+      <section class="tab-panel tree-panel" id="panel-tree" data-panel="tree">
+        <div class="tree-toolbar">
+          <div class="tree-hud-pills tabular">
+            <span class="tree-hud-pill">Level <strong id="tree-hud-lvl">—</strong></span>
+            <span class="tree-hud-pill">Passives <strong id="tree-hud-pts">0</strong></span>
+            <span class="tree-hud-pill">Ascendancy <strong id="tree-hud-asc">0 / 8</strong></span>
+          </div>
+          <div class="tree-search-wrap">
+            <input id="tree-search-input" class="input-ctrl tree-search-input" type="search" placeholder="🔍 Buscar nó ou stat (ex.: Critical, Spirit, Life)..." />
+            <span id="tree-search-count" class="muted-sm tabular"></span>
+          </div>
+          <div class="tree-actions">
+            <button id="btn-tree-center" class="btn btn-ghost btn-sm" type="button" title="Centralizar na árvore da build">🎯 Centralizar</button>
+            <button id="btn-tree-power" class="btn btn-indigo btn-sm" type="button" title="Calcular +DPS% e +EHP% dos Notables próximos">⚡ Node Power</button>
+            <button id="btn-tree-zoom-in" class="btn btn-ghost btn-sm" type="button" title="Aumentar zoom">+</button>
+            <button id="btn-tree-zoom-out" class="btn btn-ghost btn-sm" type="button" title="Diminuir zoom">−</button>
+          </div>
+        </div>
+        <div class="tree-canvas-wrap" id="tree-canvas-wrap">
+          <canvas id="tree-canvas"></canvas>
+          <div class="tree-legend">
+            <span><i class="dot dot-alloc"></i> Alocado</span>
+            <span><i class="dot dot-notable"></i> Notable</span>
+            <span><i class="dot dot-keystone"></i> Keystone</span>
+            <span><i class="dot dot-jewel"></i> Jewel</span>
+            <span class="muted-sm">• Arraste para mover • Scroll para zoom • Clique em qualquer nó para alocar/remover</span>
+          </div>
+          <div id="tree-loading-badge" class="tree-loading hidden">⏳ Carregando Passive Tree...</div>
+        </div>
+      </section>
+
+      <!-- TAB 3: ITEMS (EQUIPPED LIST + PASTE/SIMULATE/EQUIP) -->
+      <section class="tab-panel" id="panel-items" data-panel="items">
+        <div class="items-split">
+          <div class="card">
+            <div class="card-head">
+              <h2>Equipados</h2>
+              <span class="muted-sm">Clique em qualquer peça para inspecionar</span>
+            </div>
+            <div id="items-equipped-list" class="equipped-list"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h2>📋 Colar &amp; Testar Item do PoE 2 (Ctrl+C → Ctrl+V)</h2>
+            </div>
+            <div class="form-stack">
+              <div class="form-row">
+                <label class="field-lbl" for="paste-slot-select">Slot Alvo</label>
+                <select id="paste-slot-select" class="select-ctrl"></select>
+              </div>
+              <textarea id="paste-item-text" class="code-area" rows="10" placeholder="No Path of Exile 2, passe o mouse sobre um item, aperte Ctrl+C e cole aqui (Ctrl+V) para simular +DPS / +EHP ou equipar direto na build..."></textarea>
+              <div class="btn-row">
+                <button id="btn-preview-item" class="btn btn-indigo" type="button">⚖️ Simular +DPS / +EHP</button>
+                <button id="btn-equip-item" class="btn btn-emerald" type="button">✅ Equipar na Build</button>
+                <button id="btn-unequip-slot" class="btn btn-danger" type="button">✕ Desequipar Slot</button>
+                <button id="btn-clear-paste" class="btn btn-ghost" type="button">Limpar</button>
+              </div>
+              <div id="preview-result-box" class="preview-box hidden"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: SKILLS (EDIT LEVEL / QUALITY / ENABLED / ADD / SWAP / REMOVE GEMS) -->
+      <section class="tab-panel" id="panel-skills" data-panel="skills">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>💎 Gemas &amp; Links (Edição Completa Ao Vivo)</h2>
+              <span class="muted-sm">Adicione grupos, troque gemas/suportes, remova ou ajuste nível e quality — recalcula em ~40ms</span>
+            </div>
+            <button id="btn-add-skill-group" class="btn btn-emerald btn-sm" type="button">+ Nova Skill Group</button>
+          </div>
+          <datalist id="gem-catalog-all"></datalist>
+          <datalist id="gem-catalog-support"></datalist>
+          <div id="skills-editor-grid" class="skills-editor-grid"></div>
+        </div>
+      </section>
+
+      <!-- TAB 4: CONFIG (COMBAT & ENEMY TOGGLES) -->
+      <section class="tab-panel" id="panel-config" data-panel="config">
+        <div class="config-grid">
+          <div class="card">
+            <div class="card-head"><h2>⚙️ Geral &amp; Inimigo</h2></div>
+            <div class="config-rows" id="config-general-rows"></div>
+          </div>
+          <div class="card">
+            <div class="card-head"><h2>⚔️ Condições de Combate &amp; Cargas</h2></div>
+            <div class="config-rows" id="config-combat-rows"></div>
+          </div>
+          <div class="card config-full">
+            <div class="card-head">
+              <h2>✍️ Custom Modifiers</h2>
+              <button id="btn-apply-custom-mods" class="btn btn-indigo btn-sm" type="button">Aplicar Custom Mods</button>
+            </div>
+            <textarea id="config-custom-mods" class="code-area" rows="5" placeholder="Ex.: +30% to Fire Resistance&#10;20% increased Attack Speed"></textarea>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 6: OTIMIZAR BUILD (MULTI-SLOT BUDGET OPTIMIZER + TRADE2 REAL) -->
+      <section class="tab-panel" id="panel-optimizer" data-panel="optimizer">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>⚡ Otimizador Multi-Slot de Build (Budget Knapsack + Trade2 Real)</h2>
+              <span class="muted-sm">Analisa gargalos da build atual e monta o melhor carrinho de upgrades respeitando orçamento, resistências, atributos e Spirit</span>
+            </div>
+            <div class="btn-row">
+              <button id="btn-opt-trade-slot" class="btn btn-ghost btn-sm" type="button" title="Abrir busca rápida no Trade2 para o slot selecionado">🔍 Procurar Slot no Trade2</button>
+              <button id="btn-opt-audit" class="btn btn-ghost btn-sm" type="button">↻ Reauditar</button>
+            </div>
+          </div>
+
+          <div class="opt-controls-bar">
+            <div class="opt-field">
+              <label class="field-lbl" for="opt-budget">Orçamento &amp; Moeda</label>
+              <div class="opt-budget-row">
+                <input id="opt-budget" class="input-ctrl opt-num" type="number" min="1" max="1000" step="1" value="10" />
+                <select id="opt-currency" class="select-ctrl opt-curr-sel" title="Moeda do orçamento">
+                  <option value="exalted">Exalted</option>
+                  <option value="chaos">Chaos</option>
+                  <option value="divine" selected>Divine</option>
+                </select>
+                <div id="opt-chips-wrap" class="opt-chips"></div>
+              </div>
+            </div>
+
+            <div class="opt-field">
+              <label class="field-lbl" for="opt-max-level">Nível Máx. (Trava)</label>
+              <input id="opt-max-level" class="input-ctrl opt-num-sm" type="number" min="1" max="100" value="100" title="Nunca recomenda itens com nível requerido acima deste valor" />
+            </div>
+
+            <div class="opt-field">
+              <label class="field-lbl" for="opt-goal">Objetivo</label>
+              <select id="opt-goal" class="select-ctrl">
+                <option value="balanced" selected>⚖️ Balanceado (DPS + EHP)</option>
+                <option value="dps">⚔️ Máximo DPS</option>
+                <option value="ehp">🛡️ Máximo EHP / Sobrevivência</option>
+              </select>
+            </div>
+
+            <div class="opt-field">
+              <label class="field-lbl" for="opt-scope">Escopo da Busca</label>
+              <select id="opt-scope" class="select-ctrl" title="Escolha o grupo de slots para otimizar">
+                <option value="weapons">⚔️ Weapon Set (Armas Equipadas)</option>
+                <option value="equipment" selected>🛡️ Equipamentos (Elmo, Peito, Luvas, Botas, Cinto)</option>
+                <option value="jewellery" id="opt-scope-jewellery">💍 Joias (Amuleto + 2 Anéis)</option>
+              </select>
+            </div>
+
+            <div class="opt-field">
+              <label class="field-lbl" for="opt-ele-res">Ele Res Mín.</label>
+              <input id="opt-ele-res" class="input-ctrl opt-num-sm" type="number" min="0" max="90" value="75" />
+            </div>
+
+            <div class="opt-field">
+              <label class="field-lbl" for="opt-chaos-res">Chaos Res Mín.</label>
+              <input id="opt-chaos-res" class="input-ctrl opt-num-sm" type="number" min="-60" max="75" value="0" />
+            </div>
+
+            <div class="opt-checks">
+              <label class="opt-check"><input id="opt-keep-attr" type="checkbox" checked /> Manter Atributos</label>
+              <label class="opt-check"><input id="opt-keep-spirit" type="checkbox" checked /> Manter Spirit</label>
+              <label class="opt-check opt-check-live"><input id="opt-live-trade" type="checkbox" checked /> 🌐 Busca Real Trade2</label>
+            </div>
+
+            <button id="btn-opt-run" class="btn btn-emerald opt-run-btn" type="button">⚡ Otimizar Build Agora</button>
+          </div>
+
+          <div id="opt-progress-box" class="opt-progress hidden">
+            <div class="opt-progress-head">
+              <span id="opt-progress-stage">Iniciando otimizador...</span>
+              <strong id="opt-progress-pct" class="tabular">0%</strong>
+            </div>
+            <div class="progress-bar full-w"><div id="opt-progress-fill" class="progress-fill" style="width:0%"></div></div>
+          </div>
+        </div>
+
+        <!-- DIAGNOSTICO DE GARGALOS -->
+        <div class="card">
+          <div class="card-head">
+            <h2>🩺 Diagnóstico de Gargalos por Slot</h2>
+            <span class="muted-sm">Quanto maior a pontuação (0–100), mais urgente é o upgrade daquela peça</span>
+          </div>
+          <div id="opt-bottlenecks-bar" class="opt-bottlenecks"></div>
+          <div id="opt-audit-grid" class="opt-audit-grid">
+            <div class="empty-msg">Carregue uma build para ver o diagnóstico instantâneo dos seus slots.</div>
+          </div>
+        </div>
+
+        <!-- UPGRADES RAROS OTIMIZADOS POR SLOT -->
+        <div class="card">
+          <div class="card-head">
+            <h2>✨ Upgrades Raros Otimizados por Slot</h2>
+          </div>
+          <div id="opt-results-body">
+            <div class="empty-msg">Defina seu orçamento e escopo acima e clique em <strong>⚡ Otimizar Build Agora</strong> para encontrar os melhores itens raros para cada slot.</div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- FOOTER WITH MIT ATTRIBUTION -->
+  <footer class="footer">
+    <span>PoE2 Nexus Character Workbench • 100% GGG ToS-Safe (Zero leitura de memória)</span>
+    <span>Motor de cálculo local: Path of Building Community (PoE2) — Licença MIT</span>
+  </footer>
+
+  <!-- IMPORT MODAL (POB CODE / POBB.IN) -->
+  <div id="import-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="import-modal-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="import-modal-title">📥 Importar Build (Código PoB ou link pobb.in)</h3>
+        <button id="btn-import-close" class="btn btn-ghost btn-xs" type="button">✕</button>
+      </div>
+      <div class="form-stack">
+        <label class="field-lbl" for="import-name">Nome da Build</label>
+        <input id="import-name" class="input-ctrl" type="text" placeholder="Ex.: Meu_Druida_T16" />
+        <label class="field-lbl" for="import-code">Código PoB2 ou URL pobb.in</label>
+        <textarea id="import-code" class="code-area" rows="6" placeholder="https://pobb.in/... ou cole o código Base64 exportado do PoB2 / Solved Exile"></textarea>
+        <div class="btn-row">
+          <button id="btn-import-submit" class="btn btn-emerald" type="button">✅ Importar &amp; Carregar</button>
+          <button id="btn-import-cancel" class="btn btn-ghost" type="button">Cancelar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-root" class="toast-root" aria-live="polite"></div>
+  <script src="/app.js"></script>
+</body>
+</html>

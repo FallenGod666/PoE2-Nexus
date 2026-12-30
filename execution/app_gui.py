@@ -111,6 +111,14 @@ except ImportError:
     except ImportError:
         get_build_architect_controller = None
 
+try:
+    from workbench_bridge import get_workbench_controller
+except ImportError:
+    try:
+        from execution.workbench_bridge import get_workbench_controller
+    except ImportError:
+        get_workbench_controller = None
+
 
 CONFIG_FILE = get_config_path()
 
@@ -140,6 +148,7 @@ class PoE2NexusGUI(ctk.CTk):
         self._v3_lab_closing = False
         self._v3_lab_poll_after_id = None
         self._build_architect_opening = False
+        self._workbench_opening = False
         self._poe2_launching_until = 0.0
         self._initial_fit_done = False
 
@@ -840,7 +849,7 @@ class PoE2NexusGUI(ctk.CTk):
         lab_top.pack(fill="x", padx=14, pady=(12, 4))
         ctk.CTkLabel(
             lab_top,
-            text="🚀 Nexus Lab — Otimizador & Co-Piloto",
+            text="🧬 Character Workbench & Co-Piloto",
             font=ctk.CTkFont(size=15, weight="bold"),
             text_color="#c4b5fd",
         ).pack(side="left")
@@ -859,7 +868,7 @@ class PoE2NexusGUI(ctk.CTk):
 
         self.label_v3_meta = ctk.CTkLabel(
             lab_card,
-            text="Otimizador Multi-Slot ('Tenho X Divines') + Co-Piloto passivo de Client.txt (mapas, lucro/h, alertas de whisper/scam).",
+            text="Character Workbench 60 FPS (Gear, Tree, Skills, Otimizador) + Co-Piloto passivo de Client.txt (mapas, lucro/h, alertas).",
             font=ctk.CTkFont(size=11),
             text_color="#cbd5e1",
             justify="left",
@@ -875,13 +884,13 @@ class PoE2NexusGUI(ctk.CTk):
 
         ctk.CTkButton(
             lab_btns,
-            text='🧠 Otimizador "Tenho X Divines"',
+            text="🧬 Character Workbench",
             height=38,
             corner_radius=9,
             fg_color="#6d28d9",
             hover_color="#5b21b6",
             font=ctk.CTkFont(size=12, weight="bold"),
-            command=lambda: self._launch_v3_lab(tab="optimizer", popout_copilot=False),
+            command=lambda: self._launch_workbench(),
         ).grid(row=0, column=0, padx=(0, 6), sticky="ew")
 
         ctk.CTkButton(
@@ -1587,6 +1596,73 @@ class PoE2NexusGUI(ctk.CTk):
         self.btn_update_now.configure(state="normal", text="Tentar Novamente")
         self.label_update_msg.configure(text=f"⚠️ Falha ao atualizar: {str(err_msg)[:60]}")
 
+    @staticmethod
+    def _get_workbench_controller():
+        global get_workbench_controller
+        if get_workbench_controller is None:
+            try:
+                from workbench_bridge import get_workbench_controller as _getter
+                get_workbench_controller = _getter
+            except ImportError:
+                try:
+                    from execution.workbench_bridge import get_workbench_controller as _getter
+                    get_workbench_controller = _getter
+                except ImportError:
+                    return None
+        try:
+            return get_workbench_controller()
+        except Exception:
+            return None
+
+    def _launch_workbench(self):
+        ctrl = self._get_workbench_controller()
+        if ctrl is None:
+            self._set_status("Character Workbench indisponível neste ambiente.", "#f59e0b")
+            return
+        if self._workbench_opening:
+            return
+        self._workbench_opening = True
+        self.label_v3_badge.configure(text="⏳ Abrindo...", fg_color="#3b2609", text_color="#fbbf24")
+        self._set_status("Abrindo Character Workbench 60 FPS...", "#c4b5fd")
+
+        build_path = ""
+        try:
+            preset = self._get_active_preset() or {}
+            bpath = str((preset.get("pob2") or {}).get("build_path") or "").strip()
+            if bpath and os.path.isfile(bpath):
+                build_path = bpath
+        except Exception:
+            pass
+
+        def _worker():
+            try:
+                ok, info = ctrl.open_workbench(build_path=build_path or None)
+            except Exception as exc:
+                ok, info = False, str(exc)
+
+            def _done():
+                self._workbench_opening = False
+                if not self.winfo_exists():
+                    return
+                if ok:
+                    st = ctrl.get_status()
+                    self.label_v3_badge.configure(
+                        text=f"🟢 :{st.get('port', 8795)}",
+                        fg_color="#052e1c",
+                        text_color="#4ade80",
+                    )
+                    self._set_status("Character Workbench aberto!", "#22c55e")
+                else:
+                    self.label_v3_badge.configure(text="⚠️ Erro", fg_color="#450a0a", text_color="#fca5a5")
+                    self._set_status(f"Erro Workbench: {str(info)[:70]}", "#ef4444")
+
+            try:
+                self.after(0, _done)
+            except Exception:
+                self._workbench_opening = False
+
+        threading.Thread(target=_worker, name="workbench-launch", daemon=True).start()
+
     # ------------------------------------------------------------------
     # CLEAN SHUTDOWN
     # ------------------------------------------------------------------
@@ -1606,6 +1682,7 @@ class PoE2NexusGUI(ctk.CTk):
             self._get_farm_hub_controller,
             self._get_v3_lab_controller,
             self._get_build_architect_controller,
+            self._get_workbench_controller,
         ):
             ctrl = getter()
             if ctrl is not None:
