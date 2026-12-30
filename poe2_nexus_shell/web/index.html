@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark" />
+  <title>PoE2 Nexus Suite</title>
+  <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+  <link rel="shortcut icon" type="image/x-icon" href="/favicon.ico" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/nexus-icon.png" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="suite-bar" role="banner">
+    <div class="suite-brand">
+      <img class="suite-logo-img" src="/nexus-icon.png" alt="PoE2 Nexus" />
+      <span class="suite-name">PoE2 <span class="gold">Nexus</span></span>
+    </div>
+
+    <nav class="suite-nav" role="tablist" aria-label="Módulos do PoE2 Nexus">
+      <button class="nav-pill active" type="button" role="tab" aria-selected="true" data-tab="workbench">🧬 Workbench</button>
+      <button class="nav-pill" type="button" role="tab" aria-selected="false" data-tab="farm_hub">🔥 Farm Hub</button>
+      <button class="nav-pill" type="button" role="tab" aria-selected="false" data-tab="vaal_temple">🏛️ Templo Vaal</button>
+      <button class="nav-pill" type="button" role="tab" aria-selected="false" data-tab="build_architect">🏗️ Build Architect</button>
+      <button class="nav-pill" type="button" role="tab" aria-selected="false" data-tab="copilot">📡 Co-Piloto</button>
+    </nav>
+
+    <div class="suite-meta">
+      <span id="suite-profile-chip" class="profile-chip hidden"></span>
+      <button id="btn-reload-active" class="icon-btn" type="button" title="Recarregar aba atual">↻</button>
+    </div>
+  </header>
+
+  <main class="suite-stage" id="suite-stage">
+    <div id="suite-loader" class="suite-loader hidden">
+      <div class="loader-card">
+        <div class="loader-title" id="loader-title">⏳ Carregando módulo...</div>
+        <div class="loader-sub" id="loader-sub">Inicializando servidor local 60 FPS em 127.0.0.1...</div>
+      </div>
+    </div>
+    <div id="suite-error" class="suite-loader hidden">
+      <div class="loader-card loader-err">
+        <div class="loader-title">⚠️ Não foi possível abrir este módulo</div>
+        <div class="loader-sub" id="error-msg"></div>
+        <button id="btn-retry-module" class="retry-btn" type="button">↻ Tentar novamente</button>
+      </div>
+    </div>
+    <!-- Kept-alive module frames are mounted dynamically here (zero reload on tab switch!) -->
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>

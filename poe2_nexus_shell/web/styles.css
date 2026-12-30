@@ -1,0 +1,179 @@
+/* PoE2 Nexus Unified Suite Shell — 60 FPS Dark Luxury Chrome (Zero CDN) */
+:root {
+  --bg: #070a11;
+  --bar: #0c111d;
+  --surface: #131b2c;
+  --border: #1f2b42;
+  --text: #f1f5f9;
+  --muted: #94a3b8;
+  --gold: #f59e0b;
+  --cyan: #38bdf8;
+  --violet: #a78bfa;
+  --emerald: #22c55e;
+}
+
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  overflow: hidden;
+}
+body {
+  display: flex;
+  flex-direction: column;
+}
+.hidden { display: none !important; }
+
+.suite-bar {
+  height: 44px;
+  background: linear-gradient(90deg, #0b101c 0%, #101727 50%, #0b101c 100%);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 12px;
+  gap: 12px;
+  flex-shrink: 0;
+  user-select: none;
+}
+
+.suite-brand {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 900;
+  font-size: 14px;
+  letter-spacing: 0.2px;
+  white-space: nowrap;
+}
+.suite-logo { font-size: 16px; }
+.suite-logo-img {
+  width: 24px;
+  height: 24px;
+  border-radius: 5px;
+  object-fit: cover;
+  border: 1px solid #334155;
+  flex-shrink: 0;
+}
+.gold { color: var(--gold); }
+
+.suite-nav {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  overflow-x: auto;
+}
+
+.nav-pill {
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--muted);
+  padding: 6px 12px;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+}
+.nav-pill:hover {
+  color: #f8fafc;
+  background: rgba(30, 41, 59, 0.7);
+}
+.nav-pill.active {
+  color: #ffffff;
+  background: #1b2540;
+  border-color: #3b5588;
+  box-shadow: inset 0 -2px 0 var(--cyan);
+}
+.nav-pill[data-tab="workbench"].active { border-color: #7c3aed; box-shadow: inset 0 -2px 0 #a78bfa; }
+.nav-pill[data-tab="farm_hub"].active { border-color: #c2410c; box-shadow: inset 0 -2px 0 #fb923c; }
+.nav-pill[data-tab="vaal_temple"].active { border-color: #7e22ce; box-shadow: inset 0 -2px 0 #c084fc; }
+.nav-pill[data-tab="build_architect"].active { border-color: #0f766e; box-shadow: inset 0 -2px 0 #2dd4bf; }
+.nav-pill[data-tab="copilot"].active { border-color: #0284c7; box-shadow: inset 0 -2px 0 #38bdf8; }
+
+.suite-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.profile-chip {
+  background: #131c30;
+  border: 1px solid #263654;
+  color: #cbd5e1;
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.icon-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: #111829;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.icon-btn:hover { color: #ffffff; border-color: var(--cyan); }
+
+.suite-stage {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  background: var(--bg);
+}
+
+.module-frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+  background: var(--bg);
+  display: none;
+}
+.module-frame.active {
+  display: block;
+}
+
+.suite-loader {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(7, 10, 17, 0.88);
+  z-index: 20;
+}
+.loader-card {
+  background: var(--bar);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px 26px;
+  text-align: center;
+  max-width: 420px;
+}
+.loader-err { border-color: #991b1b; }
+.loader-title { font-size: 15px; font-weight: 800; margin-bottom: 6px; }
+.loader-sub { font-size: 12px; color: var(--muted); }
+.retry-btn {
+  margin-top: 12px;
+  background: #1d4ed8;
+  color: #ffffff;
+  border: none;
+  border-radius: 7px;
+  padding: 7px 14px;
+  font-weight: 700;
+  font-size: 12px;
+  cursor: pointer;
+}

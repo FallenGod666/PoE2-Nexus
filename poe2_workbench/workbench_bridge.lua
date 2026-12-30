@@ -659,6 +659,19 @@ function wb_remove_skill_group(groupIdxStr)
 	return dkjson.encode(extractSnapshot(build))
 end
 
+local function findGemSmart(skillsTab, gemName)
+	local clean = tostring(gemName or ""):gsub("^%s+", ""):gsub("%s+$", "")
+	if clean == "" then return "Nome da gema vazio.", nil end
+	local err, gd = skillsTab:FindSkillGem(clean)
+	if not err and gd then return nil, gd end
+	-- Auto-resolve ambiguous base names (e.g. "Brutality" -> "Brutality I" / "Brutality II")
+	for _, suffix in ipairs({ " I", " II", " III" }) do
+		local e2, gd2 = skillsTab:FindSkillGem(clean .. suffix)
+		if not e2 and gd2 then return nil, gd2 end
+	end
+	return err or ("Gema não encontrada: " .. clean), nil
+end
+
 function wb_add_gem(groupIdxStr, gemName, levelStr, qualityStr)
 	local build = getBuild()
 	if not build or not build.skillsTab then
@@ -669,7 +682,7 @@ function wb_add_gem(groupIdxStr, gemName, levelStr, qualityStr)
 	if not grp then
 		return dkjson.encode({ ok = false, error = "Skill group não encontrado." })
 	end
-	local err, gd = build.skillsTab:FindSkillGem(tostring(gemName or ""))
+	local err, gd = findGemSmart(build.skillsTab, gemName)
 	if err or not gd then
 		return dkjson.encode({ ok = false, error = tostring(err or ("Gema não encontrada: " .. tostring(gemName))) })
 	end
@@ -708,7 +721,7 @@ function wb_replace_gem(groupIdxStr, gemIdxStr, newGemName)
 	if not gem then
 		return dkjson.encode({ ok = false, error = "Gema não encontrada." })
 	end
-	local err, gd = build.skillsTab:FindSkillGem(tostring(newGemName or ""))
+	local err, gd = findGemSmart(build.skillsTab, newGemName)
 	if err or not gd then
 		return dkjson.encode({ ok = false, error = tostring(err or ("Gema não encontrada: " .. tostring(newGemName))) })
 	end

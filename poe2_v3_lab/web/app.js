@@ -1,5 +1,5 @@
 /* ==========================================================================
-   PoE2 Nexus Lab — Global App Shell, Top Bar Telemetry & Shared Utilities
+   PoE2-Bot v3.0 Lab — Global App Shell, Top Bar Telemetry & Shared Utilities
    Pure Vanilla ES6 · Zero CDN · 60 FPS
    ========================================================================== */
 (function () {
@@ -243,10 +243,33 @@
       });
     }
 
-    // Resolve initial tab: ?tab=optimizer|copilot > #hash > sessionStorage > default ('optimizer')
-    // Note: ?popout=copilot has already been handled with highest priority above.
-    const urlTab = (new URLSearchParams(window.location.search).get('tab') || '').trim().toLowerCase();
+    // Resolve initial tab: ?only=copilot hides legacy Pilar 1 Optimizer completely!
+    const qsParams = new URLSearchParams(window.location.search);
+    const onlyCopilot = (qsParams.get('only') || '').trim().toLowerCase() === 'copilot';
+    const urlTab = (qsParams.get('tab') || '').trim().toLowerCase();
     const hashTab = (window.location.hash || '').replace(/^#/, '').trim().toLowerCase();
+
+    if (onlyCopilot) {
+      const tabOpt = document.getElementById('tab-optimizer');
+      const viewOpt = document.getElementById('view-optimizer');
+      const tabCop = document.getElementById('tab-copilot');
+      if (tabOpt) tabOpt.classList.add('hidden');
+      if (viewOpt) viewOpt.classList.add('hidden');
+      if (tabCop) {
+        const txtEl = tabCop.querySelector('.pill-text');
+        if (txtEl) txtEl.textContent = 'Co-Piloto de Mapa & Caixa-Preta';
+      }
+      switchTab('copilot');
+      checkHealth();
+      if (window.CopilotView) {
+        window.CopilotView.init({
+          isPopout: false,
+          onStateUpdate: updateTopBarFromCopilotState,
+        });
+      }
+      return;
+    }
+
     let savedTab = 'optimizer';
     if (urlTab === 'copilot' || urlTab === 'optimizer') {
       savedTab = urlTab;

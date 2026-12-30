@@ -25,6 +25,10 @@ _workbench_datas = [
     ('poe2_workbench\\workbench_bridge.lua', 'poe2_workbench'),
 ]
 
+_nexus_shell_datas = [
+    ('poe2_nexus_shell\\web', 'poe2_nexus_shell/web'),
+]
+
 a = Analysis(
     ['execution\\app_gui.py'],
     pathex=['.', 'execution', 'vaal_temple_builder'],
@@ -34,7 +38,7 @@ a = Analysis(
         ('icon.ico', '.'),
         ('assets\\poe2_nexus_icon.png', 'assets'),
         ('execution\\pob_headless_bridge.lua', '.'),
-    ] + _farm_hub_datas + _v3_lab_datas + _build_architect_datas + _workbench_datas,
+    ] + _farm_hub_datas + _v3_lab_datas + _build_architect_datas + _workbench_datas + _nexus_shell_datas,
     hiddenimports=[
         'app_paths',
         'version',
@@ -79,6 +83,9 @@ a = Analysis(
         'poe2_workbench.icon_resolver',
         'poe2_workbench.workbench_engine',
         'poe2_workbench.workbench_optimizer',
+        'nexus_shell_bridge',
+        'poe2_nexus_shell',
+        'poe2_nexus_shell.server',
         'temple_engine',
         'temple_rules',
     ],

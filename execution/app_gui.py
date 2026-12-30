@@ -119,6 +119,14 @@ except ImportError:
     except ImportError:
         get_workbench_controller = None
 
+try:
+    from nexus_shell_bridge import get_nexus_shell_controller
+except ImportError:
+    try:
+        from execution.nexus_shell_bridge import get_nexus_shell_controller
+    except ImportError:
+        get_nexus_shell_controller = None
+
 
 CONFIG_FILE = get_config_path()
 
@@ -149,6 +157,7 @@ class PoE2NexusGUI(ctk.CTk):
         self._v3_lab_poll_after_id = None
         self._build_architect_opening = False
         self._workbench_opening = False
+        self._nexus_shell_opening = False
         self._poe2_launching_until = 0.0
         self._initial_fit_done = False
 
@@ -703,208 +712,127 @@ class PoE2NexusGUI(ctk.CTk):
 
         ctk.CTkLabel(
             self.frame_right,
-            text="🚀 Hubs Integrados 60 FPS",
+            text="⚡ Central PoE2 Nexus (Janela Única 60 FPS)",
             font=ctk.CTkFont(size=16, weight="bold"),
             text_color="#f8fafc",
         ).grid(row=0, column=0, padx=16, pady=(14, 10), sticky="w")
 
-        # --- HUB 1: BUILD ARCHITECT (Lvl 1 -> 100) ---
-        arch_card = ctk.CTkFrame(
+        suite_card = ctk.CTkFrame(
             self.frame_right,
-            fg_color="#0b1622",
+            fg_color="#0e1627",
             corner_radius=12,
             border_width=1,
-            border_color="#0f766e",
+            border_color="#4f46e5",
         )
-        arch_card.grid(row=1, column=0, padx=16, pady=(0, 12), sticky="ew")
+        suite_card.grid(row=1, column=0, padx=16, pady=(0, 14), sticky="ew")
 
-        arch_top = ctk.CTkFrame(arch_card, fg_color="transparent")
-        arch_top.pack(fill="x", padx=14, pady=(12, 4))
+        suite_top = ctk.CTkFrame(suite_card, fg_color="transparent")
+        suite_top.pack(fill="x", padx=14, pady=(12, 4))
         ctk.CTkLabel(
-            arch_top,
-            text="🏛️ Build Architect (Lvl 1 → 100)",
+            suite_top,
+            text="🚀 Todos os Módulos em 1 Janela",
             font=ctk.CTkFont(size=15, weight="bold"),
-            text_color="#5eead4",
+            text_color="#e2e8f0",
         ).pack(side="left")
 
-        self.label_arch_badge = ctk.CTkLabel(
-            arch_top,
-            text="34 Builds • 27 Asc",
+        self.label_suite_badge = ctk.CTkLabel(
+            suite_top,
+            text="🟢 Pronto • 60 FPS",
             font=ctk.CTkFont(size=11, weight="bold"),
-            fg_color="#0b3b36",
-            text_color="#5eead4",
+            fg_color="#072c24",
+            text_color="#34d399",
             corner_radius=7,
             padx=10,
             pady=3,
         )
-        self.label_arch_badge.pack(side="right")
+        self.label_suite_badge.pack(side="right")
 
-        ctk.CTkLabel(
-            arch_card,
+        self.label_farm_hub_meta = ctk.CTkLabel(
+            suite_card,
             text=(
-                "Passive Tree oficial em 60 FPS (5.023 nós), slider Lvl 1→100, progressão "
-                "de gemas por ato validada no PoB2 1.0, sets Twink (10 slots), Vendor Regex "
-                "e links diretos para o Trade2 oficial."
+                "Clique em qualquer módulo abaixo para abrir — ou alternar instantaneamente "
+                "dentro da mesma janela, sem poluir sua barra de tarefas."
             ),
             font=ctk.CTkFont(size=11),
             text_color="#cbd5e1",
             justify="left",
             wraplength=520,
             anchor="w",
-        ).pack(fill="x", padx=14, pady=(2, 10))
+        )
+        self.label_farm_hub_meta.pack(fill="x", padx=14, pady=(2, 12))
+
+        suite_btns = ctk.CTkFrame(suite_card, fg_color="transparent")
+        suite_btns.pack(fill="x", padx=14, pady=(0, 14))
+        suite_btns.grid_columnconfigure(0, weight=1, uniform="pubsuite")
+        suite_btns.grid_columnconfigure(1, weight=1, uniform="pubsuite")
 
         ctk.CTkButton(
-            arch_card,
-            text="🏛️ Abrir Build Architect",
-            height=38,
+            suite_btns,
+            text="🧬 Character Workbench",
+            height=42,
             corner_radius=9,
-            fg_color="#0f766e",
-            hover_color="#115e59",
+            fg_color="#7c3aed",
+            hover_color="#6d28d9",
             font=ctk.CTkFont(size=13, weight="bold"),
-            command=lambda: self._launch_build_architect(),
-        ).pack(fill="x", padx=14, pady=(0, 12))
-
-        # --- HUB 2: FARM HUB LIVE & VAAL TEMPLE 9x9 ---
-        farm_card = ctk.CTkFrame(
-            self.frame_right,
-            fg_color="#141422",
-            corner_radius=12,
-            border_width=1,
-            border_color="#b45309",
-        )
-        farm_card.grid(row=2, column=0, padx=16, pady=(0, 12), sticky="ew")
-
-        farm_top = ctk.CTkFrame(farm_card, fg_color="transparent")
-        farm_top.pack(fill="x", padx=14, pady=(12, 4))
-        ctk.CTkLabel(
-            farm_top,
-            text="💰 Farm Hub Live (Div/h) & Templo Vaal 9×9",
-            font=ctk.CTkFont(size=15, weight="bold"),
-            text_color="#fbbf24",
-        ).pack(side="left")
-
-        self.label_farm_hub_badge = ctk.CTkLabel(
-            farm_top,
-            text="⚡ Pronto",
-            font=ctk.CTkFont(size=11, weight="bold"),
-            fg_color="#3b2609",
-            text_color="#fbbf24",
-            corner_radius=7,
-            padx=10,
-            pady=3,
-        )
-        self.label_farm_hub_badge.pack(side="right")
-
-        self.label_farm_hub_meta = ctk.CTkLabel(
-            farm_card,
-            text="Ranking ao vivo de mecânicas (poe.ninja), Atlas, Tablets, Waystones T15/T16 e solver determinístico do Templo Vaal.",
-            font=ctk.CTkFont(size=11),
-            text_color="#cbd5e1",
-            justify="left",
-            wraplength=520,
-            anchor="w",
-        )
-        self.label_farm_hub_meta.pack(fill="x", padx=14, pady=(2, 10))
-
-        farm_btns = ctk.CTkFrame(farm_card, fg_color="transparent")
-        farm_btns.pack(fill="x", padx=14, pady=(0, 12))
-        farm_btns.grid_columnconfigure(0, weight=3)
-        farm_btns.grid_columnconfigure(1, weight=2)
+            command=lambda: self._launch_nexus_shell("workbench"),
+        ).grid(row=0, column=0, padx=(0, 6), pady=(0, 8), sticky="ew")
 
         ctk.CTkButton(
-            farm_btns,
-            text="⚡ Abrir Farm Hub (Div/h)",
-            height=38,
+            suite_btns,
+            text="🔥 Farm Hub Live (Div/h)",
+            height=42,
             corner_radius=9,
             fg_color="#d97706",
             hover_color="#b45309",
             font=ctk.CTkFont(size=13, weight="bold"),
-            command=lambda: self._launch_farm_hub(popout_temple=False),
-        ).grid(row=0, column=0, padx=(0, 6), sticky="ew")
+            command=lambda: self._launch_nexus_shell("farm_hub"),
+        ).grid(row=0, column=1, padx=(6, 0), pady=(0, 8), sticky="ew")
 
         ctk.CTkButton(
-            farm_btns,
+            suite_btns,
             text="🏛️ Templo Vaal 9×9",
-            height=38,
+            height=42,
+            corner_radius=9,
+            fg_color="#9333ea",
+            hover_color="#7e22ce",
+            font=ctk.CTkFont(size=13, weight="bold"),
+            command=lambda: self._launch_nexus_shell("vaal_temple"),
+        ).grid(row=1, column=0, padx=(0, 6), pady=(0, 8), sticky="ew")
+
+        ctk.CTkButton(
+            suite_btns,
+            text="🏗️ Build Architect (1→100)",
+            height=42,
+            corner_radius=9,
+            fg_color="#0f766e",
+            hover_color="#115e59",
+            font=ctk.CTkFont(size=13, weight="bold"),
+            command=lambda: self._launch_nexus_shell("build_architect"),
+        ).grid(row=1, column=1, padx=(6, 0), pady=(0, 8), sticky="ew")
+
+        ctk.CTkButton(
+            suite_btns,
+            text="📡 Co-Piloto (Client.txt)",
+            height=42,
+            corner_radius=9,
+            fg_color="#0284c7",
+            hover_color="#0369a1",
+            font=ctk.CTkFont(size=13, weight="bold"),
+            command=lambda: self._launch_nexus_shell("copilot"),
+        ).grid(row=2, column=0, padx=(0, 6), sticky="ew")
+
+        ctk.CTkButton(
+            suite_btns,
+            text="📌 Mini-HUD Flutuante",
+            height=42,
             corner_radius=9,
             fg_color="#1e293b",
             hover_color="#334155",
             border_width=1,
-            border_color="#d97706",
+            border_color="#475569",
             font=ctk.CTkFont(size=12, weight="bold"),
-            command=lambda: self._launch_farm_hub(popout_temple=True),
-        ).grid(row=0, column=1, padx=(6, 0), sticky="ew")
-
-        # --- HUB 3: NEXUS LAB (MULTI-SLOT OPTIMIZER & CLIENT.TXT CO-PILOT) ---
-        lab_card = ctk.CTkFrame(
-            self.frame_right,
-            fg_color="#131024",
-            corner_radius=12,
-            border_width=1,
-            border_color="#6d28d9",
-        )
-        lab_card.grid(row=3, column=0, padx=16, pady=(0, 14), sticky="ew")
-
-        lab_top = ctk.CTkFrame(lab_card, fg_color="transparent")
-        lab_top.pack(fill="x", padx=14, pady=(12, 4))
-        ctk.CTkLabel(
-            lab_top,
-            text="🧬 Character Workbench & Co-Piloto",
-            font=ctk.CTkFont(size=15, weight="bold"),
-            text_color="#c4b5fd",
-        ).pack(side="left")
-
-        self.label_v3_badge = ctk.CTkLabel(
-            lab_top,
-            text="Pronto",
-            font=ctk.CTkFont(size=11, weight="bold"),
-            fg_color="#231247",
-            text_color="#c4b5fd",
-            corner_radius=7,
-            padx=10,
-            pady=3,
-        )
-        self.label_v3_badge.pack(side="right")
-
-        self.label_v3_meta = ctk.CTkLabel(
-            lab_card,
-            text="Character Workbench 60 FPS (Gear, Tree, Skills, Otimizador) + Co-Piloto passivo de Client.txt (mapas, lucro/h, alertas).",
-            font=ctk.CTkFont(size=11),
-            text_color="#cbd5e1",
-            justify="left",
-            wraplength=520,
-            anchor="w",
-        )
-        self.label_v3_meta.pack(fill="x", padx=14, pady=(2, 10))
-
-        lab_btns = ctk.CTkFrame(lab_card, fg_color="transparent")
-        lab_btns.pack(fill="x", padx=14, pady=(0, 12))
-        lab_btns.grid_columnconfigure(0, weight=3)
-        lab_btns.grid_columnconfigure(1, weight=2)
-
-        ctk.CTkButton(
-            lab_btns,
-            text="🧬 Character Workbench",
-            height=38,
-            corner_radius=9,
-            fg_color="#6d28d9",
-            hover_color="#5b21b6",
-            font=ctk.CTkFont(size=12, weight="bold"),
-            command=lambda: self._launch_workbench(),
-        ).grid(row=0, column=0, padx=(0, 6), sticky="ew")
-
-        ctk.CTkButton(
-            lab_btns,
-            text="📡 Co-Piloto & Mini-HUD",
-            height=38,
-            corner_radius=9,
-            fg_color="#1e293b",
-            hover_color="#334155",
-            border_width=1,
-            border_color="#7c3aed",
-            font=ctk.CTkFont(size=12, weight="bold"),
-            command=lambda: self._launch_v3_lab(tab="copilot", popout_copilot=False),
-        ).grid(row=0, column=1, padx=(6, 0), sticky="ew")
+            command=lambda: self._launch_v3_lab(tab="copilot", popout_copilot=True),
+        ).grid(row=2, column=1, padx=(6, 0), sticky="ew")
 
     def _build_footer(self):
         footer = ctk.CTkFrame(self, fg_color="#0b101d", corner_radius=0, height=30)
@@ -1262,7 +1190,8 @@ class PoE2NexusGUI(ctk.CTk):
             return
         self._farm_hub_opening = True
         label_mode = "Templo Vaal 9×9" if popout_temple else "Farm Hub"
-        self.label_farm_hub_badge.configure(text="⏳ Iniciando...", fg_color="#3b2609", text_color="#fbbf24")
+        if hasattr(self, "label_farm_hub_badge"):
+            self.label_farm_hub_badge.configure(text="⏳ Iniciando...", fg_color="#3b2609", text_color="#fbbf24")
         self._set_status(f"Abrindo {label_mode}...", "#fbbf24")
         active_profile = self._get_active_profile_name()
 
@@ -1301,7 +1230,7 @@ class PoE2NexusGUI(ctk.CTk):
         div_c = st.get("divine_to_chaos")
         top_mech = st.get("top_mechanic") or ""
         league = st.get("league") or ""
-        if running:
+        if running and hasattr(self, "label_farm_hub_badge"):
             self.label_farm_hub_badge.configure(
                 text=f"🟢 Online :{st.get('port', 8765)}",
                 fg_color="#064e3b",
@@ -1335,7 +1264,8 @@ class PoE2NexusGUI(ctk.CTk):
         if ctrl is None or self._v3_lab_opening:
             return
         self._v3_lab_opening = True
-        self.label_v3_badge.configure(text="⏳ Iniciando...", fg_color="#3b2609", text_color="#fbbf24")
+        if hasattr(self, "label_v3_badge"):
+            self.label_v3_badge.configure(text="⏳ Iniciando...", fg_color="#3b2609", text_color="#fbbf24")
         self._set_status("Abrindo Nexus Lab...", "#c4b5fd")
 
         active_profile = self._get_active_profile_name()
@@ -1397,13 +1327,13 @@ class PoE2NexusGUI(ctk.CTk):
         maps_run = int(st.get("maps_run") or 0)
         div_h = float(st.get("div_per_hour") or 0.0)
 
-        if running:
+        if running and hasattr(self, "label_v3_badge"):
             self.label_v3_badge.configure(
                 text=f"🟢 Online :{st.get('port', 8780)}",
                 fg_color="#064e3b",
                 text_color="#34d399",
             )
-        if watcher_active:
+        if watcher_active and hasattr(self, "label_v3_meta"):
             map_word = "mapa" if maps_run == 1 else "mapas"
             if zone_type in ("HIDEOUT", "TOWN"):
                 tag = "HIDEOUT" if zone_type == "HIDEOUT" else "CIDADE"
@@ -1437,7 +1367,8 @@ class PoE2NexusGUI(ctk.CTk):
         if ctrl is None or self._build_architect_opening:
             return
         self._build_architect_opening = True
-        self.label_arch_badge.configure(text="⏳ Iniciando...", fg_color="#3b2609", text_color="#fbbf24")
+        if hasattr(self, "label_arch_badge"):
+            self.label_arch_badge.configure(text="⏳ Iniciando...", fg_color="#3b2609", text_color="#fbbf24")
         self._set_status("Abrindo Build Architect (Lvl 1 → 100)...", "#5eead4")
         active_profile = self._get_active_profile_name()
 
@@ -1456,15 +1387,17 @@ class PoE2NexusGUI(ctk.CTk):
                 if not self.winfo_exists():
                     return
                 if ok:
-                    st = ctrl.get_status()
-                    self.label_arch_badge.configure(
-                        text=f"🟢 Online :{st.get('port', 8790)}",
-                        fg_color="#0b3b36",
-                        text_color="#5eead4",
-                    )
+                    if hasattr(self, "label_arch_badge"):
+                        st = ctrl.get_status()
+                        self.label_arch_badge.configure(
+                            text=f"🟢 Online :{st.get('port', 8790)}",
+                            fg_color="#0b3b36",
+                            text_color="#5eead4",
+                        )
                     self._set_status("Build Architect aberto!", "#22c55e")
                 else:
-                    self.label_arch_badge.configure(text="⚠️ Erro", fg_color="#450a0a", text_color="#fca5a5")
+                    if hasattr(self, "label_arch_badge"):
+                        self.label_arch_badge.configure(text="⚠️ Erro", fg_color="#450a0a", text_color="#fca5a5")
                     self._set_status(f"Erro Build Architect: {str(info)[:80]}", "#ef4444")
 
             try:
@@ -1622,7 +1555,8 @@ class PoE2NexusGUI(ctk.CTk):
         if self._workbench_opening:
             return
         self._workbench_opening = True
-        self.label_v3_badge.configure(text="⏳ Abrindo...", fg_color="#3b2609", text_color="#fbbf24")
+        if hasattr(self, "label_v3_badge"):
+            self.label_v3_badge.configure(text="⏳ Abrindo...", fg_color="#3b2609", text_color="#fbbf24")
         self._set_status("Abrindo Character Workbench 60 FPS...", "#c4b5fd")
 
         build_path = ""
@@ -1645,15 +1579,17 @@ class PoE2NexusGUI(ctk.CTk):
                 if not self.winfo_exists():
                     return
                 if ok:
-                    st = ctrl.get_status()
-                    self.label_v3_badge.configure(
-                        text=f"🟢 :{st.get('port', 8795)}",
-                        fg_color="#052e1c",
-                        text_color="#4ade80",
-                    )
+                    if hasattr(self, "label_v3_badge"):
+                        st = ctrl.get_status()
+                        self.label_v3_badge.configure(
+                            text=f"🟢 :{st.get('port', 8795)}",
+                            fg_color="#052e1c",
+                            text_color="#4ade80",
+                        )
                     self._set_status("Character Workbench aberto!", "#22c55e")
                 else:
-                    self.label_v3_badge.configure(text="⚠️ Erro", fg_color="#450a0a", text_color="#fca5a5")
+                    if hasattr(self, "label_v3_badge"):
+                        self.label_v3_badge.configure(text="⚠️ Erro", fg_color="#450a0a", text_color="#fca5a5")
                     self._set_status(f"Erro Workbench: {str(info)[:70]}", "#ef4444")
 
             try:
@@ -1662,6 +1598,81 @@ class PoE2NexusGUI(ctk.CTk):
                 self._workbench_opening = False
 
         threading.Thread(target=_worker, name="workbench-launch", daemon=True).start()
+
+    @staticmethod
+    def _get_nexus_shell_controller():
+        global get_nexus_shell_controller
+        if get_nexus_shell_controller is None:
+            try:
+                from nexus_shell_bridge import get_nexus_shell_controller as _getter
+                get_nexus_shell_controller = _getter
+            except ImportError:
+                try:
+                    from execution.nexus_shell_bridge import get_nexus_shell_controller as _getter
+                    get_nexus_shell_controller = _getter
+                except ImportError:
+                    return None
+        try:
+            return get_nexus_shell_controller()
+        except Exception:
+            return None
+
+    def _launch_nexus_shell(self, module="workbench"):
+        ctrl = self._get_nexus_shell_controller()
+        if ctrl is None:
+            self._set_status("Central PoE2 Nexus indisponível.", "#f59e0b")
+            return
+        if self._nexus_shell_opening:
+            return
+        self._nexus_shell_opening = True
+        if hasattr(self, "label_suite_badge"):
+            self.label_suite_badge.configure(text="⏳ Abrindo...", fg_color="#3b2609", text_color="#fbbf24")
+        self._set_status("Abrindo Central PoE2 Nexus (Janela Única)...", "#c4b5fd")
+
+        active_profile = self._get_active_profile_name()
+        build_path = ""
+        try:
+            preset = self._get_active_preset() or {}
+            bpath = str((preset.get("pob2") or {}).get("build_path") or "").strip()
+            if bpath and os.path.isfile(bpath):
+                build_path = bpath
+        except Exception:
+            pass
+
+        def _worker():
+            try:
+                ok, info = ctrl.open_module(
+                    module=module,
+                    profile=active_profile,
+                    build_path=build_path or None,
+                )
+            except Exception as exc:
+                ok, info = False, str(exc)
+
+            def _done():
+                self._nexus_shell_opening = False
+                if not self.winfo_exists():
+                    return
+                if ok:
+                    st = ctrl.get_status()
+                    if hasattr(self, "label_suite_badge"):
+                        self.label_suite_badge.configure(
+                            text=f"🟢 Suite :{st.get('port', 8760)}",
+                            fg_color="#052e1c",
+                            text_color="#4ade80",
+                        )
+                    self._set_status("Central PoE2 Nexus aberta!", "#22c55e")
+                else:
+                    if hasattr(self, "label_suite_badge"):
+                        self.label_suite_badge.configure(text="⚠️ Erro", fg_color="#450a0a", text_color="#fca5a5")
+                    self._set_status(f"Erro Suite: {str(info)[:70]}", "#ef4444")
+
+            try:
+                self.after(0, _done)
+            except Exception:
+                self._nexus_shell_opening = False
+
+        threading.Thread(target=_worker, name="nexus-shell-launch", daemon=True).start()
 
     # ------------------------------------------------------------------
     # CLEAN SHUTDOWN
@@ -1679,6 +1690,7 @@ class PoE2NexusGUI(ctk.CTk):
         except Exception:
             pass
         for getter in (
+            self._get_nexus_shell_controller,
             self._get_farm_hub_controller,
             self._get_v3_lab_controller,
             self._get_build_architect_controller,
