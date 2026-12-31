@@ -1,5 +1,5 @@
 APP_NAME = "PoE2 Nexus"
-APP_VERSION = "1.2.1"
+APP_VERSION = "1.2.2"
 
 GITHUB_OWNER = "FallenGod666"
 GITHUB_REPO = "PoE2-Nexus"

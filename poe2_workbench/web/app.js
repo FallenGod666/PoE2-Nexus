@@ -1344,6 +1344,108 @@
     renderUpgradeDetail(state.upgSelectedIdx);
   }
 
+  const POB_COLOR_MAP = {
+    '^0': '#94a3b8',
+    '^1': '#ff3b3b',
+    '^2': '#33ff77',
+    '^3': '#38bdf8',
+    '^4': '#facc15',
+    '^5': '#f472b6',
+    '^6': '#fb923c',
+    '^7': '#f8fafc',
+    '^8': '#94a3b8',
+    '^9': '#d97706',
+  };
+
+  function renderPobColoredLine(rawText) {
+    const text = String(rawText || '');
+    const parts = text.split(/(\^x[0-9a-fA-F]{6}|\^[0-9])/g);
+    let color = '';
+    let html = '';
+    for (const part of parts) {
+      if (!part) continue;
+      if (part.startsWith('^x') && part.length === 8) {
+        color = '#' + part.slice(2).toLowerCase();
+      } else if (POB_COLOR_MAP[part]) {
+        color = POB_COLOR_MAP[part];
+      } else {
+        const safe = esc(part);
+        html += color ? `<span style="color:${color}">${safe}</span>` : safe;
+      }
+    }
+    return html;
+  }
+
+  function renderUpgradeTooltipHtml(it) {
+    const blocks = [];
+    const rawLines = Array.isArray(it.tooltip_lines) ? it.tooltip_lines : [];
+
+    const pushPobText = (rawText) => {
+      for (const subline of String(rawText || '').split('\n')) {
+        const plain = subline.replace(/\^x[0-9a-fA-F]{6}|\^[0-9]/g, '').trim();
+        if (!plain) continue;
+        const hasColor = /\^x[0-9a-fA-F]{6}|\^[0-9]/.test(subline);
+        let cls = 'upg-tt-info';
+        if (!hasColor) {
+          if (plain.startsWith('+')) cls = 'upg-tt-pos';
+          else if (plain.startsWith('-')) cls = 'upg-tt-neg';
+        }
+        blocks.push(`<div class="${cls}">${renderPobColoredLine(subline)}</div>`);
+      }
+    };
+
+    for (const entry of rawLines) {
+      if (entry && typeof entry === 'object') {
+        if (entry.separator) {
+          if (blocks.length && !blocks[blocks.length - 1].includes('upg-tt-sep')) {
+            blocks.push('<div class="upg-tt-sep"></div>');
+          }
+          continue;
+        }
+        if (entry.text != null) {
+          pushPobText(entry.text);
+        }
+      } else if (typeof entry === 'string') {
+        pushPobText(entry);
+      }
+    }
+
+    const itemText = String(it.item_text || '').trim();
+    if (itemText) {
+      const rawSections = itemText.split(/\r?\n-{4,}\r?\n/);
+      const modSections = rawSections
+        .map((sec, idx) => {
+          const lines = sec
+            .split(/\r?\n/)
+            .map((l) => l.trim())
+            .filter(Boolean);
+          if (idx === 0 && lines.some((l) => l.startsWith('Item Class:') || l.startsWith('Rarity:'))) {
+            return [];
+          }
+          return lines;
+        })
+        .filter((lines) => lines.length > 0);
+
+      if (modSections.length) {
+        blocks.push('<div class="upg-tt-section">─── PROPRIEDADES &amp; MODIFICADORES DO ITEM ───</div>');
+        modSections.forEach((lines, sIdx) => {
+          if (sIdx > 0) blocks.push('<div class="upg-tt-sep"></div>');
+          for (const ln of lines) {
+            let cls = 'upg-tt-mod';
+            if (ln === 'Corrupted') cls = 'upg-tt-corrupted';
+            else if (/\((implicit|enchant|rune)\)$/i.test(ln)) cls = 'upg-tt-implicit';
+            else if (/\(fractured\)$/i.test(ln)) cls = 'upg-tt-fractured';
+            else if (/\((crafted|desecrated)\)$/i.test(ln)) cls = 'upg-tt-crafted';
+            else if (ln === 'Requirements:' || /^[A-Za-z][A-Za-z0-9 ]+:\s/.test(ln)) cls = 'upg-tt-prop';
+            blocks.push(`<div class="${cls}">${esc(ln)}</div>`);
+          }
+        });
+      }
+    }
+
+    return blocks.join('');
+  }
+
   function renderUpgradeDetail(idx) {
     const res = state.upgResult;
     const body = $('upg-detail-body');
@@ -1354,17 +1456,7 @@
 
     const dCls = (it.dps_pct || 0) >= 0 ? 'delta-pos' : 'delta-neg';
     const eCls = (it.ehp_pct || 0) >= 0 ? 'delta-pos' : 'delta-neg';
-    const rawLines = Array.isArray(it.tooltip_lines) ? it.tooltip_lines : [];
-    const ttHtml = rawLines
-      .map((ln) => {
-        const clean = String(ln || '').replace(/\^x[0-9A-Fa-f]{6}|\^\d/g, '');
-        const trimmed = clean.trim();
-        let cls = 'upg-tt-info';
-        if (trimmed.startsWith('+')) cls = 'upg-tt-pos';
-        else if (trimmed.startsWith('-')) cls = 'upg-tt-neg';
-        return `<div class="${cls}">${esc(clean)}</div>`;
-      })
-      .join('');
+    const ttHtml = renderUpgradeTooltipHtml(it);
 
     body.innerHTML = `
       <div class="upg-detail-head">
