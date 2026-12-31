@@ -488,6 +488,7 @@ def _guess_item_class_from_trade2_item(item_obj, fallback_class="Helmets"):
                 "spear": "Spears",
                 "claw": "Claws",
                 "flail": "Flails",
+                "talisman": "Talismans",
                 "one hand sword": "One Hand Swords",
                 "two hand sword": "Two Hand Swords",
                 "one hand axe": "One Hand Axes",
@@ -977,7 +978,7 @@ def _probe_applies_to_slot(applies_to, slot_key, category):
         return category in (
             "weapon.dagger", "weapon.claw", "weapon.onesword", "weapon.twosword",
             "weapon.oneaxe", "weapon.twoaxe", "weapon.onemace", "weapon.twomace",
-            "weapon.warstaff", "weapon.spear", "weapon.flail",
+            "weapon.warstaff", "weapon.spear", "weapon.flail", "weapon.talisman",
         )
     if applies_to == "ranged_weapon":
         return category in ("weapon.bow", "weapon.crossbow", "weapon.spear")
@@ -1447,34 +1448,38 @@ def _build_multi_angle_plans(
             None,
         )
         if ele_gain >= phys_gain * 0.40:
-            # Build híbrida ou elemental: cobre armas de DPS alto + multiplicadores E armas +Lvl Skills + multiplicadores!
+            # Build híbrida ou elemental:
+            # Ângulo 1: DPS bruto máximo no orçamento (min_count=0 para NUNCA excluir armas com Flat Elemental/Físico monstro!)
             primary_dps_sort = "edps" if phys_gain < ele_gain * 0.35 else "dps"
-            plans.append({"min_count": 2, "extra_and": [], "sort": {primary_dps_sort: "desc"}, "limit": rare_angle_lim})
+            plans.append({"min_count": 0, "extra_and": [], "sort": {primary_dps_sort: "desc"}, "limit": 20, "max_fetch_chunks": 2})
+            # Ângulo 2: Especialista em +Lvl Skills (maior multiplicador invisível no sheet DPS!) + maior DPS
             if skill_lvl_probe:
-                lvl_min = 2 if (not max_level or int(max_level) >= 48) else 1
+                lvl_min = 2 if (not max_level or int(max_level) >= 36) else 1
                 plans.append({
-                    "min_count": 1,
+                    "min_count": 0,
                     "extra_and": [{"id": skill_lvl_probe["stat_id"], "value": {"min": lvl_min}}],
                     "sort": {primary_dps_sort: "desc"},
-                    "limit": rare_angle_lim,
+                    "limit": 10,
+                    "max_fetch_chunks": 1,
                 })
             else:
-                plans.append({"min_count": 3, "extra_and": [], "sort": {primary_dps_sort: "desc"}, "limit": rare_angle_lim})
-            plans.append({"min_count": 1, "extra_and": [], "sort": {"dps": "desc"}, "limit": rare_angle_lim})
+                plans.append({"min_count": 2, "extra_and": [], "sort": {primary_dps_sort: "desc"}, "limit": 10, "max_fetch_chunks": 1})
+            plans.append({"min_count": 1, "extra_and": [], "sort": {"dps": "desc"}, "limit": 10, "max_fetch_chunks": 1})
         else:
             # Build puramente física (ex: Bleed / Brutality)
-            plans.append({"min_count": 2, "extra_and": [], "sort": {"pdps": "desc"}, "limit": rare_angle_lim})
+            plans.append({"min_count": 0, "extra_and": [], "sort": {"pdps": "desc"}, "limit": 20, "max_fetch_chunks": 2})
             if skill_lvl_probe:
-                lvl_min = 2 if (not max_level or int(max_level) >= 48) else 1
+                lvl_min = 2 if (not max_level or int(max_level) >= 36) else 1
                 plans.append({
-                    "min_count": 1,
+                    "min_count": 0,
                     "extra_and": [{"id": skill_lvl_probe["stat_id"], "value": {"min": lvl_min}}],
                     "sort": {"pdps": "desc"},
-                    "limit": rare_angle_lim,
+                    "limit": 10,
+                    "max_fetch_chunks": 1,
                 })
             else:
-                plans.append({"min_count": 1, "extra_and": [], "sort": {"pdps": "desc"}, "limit": rare_angle_lim})
-            plans.append({"min_count": 0, "extra_and": [], "sort": {"pdps": "desc"}, "limit": rare_angle_lim})
+                plans.append({"min_count": 2, "extra_and": [], "sort": {"pdps": "desc"}, "limit": 10, "max_fetch_chunks": 1})
+            plans.append({"min_count": 1, "extra_and": [], "sort": {"pdps": "desc"}, "limit": 10, "max_fetch_chunks": 1})
     elif is_armour and objective in ("ehp", "balanced"):
         prim_def = def_sorts[0]
         eq_prim_def = int(eq_stats.get(prim_def) or 0)
@@ -1726,7 +1731,7 @@ def search_and_rank_upgrades(
     min_sockets=None,
     equipped_slots=None,
     required_mods=None,
-    max_candidates=10,
+    max_candidates=26,
     progress_cb=None,
 ):
     """Wrapper seguro que alterna e restaura o Weapon Set 2 no PoB2 automaticamente quando necessário."""
@@ -1779,18 +1784,18 @@ def _search_and_rank_upgrades_impl(
     min_sockets=None,
     equipped_slots=None,
     required_mods=None,
-    max_candidates=10,
+    max_candidates=26,
     progress_cb=None,
 ):
     """
-    Pipeline completo do PoB2 Upgrade Finder (governança rígida anti-429 + PoB2 headless):
+    Pipeline completo do PoB2 Upgrade Finder (governança rígida anti-429 + multi-ângulo PoB2-grade):
       1. Verifica cache (60s) e cota/cooldown real da GGG antes de bater na API
       2. Calcula os pesos reais de cada atributo na SUA build via PoB2 headless (~200ms)
-      3. Executa busca enxuta no Trade2 oficial (1 /search + 1 /fetch por padrão; +1 único opcional se houver cota sobrando)
+      3. Executa busca inteligente de 20–30 candidatos no Trade2 (1–2 /search + 2–3 /fetch, igual/melhor que PoB2!)
       4. Simula todos os candidatos no PoB2 e devolve o ranking exato (+% EHP / +% Full DPS)
     """
     t0 = time.perf_counter()
-    max_candidates = max(1, min(int(max_candidates or 10), 14))
+    max_candidates = max(1, min(int(max_candidates or 26), 32))
     slot_spec = _resolve_slot_spec(slot_key, weapon_category=weapon_category, equipped_slots=equipped_slots)
     category = slot_spec["category"]
     req_list = [rm for rm in (required_mods or []) if rm and _normalize_req_mod_ids(rm.get("id"))]
@@ -1908,26 +1913,41 @@ def _search_and_rank_upgrades_impl(
         equipped_slot_info=eq_slot_info,
     )
 
-    # Governança estrita anti-429: no máximo 1 plano principal de /search por clique
-    # (+ 1 plano opcional de Únicos em modo 'all' somente se houver cota confortável).
+    # Governança inteligente anti-429 (estilo PoB2 Fetch Pages: 2):
+    # - Ângulo 1: 1 /search + até 2 /fetch (20 itens — 0 cota extra de /search!)
+    # - Ângulo 2 (ex: +Lvl Melee/Spell Skills em armas ou Defesa #2 em armaduras): +1 /search (10 itens) quando cota >= 5
+    # - Ângulo Únicos (modo 'all'): +1 /search (4–6 itens) somente quando cota >= 7
     plans = []
-    if all_plans:
-        primary_plan = dict(all_plans[0])
-        primary_plan["limit"] = min(10, max_candidates)
-        primary_plan["max_fetch_chunks"] = 1
-        plans.append(primary_plan)
-        if rmode == "all":
-            uniq_plan = next((p for p in all_plans if p.get("is_unique_angle")), None)
-            if uniq_plan:
-                up = dict(uniq_plan)
-                up["limit"] = min(4, max(2, max_candidates - 6))
-                up["max_fetch_chunks"] = 1
-                plans.append(up)
+    non_uniq_plans = [p for p in all_plans if not p.get("is_unique_angle")]
+    uniq_plans = [p for p in all_plans if p.get("is_unique_angle")]
+
+    if non_uniq_plans:
+        p1 = dict(non_uniq_plans[0])
+        p1["limit"] = min(20, max_candidates)
+        p1["max_fetch_chunks"] = 2
+        plans.append(p1)
+        if len(non_uniq_plans) >= 2 and max_candidates > 12:
+            p2 = dict(non_uniq_plans[1])
+            p2["limit"] = min(10, max(6, max_candidates - 16))
+            p2["max_fetch_chunks"] = 1
+            p2["_min_quota_needed"] = 5
+            plans.append(p2)
+    if rmode == "unique" and uniq_plans:
+        up = dict(uniq_plans[0])
+        up["limit"] = min(20, max_candidates)
+        up["max_fetch_chunks"] = 2
+        plans.append(up)
+    elif rmode == "all" and uniq_plans:
+        up = dict(uniq_plans[0])
+        up["limit"] = min(6, max(4, max_candidates - 20))
+        up["max_fetch_chunks"] = 1
+        up["_min_quota_needed"] = 7
+        plans.append(up)
 
     seen_ids = set()
     fetched_entries = []
     rare_entries_count = 0
-    rare_cap = max(6, max_candidates - 4) if (rmode == "all" and len(plans) > 1) else max_candidates
+    rare_cap = max(18, max_candidates - 6) if (rmode == "all" and uniq_plans) else max_candidates
     total_matched = 0
     primary_qid = ""
     rate_limit_hit = None
@@ -1936,10 +1956,10 @@ def _search_and_rank_upgrades_impl(
         is_uniq = bool(plan.get("is_unique_angle"))
         if len(fetched_entries) >= max_candidates:
             break
-        if is_uniq and idx_p > 0:
-            # Só gasta um 2º /search de Únicos se a cota da janela de 60s estiver folgada
+        min_q = int(plan.get("_min_quota_needed") or 0)
+        if idx_p > 0 and min_q > 0:
             q_stat = get_trade2_quota_status("search")
-            if q_stat.get("cooldown_sec", 0) > 0 or q_stat.get("remaining", 0) < 5:
+            if q_stat.get("cooldown_sec", 0) > 0 or q_stat.get("remaining", 0) < min_q:
                 continue
         if not is_uniq and rare_entries_count >= rare_cap:
             continue
@@ -1978,7 +1998,7 @@ def _search_and_rank_upgrades_impl(
                 max_candidates=want_n,
                 seen_ids=seen_ids,
                 dedupe_unique_names=bool(plan.get("dedupe_unique_names")),
-                max_fetch_chunks=1,
+                max_fetch_chunks=int(plan.get("max_fetch_chunks") or 2),
             )
             # Relaxa somente se retornou ZERO itens e ainda há cota livre
             if len(chunk_entries) == 0 and plan.get("relaxed_extra_and") and get_trade2_quota_status("search").get("remaining", 0) >= 3:

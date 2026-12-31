@@ -254,7 +254,7 @@ def start_upgrade_search_job(params: Dict[str, Any], snapshot: Optional[dict] = 
                     min_sockets=min_sockets,
                     equipped_slots=eq_map,
                     required_mods=required_mods,
-                    max_candidates=10,
+                    max_candidates=26,
                     progress_cb=_progress,
                 )
 
