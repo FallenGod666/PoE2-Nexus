@@ -233,90 +233,42 @@ class TestWorkbenchSuite(unittest.TestCase):
         self.assertEqual(st_rmgrp, 200)
         self.assertEqual(len(snap_rmgrp["skills"]), orig_grp_count)
 
-        # W5b: Integrated Multi-Slot Build Optimizer (Exalted currency + strict max_level lock + per_slot_best + Boots MS)
-        st_a, aud = _http_json(self.port, "POST", "/api/optimizer/audit", {})
-        self.assertEqual(st_a, 200)
-        self.assertTrue(aud["ok"])
-        self.assertGreater(len((aud.get("audit") or {}).get("slots") or []), 0)
+        # W5b: Integrated Upgrade Finder (/api/upgrades/meta + 80 required mods + allocated jewels + anti-429 + 0-API open)
+        st_m, meta = _http_json(self.port, "GET", "/api/upgrades/meta")
+        self.assertEqual(st_m, 200)
+        self.assertTrue(meta["ok"])
+        self.assertEqual(meta.get("required_mod_count"), 80)
+        self.assertIn("quota", meta)
+        jewel_slots = [s for s in (meta.get("slots") or []) if s.get("is_jewel")]
+        self.assertEqual(len(jewel_slots), len(snap["jewels"]))
 
-        st_r, run_res = _http_json(
-            self.port,
-            "POST",
-            "/api/optimizer/run",
-            {
-                "budget_amount": 30,
-                "budget_currency": "exalted",
-                "max_level": 24,
-                "scope": "equipment",
-                "goal": "balanced",
-                "use_live_trade": False,
-            },
-        )
-        self.assertEqual(st_r, 200)
-        self.assertTrue(run_res["ok"])
-        jid = run_res["job_id"]
-        job_st = {}
-        for _ in range(40):
-            st_j, job_st = _http_json(self.port, "GET", f"/api/optimizer/job?id={jid}")
-            self.assertEqual(st_j, 200)
-            if job_st.get("status") in ("done", "error"):
-                break
-            time.sleep(0.1)
-        self.assertEqual(job_st.get("status"), "done")
-        res_obj = job_st.get("result") or {}
-        per_slot = res_obj.get("per_slot_best") or []
-        self.assertEqual(
-            [it["slot"] for it in per_slot],
-            ["Helmet", "Body Armour", "Gloves", "Boots", "Belt"],
-        )
-        for it in per_slot:
-            self.assertEqual(str(it.get("rarity") or "").upper(), "RARE")
-            self.assertLessEqual(int(it.get("req_level") or 0), 24)
-            self.assertIn("Ex", str(it.get("price_text") or ""))
-            if it.get("slot") == "Boots":
-                mods_txt = " ".join(str(m).lower() for m in (it.get("mods") or []))
-                self.assertIn("movement speed", mods_txt)
+        # Verify 0-API exact 1-item Trade2 URL builder (zero HTTP calls!)
+        from execution import upgrade_finder as uf
+        from execution import poe2_trade_price as tp
 
-        # Verify all 3 scopes: weapons (1H vs 2H), equipment, and jewellery (2 rings vs 3 rings)
-        from poe2_workbench import workbench_optimizer
-        self.assertEqual(workbench_optimizer.resolve_scope_slots("weapons", is_2h=True), ["Weapon 1"])
-        self.assertEqual(workbench_optimizer.resolve_scope_slots("weapons", is_2h=False), ["Weapon 1", "Weapon 2"])
-        self.assertEqual(
-            workbench_optimizer.resolve_scope_slots("equipment"),
-            ["Helmet", "Body Armour", "Gloves", "Boots", "Belt"],
-        )
-        self.assertEqual(
-            workbench_optimizer.resolve_scope_slots("jewellery", has_ring3=False),
-            ["Amulet", "Ring 1", "Ring 2"],
-        )
-        self.assertEqual(
-            workbench_optimizer.resolve_scope_slots("jewellery", has_ring3=True),
-            ["Amulet", "Ring 1", "Ring 2", "Ring 3"],
-        )
-        exact_url = workbench_optimizer._build_exact_item_q_url(
-            "Conquerors of Wraeclast",
-            {
-                "seller": "TestSeller#1234",
-                "base_type": "Topaz Ring",
-                "ilvl": 42,
-                "price_amount": 5,
-                "price_currency": "exalted",
-                "rarity": "RARE",
-                "name": "Storm Band",
-            },
-        )
+        sample_item = {
+            "listing_id": "test-lid-1",
+            "seller": "TestSeller#1234",
+            "base_type": "Topaz Ring",
+            "ilvl": 42,
+            "price_amount": 5,
+            "price_currency": "exalted",
+            "rarity": "RARE",
+            "name": "Storm Band",
+        }
+        exact_url = uf.resolve_direct_item_trade2_url("Conquerors of Wraeclast", dict(sample_item))
         self.assertIn("TestSeller%231234", exact_url)
         self.assertIn("Topaz%20Ring", exact_url)
         self.assertIn("exalted", exact_url)
 
-        # Verify backend anti-double-click deduplication on /api/optimizer/open-item
+        # Verify backend anti-double-click deduplication on /api/upgrades/open-item
         st_o1, o1 = _http_json(
-            self.port, "POST", "/api/optimizer/open-item",
-            {"live_item_key": "", "trade_url": exact_url, "slot": "Ring 1", "dry_run": True},
+            self.port, "POST", "/api/upgrades/open-item",
+            {"league": "Conquerors of Wraeclast", "item": sample_item, "dry_run": True},
         )
         st_o2, o2 = _http_json(
-            self.port, "POST", "/api/optimizer/open-item",
-            {"live_item_key": "", "trade_url": exact_url, "slot": "Ring 1", "dry_run": True},
+            self.port, "POST", "/api/upgrades/open-item",
+            {"league": "Conquerors of Wraeclast", "item": sample_item, "dry_run": True},
         )
         self.assertEqual(st_o1, 200)
         self.assertEqual(st_o2, 200)
@@ -325,11 +277,39 @@ class TestWorkbenchSuite(unittest.TestCase):
         self.assertFalse(o2.get("opened"))
         self.assertTrue(o2.get("deduped"))
 
+        # Verify Trade2 rate-limit governor isolates 'fetch' headers from 'search' rules
+        orig_search_rules = list(tp._ENDPOINT_RULES.get("search") or [])
+        orig_fetch_rules = list(tp._ENDPOINT_RULES.get("fetch") or [])
+        try:
+            tp._ENDPOINT_RULES["search"] = [(4, 10), (11, 60)]
+            tp._update_rate_limit_from_headers(
+                {"X-Rate-Limit-Ip": "16:12:60", "X-Rate-Limit-Ip-State": "1:12:0"},
+                endpoint="fetch",
+            )
+            self.assertEqual(tp._ENDPOINT_RULES["search"], [(4, 10), (11, 60)])
+            self.assertEqual(tp._ENDPOINT_RULES["fetch"], [(16, 12)])
+
+            # Verify preventive block when 'search' bucket is full (never clamps & fires into 429!)
+            saved_hits = list(tp._ENDPOINT_HITS["search"])
+            try:
+                now_t = time.time()
+                tp._ENDPOINT_HITS["search"].clear()
+                for _ in range(11):
+                    tp._ENDPOINT_HITS["search"].append(now_t)
+                with self.assertRaises(tp.Trade2RateLimitError):
+                    tp.wait_for_trade2_pacing(max_wait=1.0, endpoint="search")
+            finally:
+                tp._ENDPOINT_HITS["search"].clear()
+                tp._ENDPOINT_HITS["search"].extend(saved_hits)
+        finally:
+            tp._ENDPOINT_RULES["search"] = orig_search_rules
+            tp._ENDPOINT_RULES["fetch"] = orig_fetch_rules
+
         print(
             f"[WORKBENCH LIVE] {snap['character']['name']} (Lvl {int(snap['character']['level'])}) | "
             f"FullDPS={snap['stats']['full_dps']:.0f} | EHP={snap['stats']['total_ehp']:.0f} | "
             f"TreeNodes={len(graph['nodes'])} | NodePower={pw['evaluated']} | "
-            f"PerSlotRareUpgrades={len(per_slot)}"
+            f"UpgradeMods={meta['required_mod_count']} | AllocJewels={len(jewel_slots)}"
         )
 
     def test_w6_pob_code_decode_roundtrip(self) -> None:

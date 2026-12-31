@@ -21,15 +21,17 @@
     treePowerActive: false,
     treeCam: { x: 0, y: 0, scale: 0.045, centered: false },
     treeHoverId: null,
-    // Integrated Multi-Slot Build Optimizer state
-    optAudit: null,
-    optJobId: null,
-    optPollTimer: null,
-    optResult: null,
-    optViewMode: 'per_slot',
-    optCartIdx: 0,
-    optCurrency: 'exalted',
-    optDisplayedItems: [],
+    // Integrated Upgrade Finder state (PoB2 + Trade2 Anti-429)
+    upgMeta: null,
+    upgObjective: 'dps',
+    upgReqOpen: false,
+    upgReqSlots: [null, null, null, null],
+    upgPickerSlotIdx: -1,
+    upgJobId: null,
+    upgPollTimer: null,
+    upgResult: null,
+    upgSelectedIdx: 0,
+    upgQuotaTimer: null,
     gemCatalogLoaded: false,
   };
 
@@ -204,19 +206,18 @@
       state.treePowerMap = null;
       state.treePowerActive = false;
       state.treeCam.centered = false;
-      state.optAudit = null;
-      state.optResult = null;
+      state.upgResult = null;
+      state.upgSelectedIdx = 0;
       applySnapshot(snap);
-    if (snap.character) {
-      const lvl = Math.max(1, Math.min(100, Math.round(Number(snap.character.level) || 1)));
-      if ($('opt-max-level')) $('opt-max-level').value = String(lvl);
-      // Smart currency default on fresh build load: Exalted for leveling (< 65), Divine for endgame
-      const defCurr = lvl < 65 ? 'exalted' : 'divine';
-      state.optCurrency = defCurr;
-      if ($('opt-currency')) $('opt-currency').value = defCurr;
-      renderOptBudgetChips(defCurr, lvl < 65 ? 10 : 5);
-    }
-    if ($('build-select')) $('build-select').value = path;
+      if (snap.character) {
+        const lvl = Math.max(1, Math.min(100, Math.round(Number(snap.character.level) || 1)));
+        if ($('upg-max-level')) $('upg-max-level').value = String(lvl);
+        const defCurr = lvl < 65 ? 'exalted' : 'divine';
+        if ($('upg-currency')) $('upg-currency').value = defCurr;
+        if ($('upg-price')) $('upg-price').value = lvl < 65 ? '5' : '2';
+      }
+      loadUpgradesMeta(true);
+      if ($('build-select')) $('build-select').value = path;
       toast(`✅ Build '${snap.character?.name || 'Build'}' carregada!`, 'ok');
     } catch (err) {
       toast(`Erro ao carregar build: ${err.message}`, 'err');
@@ -254,8 +255,8 @@
     }
     if (state.activeTab === 'tree') {
       ensureTreeReady().then(() => drawTreeCanvas());
-    } else if (state.activeTab === 'optimizer') {
-      loadOptimizerAudit(false);
+    } else if (state.activeTab === 'upgrades') {
+      loadUpgradesMeta(false, true);
     }
   }
 
@@ -981,96 +982,190 @@
   }
 
   /* ------------------------------------------------------------------------
-     TAB 6: INTEGRATED MULTI-SLOT BUILD OPTIMIZER
+     TAB 6: INTEGRATED PROCURAR UPGRADES (POB2 + TRADE2 ANTI-429)
      ------------------------------------------------------------------------ */
-  async function loadOptimizerAudit(force = false) {
-    const grid = $('opt-audit-grid');
-    if (!state.snapshot) {
-      if (grid) grid.innerHTML = '<div class="empty-msg">Carregue uma build primeiro.</div>';
+  function renderQuotaPill(quota) {
+    const pill = $('upg-quota-pill');
+    if (!pill || !quota) return;
+    const cd = Math.ceil(Number(quota.cooldown_sec || 0));
+    const rem = Number(quota.remaining ?? 0);
+    const lim = Number(quota.limit || 11);
+    if (cd > 0) {
+      const mins = Math.floor(cd / 60);
+      const secs = cd % 60;
+      const fmt = mins > 0 ? `${mins}m ${secs}s` : `${secs}s`;
+      pill.textContent = `⏳ Cota GGG: aguarde ${fmt}`;
+      pill.className = 'pill pill-warn tabular';
+      if (!state.upgQuotaTimer) {
+        state.upgQuotaTimer = setInterval(() => {
+          if (state.activeTab === 'upgrades') loadUpgradesMeta(false, true);
+        }, 4000);
+      }
+    } else {
+      if (state.upgQuotaTimer) {
+        clearInterval(state.upgQuotaTimer);
+        state.upgQuotaTimer = null;
+      }
+      pill.textContent = `🟢 Cota GGG: ${rem}/${lim} livres`;
+      pill.className = rem <= 2 ? 'pill pill-warn tabular' : 'pill pill-ok tabular';
+    }
+  }
+
+  function showUpgradeBanner(msg, isErr = false) {
+    const el = $('upg-status-banner');
+    if (!el) return;
+    if (!msg) {
+      el.classList.add('hidden');
+      el.textContent = '';
       return;
     }
-    if (state.optAudit && !force) {
-      renderOptimizerAudit(state.optAudit);
-      return;
-    }
-    if (grid) grid.innerHTML = '<div class="empty-msg">🩺 Auditando slots e gargalos da build...</div>';
+    el.textContent = msg;
+    el.className = isErr ? 'upg-status-banner err' : 'upg-status-banner';
+  }
+
+  async function loadUpgradesMeta(forceSlots = false, quotaOnly = false) {
     try {
-      const res = await api('/api/optimizer/audit', { method: 'POST', body: {} });
-      state.optAudit = res.audit;
-      renderOptimizerAudit(res.audit);
+      const league = $('upg-league')?.value || '';
+      const qs = league ? `?league=${encodeURIComponent(league)}` : '';
+      const meta = await api(`/api/upgrades/meta${qs}`);
+      renderQuotaPill(meta.quota);
+      if (quotaOnly) return;
+      state.upgMeta = meta;
+
+      const prevSlot = $('upg-slot')?.value || '';
+      const selSlot = $('upg-slot');
+      if (selSlot && (forceSlots || !selSlot.options.length)) {
+        selSlot.innerHTML = (meta.slots || [])
+          .map((s) => `<option value="${esc(s.key)}">${esc(s.label)}</option>`)
+          .join('');
+        if (prevSlot && (meta.slots || []).some((s) => s.key === prevSlot)) {
+          selSlot.value = prevSlot;
+        } else if ((meta.slots || []).some((s) => s.key === 'Ring 1')) {
+          selSlot.value = 'Ring 1';
+        }
+      }
+
+      const selLeague = $('upg-league');
+      if (selLeague && !selLeague.options.length) {
+        selLeague.innerHTML = (meta.leagues || [])
+          .map((l) => `<option value="${esc(l)}">${esc(l)}</option>`)
+          .join('');
+        if (meta.league) selLeague.value = meta.league;
+      }
+
+      const fillSel = (id, opts) => {
+        const el = $(id);
+        if (!el || el.options.length) return;
+        el.innerHTML = (opts || []).map((o) => `<option value="${esc(o.value)}">${esc(o.label)}</option>`).join('');
+      };
+      fillSel('upg-armour-base', meta.armour_bases);
+      fillSel('upg-rarity', meta.rarity_modes);
+      fillSel('upg-corrupted', meta.corrupted_modes);
+
+      syncUpgradeSlotControls();
+      renderReqModSlots();
     } catch (err) {
-      if (grid) grid.innerHTML = `<div class="empty-msg">Erro na auditoria: ${esc(err.message)}</div>`;
+      if (!quotaOnly) toast(`Erro ao carregar filtros: ${err.message}`, 'err');
     }
   }
 
-  function renderOptimizerAudit(audit) {
-    const bnEl = $('opt-bottlenecks-bar');
-    const grid = $('opt-audit-grid');
-    if (!audit) return;
+  function syncUpgradeSlotControls() {
+    const meta = state.upgMeta;
+    if (!meta) return;
+    const slotKey = $('upg-slot')?.value || 'Ring 1';
+    const spec = (meta.slots || []).find((s) => s.key === slotKey) || {};
 
-    const bns = Array.isArray(audit.bottlenecks_pt) ? audit.bottlenecks_pt : [];
-    if (bnEl) {
-      bnEl.innerHTML = bns.length
-        ? bns.map((b) => `<span class="bn-pill">⚠️ ${esc(b)}</span>`).join('')
-        : '<span class="pill pill-ok">✅ Nenhum gargalo crítico detectado!</span>';
+    const armSel = $('upg-armour-base');
+    if (armSel) {
+      const canArm = Boolean(spec.is_armour || spec.detected_weapon_category === 'armour.shield');
+      armSel.disabled = !canArm;
+      if (!canArm) armSel.value = '';
     }
 
-    const slots = Array.isArray(audit.slots) ? [...audit.slots] : [];
-    slots.sort((a, b) => (Number(b.weakness_score) || 0) - (Number(a.weakness_score) || 0));
-    if (grid) {
-      grid.innerHTML = slots
-        .map((s) => {
-          const sc = Number(s.weakness_score) || 0;
-          const scCls = sc >= 70 ? 'score-hi' : (sc >= 40 ? 'score-md' : 'score-lo');
-          const thumb = iconUrl('item', { name: s.item_name, base: s.base_type, slot: s.slot });
-          const tags = (s.bottleneck_tags || []).slice(0, 3);
-          return `
-            <div class="audit-slot-card" data-select-slot="${esc(s.slot)}">
-              <div class="audit-slot-top">
-                <div class="audit-slot-left">
-                  <span class="item-thumb"><img src="${esc(thumb)}" alt="" loading="lazy" /></span>
-                  <div class="eq-left">
-                    <span class="eq-slot">${esc(s.slot)}</span>
-                    <span class="eq-name">${esc(s.item_name || s.base_type || 'Vazio')}</span>
-                  </div>
-                </div>
-                <span class="audit-score ${scCls} tabular">${sc}/100</span>
-              </div>
-              <div class="audit-tags">
-                ${tags.length ? tags.map((t) => `<span class="audit-tag">${esc(t)}</span>`).join('') : '<span class="audit-tag">Slot sólido</span>'}
-              </div>
-            </div>`;
-        })
-        .join('');
+    const wLbl = $('upg-weapon-lbl');
+    const wSel = $('upg-weapon-cat');
+    if (wSel) {
+      if (spec.is_jewel) {
+        if (wLbl) wLbl.textContent = 'TIPO DE JOIA';
+        wSel.disabled = false;
+        wSel.innerHTML = (meta.jewel_types || [])
+          .map((o) => `<option value="${esc(o.value)}">${esc(o.label)}</option>`)
+          .join('');
+      } else if (spec.is_weapon) {
+        if (wLbl) wLbl.textContent = 'TIPO DE ARMA / OFFHAND';
+        wSel.disabled = false;
+        wSel.innerHTML = (meta.weapon_categories || [])
+          .map((o) => `<option value="${esc(o.value)}">${esc(o.label)}</option>`)
+          .join('');
+      } else {
+        if (wLbl) wLbl.textContent = 'TIPO DE ARMA / OFFHAND';
+        wSel.disabled = true;
+        wSel.innerHTML = '<option value="">Auto (da build)</option>';
+      }
     }
   }
 
-  const OPT_PRESETS = {
-    exalted: [
-      [5, '5ex'], [10, '10ex'], [25, '25ex'], [50, '50ex'], [100, '100ex'],
-    ],
-    chaos: [
-      [10, '10c'], [25, '25c'], [50, '50c'], [100, '100c'], [250, '250c'],
-    ],
-    divine: [
-      [1, '1d'], [2, '2d'], [5, '5d'], [10, '10d'], [25, '25d'],
-    ],
-  };
-
-  function renderOptBudgetChips(currency, setBudgetValue = null) {
-    const curr = OPT_PRESETS[currency] ? currency : 'divine';
-    state.optCurrency = curr;
-    const wrap = $('opt-chips-wrap');
-    const inp = $('opt-budget');
-    if (setBudgetValue !== null && inp) {
-      inp.value = String(setBudgetValue);
-      inp.step = curr === 'divine' ? '0.5' : '1';
+  function renderReqModSlots() {
+    const box = $('upg-req-slots');
+    const toggleTxt = $('upg-req-toggle-txt');
+    const totalOpts = state.upgMeta?.required_mod_count || 80;
+    const activeCount = state.upgReqSlots.filter(Boolean).length;
+    if (toggleTxt) {
+      const arrow = state.upgReqOpen ? '▾' : '▸';
+      toggleTxt.textContent = `${arrow} ${state.upgReqOpen ? 'Recolher' : 'Atributos'} Obrigatórios (${activeCount}/4 ativos • ${totalOpts} opções)`;
     }
-    const curVal = Number(inp?.value || 0);
-    if (!wrap) return;
-    wrap.innerHTML = OPT_PRESETS[curr]
-      .map(([val, lbl]) => `<button type="button" class="opt-chip ${curVal === val ? 'active' : ''}" data-opt-budget="${val}">${lbl}</button>`)
+    if (!box) return;
+    box.classList.toggle('hidden', !state.upgReqOpen);
+    box.innerHTML = state.upgReqSlots
+      .map((item, idx) => {
+        const lbl = item ? `${item.label} ▾` : `+ Exigir Atributo ${idx + 1}`;
+        const minVal = item ? item.min : '';
+        return `
+          <div class="upg-req-slot">
+            <button type="button" class="upg-req-pick ${item ? 'has-val' : ''}" data-req-pick="${idx}" title="${esc(lbl)}">${esc(lbl)}</button>
+            <span class="upg-req-ge">≥</span>
+            <input type="number" min="1" class="input-ctrl tabular" data-req-min="${idx}" value="${esc(minVal)}" placeholder="mín" ${item ? '' : 'disabled'} />
+            <button type="button" class="btn btn-ghost btn-xs" data-req-clear="${idx}" title="Limpar filtro">✕</button>
+          </div>`;
+      })
       .join('');
+  }
+
+  function openReqModPicker(slotIdx) {
+    state.upgPickerSlotIdx = slotIdx;
+    const modal = $('req-mod-modal');
+    const search = $('req-mod-search');
+    if (search) search.value = '';
+    renderReqModModalGroups('');
+    if (modal) modal.classList.remove('hidden');
+    if (search) setTimeout(() => search.focus(), 30);
+  }
+
+  function renderReqModModalGroups(filterText) {
+    const body = $('req-mod-groups-body');
+    const groups = state.upgMeta?.required_mod_groups || [];
+    if (!body) return;
+    const q = (filterText || '').trim().toLowerCase();
+    const html = groups
+      .map((g, gi) => {
+        const mods = (g.mods || []).filter((m) => !q || m.label.toLowerCase().includes(q) || g.group.toLowerCase().includes(q));
+        if (!mods.length) return '';
+        return `
+          <div class="req-grp-block">
+            <div class="req-grp-title">${esc(g.group)}</div>
+            <div class="req-grp-grid">
+              ${mods
+                .map((m) => {
+                  const origIdx = g.mods.indexOf(m);
+                  return `<button type="button" class="req-mod-btn" data-pick-mod="${gi}:${origIdx}">${esc(m.label)}</button>`;
+                })
+                .join('')}
+            </div>
+          </div>`;
+      })
+      .filter(Boolean)
+      .join('');
+    body.innerHTML = html || '<div class="empty-msg">Nenhum atributo encontrado para esse filtro.</div>';
   }
 
   async function setCharacterLevel(newLevel) {
@@ -1079,178 +1174,220 @@
     try {
       const snap = await api('/api/character/level', { method: 'POST', body: { level: lvl } });
       state.treePowerMap = null;
-      state.optAudit = null;
       applySnapshot(snap);
-      if ($('opt-max-level')) $('opt-max-level').value = String(lvl);
+      if ($('upg-max-level')) $('upg-max-level').value = String(lvl);
       toast(`✅ Nível do personagem atualizado para ${lvl}!`, 'ok');
     } catch (err) {
       toast(`Erro ao alterar nível: ${err.message}`, 'err');
     }
   }
 
-  async function runBuildOptimizer() {
+  async function runUpgradeSearch() {
     if (!state.snapshot) {
       toast('Carregue uma build primeiro.', 'err');
       return;
     }
-    const budgetCurrency = $('opt-currency')?.value || state.optCurrency || 'exalted';
-    const budgetAmount = Math.max(0.5, Number($('opt-budget')?.value || 10));
-    const maxLevel = Math.max(1, Math.min(100, Number($('opt-max-level')?.value || state.snapshot.character?.level || 100)));
+    const respectLvl = Boolean($('upg-respect-lvl')?.checked);
+    const maxLevel = respectLvl
+      ? Math.max(1, Math.min(100, Number($('upg-max-level')?.value || state.snapshot.character?.level || 100)))
+      : null;
+
+    const reqMods = [];
+    state.upgReqSlots.forEach((r, idx) => {
+      if (!r) return;
+      const n = Number(r.min);
+      const safeMin = Number.isFinite(n) && n >= 1 ? n : 1;
+      r.min = safeMin;
+      const inp = document.querySelector(`[data-req-min="${idx}"]`);
+      if (inp && inp.value.trim() !== String(safeMin)) inp.value = String(safeMin);
+      reqMods.push({ id: r.id, label: r.label, min: safeMin });
+    });
+
     const payload = {
-      budget_amount: budgetAmount,
-      budget_currency: budgetCurrency,
+      slot_key: $('upg-slot')?.value || 'Ring 1',
+      league: $('upg-league')?.value || 'Conquerors of Wraeclast',
+      objective: state.upgObjective || 'dps',
+      currency: $('upg-currency')?.value || 'exalted',
+      max_price: Math.max(0.5, Number($('upg-price')?.value || 5)),
       max_level: maxLevel,
-      scope: $('opt-scope')?.value || 'equipment',
-      has_ring3: Boolean(state.snapshot?.character?.has_ring3),
-      goal: $('opt-goal')?.value || 'balanced',
-      min_ele_res: Number($('opt-ele-res')?.value || 0),
-      min_chaos_res: Number($('opt-chaos-res')?.value || 0),
-      keep_attributes: Boolean($('opt-keep-attr')?.checked),
-      keep_spirit: Boolean($('opt-keep-spirit')?.checked),
-      use_live_trade: Boolean($('opt-live-trade')?.checked),
+      instant_buyout: Boolean($('upg-instant-buyout')?.checked),
+      weapon_category: $('upg-weapon-cat')?.disabled ? '' : ($('upg-weapon-cat')?.value || ''),
+      armour_base_type: $('upg-armour-base')?.disabled ? '' : ($('upg-armour-base')?.value || ''),
+      rarity_mode: $('upg-rarity')?.value || 'all',
+      corrupted_mode: $('upg-corrupted')?.value || 'any',
+      min_ilvl: $('upg-min-ilvl')?.value ? Number($('upg-min-ilvl').value) : null,
+      min_sockets: $('upg-min-sockets')?.value ? Number($('upg-min-sockets').value) : null,
+      required_mods: reqMods,
     };
-    const btn = $('btn-opt-run');
-    const pbox = $('opt-progress-box');
-    if (btn) btn.disabled = true;
-    if (pbox) pbox.classList.remove('hidden');
-    if ($('opt-progress-stage')) {
-      $('opt-progress-stage').textContent = payload.use_live_trade
-        ? `Busca rápida Trade2 Live (≤ ${budgetAmount} ${budgetCurrency.toUpperCase()}, Lvl ≤ ${maxLevel})...`
-        : 'Calculando upgrades por slot...';
+
+    const btn = $('btn-upg-search');
+    const pbox = $('upg-progress-box');
+    showUpgradeBanner('');
+    if (btn) {
+      btn.disabled = true;
+      btn.textContent = '⏳ Buscando...';
     }
-    if ($('opt-progress-pct')) $('opt-progress-pct').textContent = '5%';
-    if ($('opt-progress-fill')) $('opt-progress-fill').style.width = '5%';
+    if (pbox) pbox.classList.remove('hidden');
+    if ($('upg-progress-stage')) $('upg-progress-stage').textContent = `Calculando pesos para ${payload.slot_key} no PoB2...`;
+    if ($('upg-progress-pct')) $('upg-progress-pct').textContent = '10%';
+    if ($('upg-progress-fill')) $('upg-progress-fill').style.width = '10%';
 
     try {
-      const res = await api('/api/optimizer/run', { method: 'POST', body: payload });
-      state.optJobId = res.job_id;
-      if (state.optPollTimer) clearInterval(state.optPollTimer);
-      state.optPollTimer = setInterval(pollOptimizerJob, 450);
+      const res = await api('/api/upgrades/search', { method: 'POST', body: payload });
+      state.upgJobId = res.job_id;
+      if (state.upgPollTimer) clearInterval(state.upgPollTimer);
+      state.upgPollTimer = setInterval(pollUpgradeSearchJob, 400);
     } catch (err) {
-      if (btn) btn.disabled = false;
+      if (btn) {
+        btn.disabled = false;
+        btn.textContent = '⚡ Buscar Melhor Upgrade';
+      }
       if (pbox) pbox.classList.add('hidden');
-      toast(`Erro ao iniciar otimizador: ${err.message}`, 'err');
+      showUpgradeBanner(err.message, true);
+      toast(`Erro ao buscar: ${err.message}`, 'err');
     }
   }
 
-  async function pollOptimizerJob() {
-    if (!state.optJobId) return;
+  async function pollUpgradeSearchJob() {
+    if (!state.upgJobId) return;
     try {
-      const st = await api(`/api/optimizer/job?id=${encodeURIComponent(state.optJobId)}`);
+      const st = await api(`/api/upgrades/job?id=${encodeURIComponent(state.upgJobId)}`);
+      if (st.quota) renderQuotaPill(st.quota);
       const pct = Math.max(0, Math.min(100, Number(st.progress_pct) || 0));
-      if ($('opt-progress-pct')) $('opt-progress-pct').textContent = `${pct}%`;
-      if ($('opt-progress-fill')) $('opt-progress-fill').style.width = `${pct}%`;
-      if ($('opt-progress-stage') && st.stage_text) $('opt-progress-stage').textContent = st.stage_text;
-
-      // PROGRESSIVE STREAMING: render discovered slots live while remaining slots finish!
-      const partial = Array.isArray(st.partial_per_slot) ? st.partial_per_slot : [];
-      if (st.status === 'running' && partial.length > 0) {
-        state.optDisplayedItems = partial;
-        const body = $('opt-results-body');
-        if (body) {
-          body.innerHTML = `
-            <div class="cart-summary-bar">
-              <div class="cart-kpis tabular">
-                <div class="cart-kpi"><span>Encontrados (ao vivo)</span><strong>${partial.length}</strong></div>
-              </div>
-              <span class="pill pill-warn">⚡ Carregando demais slots em tempo real...</span>
-            </div>
-            <div class="cart-items-grid">
-              ${partial.map((it, idx) => renderOptItemCard(it, idx)).join('')}
-            </div>`;
-        }
-      }
+      if ($('upg-progress-pct')) $('upg-progress-pct').textContent = `${pct}%`;
+      if ($('upg-progress-fill')) $('upg-progress-fill').style.width = `${pct}%`;
+      if ($('upg-progress-stage') && st.stage) $('upg-progress-stage').textContent = st.stage;
 
       if (st.status === 'done' || st.status === 'error') {
-        clearInterval(state.optPollTimer);
-        state.optPollTimer = null;
-        if ($('btn-opt-run')) $('btn-opt-run').disabled = false;
-        if ($('opt-progress-box')) $('opt-progress-box').classList.add('hidden');
+        clearInterval(state.upgPollTimer);
+        state.upgPollTimer = null;
+        const btn = $('btn-upg-search');
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = '⚡ Buscar Melhor Upgrade';
+        }
+        $('upg-progress-box')?.classList.add('hidden');
+
         if (st.status === 'error') {
-          toast(`Otimizador falhou: ${st.error || 'erro desconhecido'}`, 'err');
+          showUpgradeBanner(`⏳ ${st.error || 'Falha na busca.'}`, true);
+          toast(st.error || 'Falha na busca.', 'err');
           return;
         }
-        state.optResult = st.result || null;
-        state.optViewMode = 'per_slot';
-        state.optCartIdx = 0;
-        if (state.optResult && state.optResult.audit) {
-          state.optAudit = state.optResult.audit;
-          renderOptimizerAudit(state.optAudit);
+
+        state.upgResult = st.result || null;
+        state.upgSelectedIdx = 0;
+        const openSearchBtn = $('btn-upg-open-search');
+        if (openSearchBtn) openSearchBtn.disabled = !(state.upgResult && state.upgResult.trade_url);
+        if (state.upgResult && state.upgResult.partial_rate_limit) {
+          showUpgradeBanner(`⚠️ Cota parcial atingida — aguarde ${state.upgResult.partial_rate_limit} antes de nova busca.`, false);
         }
-        renderOptimizerResults();
-        toast('✅ Busca otimizada por slot concluída!', 'ok');
+        renderUpgradeResults();
+        toast(`✅ ${state.upgResult?.evaluated_count || 0} itens avaliados no PoB2!`, 'ok');
       }
     } catch (err) {
-      clearInterval(state.optPollTimer);
-      state.optPollTimer = null;
-      if ($('btn-opt-run')) $('btn-opt-run').disabled = false;
-      toast(`Erro acompanhando otimizador: ${err.message}`, 'err');
+      clearInterval(state.upgPollTimer);
+      state.upgPollTimer = null;
+      const btn = $('btn-upg-search');
+      if (btn) {
+        btn.disabled = false;
+        btn.textContent = '⚡ Buscar Melhor Upgrade';
+      }
+      $('upg-progress-box')?.classList.add('hidden');
+      toast(`Erro acompanhando busca: ${err.message}`, 'err');
     }
   }
 
-  function renderOptItemCard(it, idx) {
-    const thumb = iconUrl('item', { name: it.item_name, base: it.base_type, rarity: it.rarity, slot: it.slot });
-    const dCls = (it.dps_delta_pct || 0) >= 0 ? 'delta-pos' : 'delta-neg';
-    const eCls = (it.ehp_delta_pct || 0) >= 0 ? 'delta-pos' : 'delta-neg';
-    const bvc = it.buy_vs_craft;
-    const bvcHtml = bvc
-      ? `<div class="bvc-banner ${bvc.verdict === 'CRAFTAR' ? 'craft' : 'buy'}"><strong>${esc(bvc.verdict)}</strong> • ${esc(bvc.reason_pt || '')}</div>`
-      : '';
-    const modsHtml = (it.mods || []).length
-      ? `<div class="cart-mods">${it.mods.map((m) => `<div>${esc(m)}</div>`).join('')}</div>`
-      : '';
-    const reqLvlBadge = it.req_level ? `<span class="req-lvl-pill">Lvl ${fmtInt(it.req_level)}</span>` : '';
-    return `
-      <div class="cart-item-card">
-        <div class="cart-item-head">
-          <div class="eq-row-main">
-            <span class="item-thumb"><img src="${esc(thumb)}" alt="" loading="lazy" /></span>
-            <div class="eq-left">
-              <span class="eq-slot">${esc(it.slot)}${reqLvlBadge}</span>
-              <span class="eq-name rarity-text-${esc(it.rarity || 'RARE')}">${esc(it.item_name)}</span>
-              <span class="muted-sm">${esc(it.base_type)}${it.seller ? ` • ${esc(it.seller)}` : ''}</span>
-            </div>
-          </div>
-          <span class="cart-item-price tabular">${esc(it.price_text || `${fmtDec(it.price_div, 2)} Div`)}</span>
-        </div>
-        <div class="btn-row tabular">
-          <span class="${dCls}">DPS ${it.dps_delta_pct >= 0 ? '+' : ''}${fmtDec(it.dps_delta_pct, 1)}%</span>
-          <span class="${eCls}">EHP ${it.ehp_delta_pct >= 0 ? '+' : ''}${fmtDec(it.ehp_delta_pct, 1)}%</span>
-        </div>
-        ${modsHtml}
-        ${bvcHtml}
-        <div class="btn-row">
-          <button type="button" class="btn btn-indigo btn-xs" data-opt-open-item="${idx}">🌐 Abrir Item no Trade2</button>
-          ${it.whisper ? `<button type="button" class="btn btn-ghost btn-xs" data-opt-copy-whisper="${idx}">📋 Copiar Whisper</button>` : ''}
-        </div>
-      </div>`;
-  }
+  function renderUpgradeResults() {
+    const res = state.upgResult;
+    const listEl = $('upg-results-list');
+    const metaEl = $('upg-list-meta');
+    if (!res || !listEl) return;
 
-  function renderOptimizerResults() {
-    const res = state.optResult;
-    const body = $('opt-results-body');
-    if (!res || !body) return;
-
-    const perSlot = Array.isArray(res.per_slot_best) ? res.per_slot_best : [];
-    const p = res.params || {};
-    if (!perSlot.length) {
-      state.optDisplayedItems = [];
-      body.innerHTML = `<div class="empty-msg">Nenhum item raro melhor encontrado até <strong>${esc(p.budget_amount || '')} ${esc((p.budget_currency || '').toUpperCase())}</strong> e <strong>Nível ≤ ${fmtInt(p.max_level || 100)}</strong>. Tente ajustar o orçamento ou trocar a moeda.</div>`;
+    const items = Array.isArray(res.upgrades) ? res.upgrades : [];
+    if (metaEl) {
+      metaEl.textContent = `${items.length} avaliados (${fmtInt(res.total_matched || 0)} no Trade2) • ${res.elapsed_ms || 0}ms`;
+    }
+    if (!items.length) {
+      listEl.innerHTML = '<div class="empty-msg">Nenhum item encontrado com esses filtros. Tente aumentar o orçamento ou relaxar algum atributo obrigatório.</div>';
+      if ($('upg-detail-body')) {
+        $('upg-detail-body').innerHTML = '<div class="empty-msg">Nenhum item selecionado.</div>';
+      }
       return;
     }
 
-    state.optDisplayedItems = perSlot;
+    listEl.innerHTML = items
+      .map((it, idx) => {
+        const dCls = (it.dps_pct || 0) >= 0 ? 'delta-pos' : 'delta-neg';
+        const eCls = (it.ehp_pct || 0) >= 0 ? 'delta-pos' : 'delta-neg';
+        const thumb = iconUrl('item', { name: it.name, base: it.base_type, rarity: it.rarity, slot: res.slot_key });
+        return `
+          <div class="upg-row ${idx === state.upgSelectedIdx ? 'selected' : ''}" data-upg-select="${idx}">
+            <div class="upg-row-left">
+              <span class="upg-rank-badge tabular">#${it.rank || (idx + 1)}</span>
+              <span class="item-thumb"><img src="${esc(thumb)}" alt="" loading="lazy" /></span>
+              <div class="eq-left">
+                <span class="eq-name rarity-text-${esc(it.rarity || 'RARE')}">${esc(it.display_name || it.name)}</span>
+                <span class="muted-sm">${esc(it.seller || '—')}${it.age ? ` • ${esc(it.age)}` : ''}${it.req_level ? ` • Lvl ${it.req_level}` : ''}</span>
+              </div>
+            </div>
+            <div class="upg-row-right tabular">
+              <span class="cart-item-price">${esc(it.price_display || '—')}</span>
+              <span class="muted-sm">
+                <span class="${dCls}">DPS ${it.dps_pct >= 0 ? '+' : ''}${fmtDec(it.dps_pct, 1)}%</span>
+                • <span class="${eCls}">EHP ${it.ehp_pct >= 0 ? '+' : ''}${fmtDec(it.ehp_pct, 1)}%</span>
+              </span>
+            </div>
+          </div>`;
+      })
+      .join('');
+
+    renderUpgradeDetail(state.upgSelectedIdx);
+  }
+
+  function renderUpgradeDetail(idx) {
+    const res = state.upgResult;
+    const body = $('upg-detail-body');
+    if (!res || !body) return;
+    const items = res.upgrades || [];
+    const it = items[idx];
+    if (!it) return;
+
+    const dCls = (it.dps_pct || 0) >= 0 ? 'delta-pos' : 'delta-neg';
+    const eCls = (it.ehp_pct || 0) >= 0 ? 'delta-pos' : 'delta-neg';
+    const rawLines = Array.isArray(it.tooltip_lines) ? it.tooltip_lines : [];
+    const ttHtml = rawLines
+      .map((ln) => {
+        const clean = String(ln || '').replace(/\^x[0-9A-Fa-f]{6}|\^\d/g, '');
+        const trimmed = clean.trim();
+        let cls = 'upg-tt-info';
+        if (trimmed.startsWith('+')) cls = 'upg-tt-pos';
+        else if (trimmed.startsWith('-')) cls = 'upg-tt-neg';
+        return `<div class="${cls}">${esc(clean)}</div>`;
+      })
+      .join('');
+
     body.innerHTML = `
-      <div class="cart-summary-bar">
-        <div class="cart-kpis tabular">
-          <div class="cart-kpi"><span>Slots Otimizados</span><strong>${perSlot.length}</strong></div>
-          <div class="cart-kpi"><span>Teto por Busca</span><strong>${esc(p.budget_amount || '')} ${esc((p.budget_currency || '').toUpperCase())}</strong></div>
-          <div class="cart-kpi"><span>Trava de Nível</span><strong>Lvl ≤ ${fmtInt(p.max_level || 100)}</strong></div>
+      <div class="upg-detail-head">
+        <div class="upg-detail-title rarity-text-${esc(it.rarity || 'RARE')}">#${it.rank || (idx + 1)} ${esc(it.display_name || it.name)}</div>
+        <div class="upg-detail-meta tabular">
+          Preço: <strong>${esc(it.price_display || '—')}</strong> •
+          EHP: <span class="${eCls}">${it.ehp_pct >= 0 ? '+' : ''}${fmtDec(it.ehp_pct, 1)}%</span> •
+          DPS: <span class="${dCls}">${it.dps_pct >= 0 ? '+' : ''}${fmtDec(it.dps_pct, 1)}%</span> •
+          Vendedor: ${esc(it.seller || '—')}${it.ilvl ? ` • iLvl ${it.ilvl}` : ''}
         </div>
-        <span class="pill pill-ok">✨ Somente Itens Raros • 1 melhor por slot</span>
       </div>
-      <div class="cart-items-grid">
-        ${perSlot.map((it, idx) => renderOptItemCard(it, idx)).join('')}
+
+      <div class="upg-pob-box">${ttHtml || '<div class="muted-sm">Sem detalhes adicionais do PoB2.</div>'}</div>
+
+      <div class="upg-detail-actions">
+        <button type="button" class="btn btn-emerald full-w" id="btn-upg-open-direct" data-upg-open-item="${idx}">
+          🛒 Abrir Este Item no Trade2 (Ir para Hideout)
+        </button>
+        <div class="upg-detail-actions-sub">
+          <button type="button" class="btn btn-indigo btn-sm" data-upg-equip-item="${idx}">✅ Equipar na Build</button>
+          <button type="button" class="btn btn-ghost btn-sm" data-upg-copy-whisper="${idx}">📋 Copiar Whisper</button>
+          <button type="button" class="btn btn-ghost btn-sm" data-upg-copy-pob="${idx}">📄 Copiar Item (PoB2)</button>
+        </div>
       </div>`;
   }
 
@@ -1269,8 +1406,8 @@
     });
     if (tabName === 'tree') {
       ensureTreeReady().then(() => drawTreeCanvas());
-    } else if (tabName === 'optimizer') {
-      loadOptimizerAudit(false);
+    } else if (tabName === 'upgrades') {
+      loadUpgradesMeta(false);
     }
   }
 
@@ -1293,7 +1430,6 @@
       try {
         const snap = await api('/api/skills/main', { method: 'POST', body: { group_index: Number(e.target.value) } });
         state.treePowerMap = null;
-        state.optAudit = null;
         applySnapshot(snap);
       } catch (err) { toast(err.message, 'err'); }
     });
@@ -1398,7 +1534,6 @@
         try {
           const snap = await api('/api/skills/gem/add', { method: 'POST', body: { group_index: gIdx, gem_name: gName } });
           state.treePowerMap = null;
-          state.optAudit = null;
           applySnapshot(snap);
           toast(`💎 Gema '${gName}' adicionada!`, 'ok');
         } catch (err) { toast(err.message, 'err'); }
@@ -1411,7 +1546,6 @@
         try {
           const snap = await api('/api/skills/gem/remove', { method: 'POST', body: { group_index: gIdx, gem_index: mIdx } });
           state.treePowerMap = null;
-          state.optAudit = null;
           applySnapshot(snap);
           toast('Gema removida.', 'info');
         } catch (err) { toast(err.message, 'err'); }
@@ -1424,7 +1558,6 @@
         try {
           const snap = await api('/api/skills/group/remove', { method: 'POST', body: { group_index: gIdx } });
           state.treePowerMap = null;
-          state.optAudit = null;
           applySnapshot(snap);
           toast('Skill Group removida.', 'info');
         } catch (err) { toast(err.message, 'err'); }
@@ -1436,7 +1569,6 @@
         try {
           const snap = await api('/api/skills/main', { method: 'POST', body: { group_index: Number(star.dataset.setMain) } });
           state.treePowerMap = null;
-          state.optAudit = null;
           applySnapshot(snap);
         } catch (err) { toast(err.message, 'err'); }
         return;
@@ -1453,7 +1585,6 @@
       try {
         const snap = await api('/api/skills/group/add', { method: 'POST', body: { label: '' } });
         state.treePowerMap = null;
-        state.optAudit = null;
         applySnapshot(snap);
         toast('✅ Nova Skill Group criada! Adicione suas gemas abaixo.', 'ok');
       } catch (err) { toast(err.message, 'err'); }
@@ -1473,14 +1604,12 @@
         try {
           const snap = await api('/api/skills/group', { method: 'POST', body: { group_index: Number(t.dataset.grpEn), enabled: t.checked } });
           state.treePowerMap = null;
-        state.optAudit = null;
           applySnapshot(snap);
         } catch (err) { toast(err.message, 'err'); }
       } else if (t.dataset.grpFdps) {
         try {
           const snap = await api('/api/skills/group', { method: 'POST', body: { group_index: Number(t.dataset.grpFdps), include_full_dps: t.checked } });
           state.treePowerMap = null;
-        state.optAudit = null;
           applySnapshot(snap);
         } catch (err) { toast(err.message, 'err'); }
       } else if (t.dataset.gemReplace) {
@@ -1494,7 +1623,6 @@
             body: { group_index: gIdx, gem_index: mIdx, gem_name: newName },
           });
           state.treePowerMap = null;
-          state.optAudit = null;
           applySnapshot(snap);
           toast(`💎 Gema trocada para '${newName}'!`, 'ok');
         } catch (err) {
@@ -1511,28 +1639,24 @@
         try {
           const snap = await api('/api/skills/gem', { method: 'POST', body });
           state.treePowerMap = null;
-        state.optAudit = null;
           applySnapshot(snap);
         } catch (err) { toast(err.message, 'err'); }
       } else if (t.dataset.cfgBool) {
         try {
           const snap = await api('/api/config/set', { method: 'POST', body: { key: t.dataset.cfgBool, value: t.checked } });
           state.treePowerMap = null;
-        state.optAudit = null;
           applySnapshot(snap);
         } catch (err) { toast(err.message, 'err'); }
       } else if (t.dataset.cfgNum) {
         try {
           const snap = await api('/api/config/set', { method: 'POST', body: { key: t.dataset.cfgNum, value: Number(t.value) } });
           state.treePowerMap = null;
-        state.optAudit = null;
           applySnapshot(snap);
         } catch (err) { toast(err.message, 'err'); }
       } else if (t.dataset.cfgStr) {
         try {
           const snap = await api('/api/config/set', { method: 'POST', body: { key: t.dataset.cfgStr, value: t.value } });
           state.treePowerMap = null;
-        state.optAudit = null;
           applySnapshot(snap);
         } catch (err) { toast(err.message, 'err'); }
       }
@@ -1545,7 +1669,6 @@
           body: { key: 'customMods', value: $('config-custom-mods').value },
         });
         state.treePowerMap = null;
-        state.optAudit = null;
         applySnapshot(snap);
         toast('✅ Custom Modifiers aplicados!', 'ok');
       } catch (err) { toast(err.message, 'err'); }
@@ -1575,7 +1698,6 @@
       try {
         const snap = await api('/api/items/equip', { method: 'POST', body: { slot, raw_text: raw } });
         state.treePowerMap = null;
-        state.optAudit = null;
         if (snap.equipped_slot) state.selectedSlot = snap.equipped_slot;
         applySnapshot(snap);
         toast(`✅ Item equipado em ${state.selectedSlot}! Clique em Salvar XML para gravar.`, 'ok');
@@ -1593,7 +1715,6 @@
       try {
         const snap = await api('/api/items/unequip', { method: 'POST', body: { slot } });
         state.treePowerMap = null;
-        state.optAudit = null;
         applySnapshot(snap);
         toast(`Slot ${slot} desequipado.`, 'info');
       } catch (err) { toast(err.message, 'err'); }
@@ -1612,43 +1733,139 @@
       setCharacterLevel(e.target.value);
     });
 
-    $('btn-opt-audit')?.addEventListener('click', () => loadOptimizerAudit(true));
-    $('btn-opt-run')?.addEventListener('click', runBuildOptimizer);
-    $('btn-opt-trade-slot')?.addEventListener('click', () => openTradeSlot(state.selectedSlot || 'Ring 1'));
-
-    renderOptBudgetChips($('opt-currency')?.value || 'divine', null);
-    $('opt-currency')?.addEventListener('change', (e) => {
-      const curr = e.target.value;
-      const defaultByCurr = { exalted: 15, chaos: 25, divine: 5 };
-      renderOptBudgetChips(curr, defaultByCurr[curr] || 10);
+    // Integrated Upgrade Finder Controls
+    $('upg-slot')?.addEventListener('change', syncUpgradeSlotControls);
+    $('btn-upg-search')?.addEventListener('click', runUpgradeSearch);
+    $('btn-upg-open-search')?.addEventListener('click', async () => {
+      const url = state.upgResult?.trade_url;
+      if (!url) return;
+      const btn = $('btn-upg-open-search');
+      if (btn.disabled) return;
+      btn.disabled = true;
+      try {
+        await api('/api/upgrades/open-search', { method: 'POST', body: { url } });
+        toast('🌐 Busca completa aberta no navegador!', 'ok');
+      } catch (err) {
+        toast(err.message, 'err');
+      } finally {
+        setTimeout(() => { btn.disabled = false; }, 1600);
+      }
     });
-    $('opt-chips-wrap')?.addEventListener('click', (e) => {
-      const chip = e.target.closest('[data-opt-budget]');
-      if (!chip) return;
-      if ($('opt-budget')) $('opt-budget').value = chip.dataset.optBudget;
-      $('opt-chips-wrap').querySelectorAll('.opt-chip').forEach((c) => c.classList.toggle('active', c === chip));
+
+    $('upg-objective-group')?.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-upg-obj]');
+      if (!b) return;
+      state.upgObjective = b.dataset.upgObj;
+      $('upg-objective-group').querySelectorAll('.upg-prio-btn').forEach((el) => el.classList.toggle('active', el === b));
+    });
+
+    $('btn-upg-req-toggle')?.addEventListener('click', () => {
+      state.upgReqOpen = !state.upgReqOpen;
+      renderReqModSlots();
+    });
+    $('btn-upg-req-clear')?.addEventListener('click', () => {
+      state.upgReqSlots = [null, null, null, null];
+      renderReqModSlots();
+    });
+    $('btn-req-mod-close')?.addEventListener('click', () => $('req-mod-modal')?.classList.add('hidden'));
+    $('req-mod-search')?.addEventListener('input', (e) => renderReqModModalGroups(e.target.value));
+
+    function enforceReqMinValue(minInp) {
+      if (!minInp) return;
+      const idx = Number(minInp.dataset.reqMin);
+      const slot = state.upgReqSlots[idx];
+      if (!slot) {
+        minInp.value = '';
+        return;
+      }
+      const raw = String(minInp.value || '').trim();
+      const parsed = Number(raw);
+      if (!raw || !Number.isFinite(parsed) || parsed < 1) {
+        slot.min = 1;
+        minInp.value = '1';
+      } else {
+        slot.min = parsed;
+      }
+    }
+
+    document.addEventListener('input', (e) => {
+      const minInp = e.target.closest('[data-req-min]');
+      if (minInp) {
+        const idx = Number(minInp.dataset.reqMin);
+        const slot = state.upgReqSlots[idx];
+        if (slot) {
+          const raw = String(minInp.value || '').trim();
+          const parsed = Number(raw);
+          slot.min = (raw && Number.isFinite(parsed) && parsed >= 1) ? parsed : 1;
+        }
+      }
+    });
+
+    document.addEventListener('focusout', (e) => {
+      const minInp = e.target.closest('[data-req-min]');
+      if (minInp) enforceReqMinValue(minInp);
+    });
+
+    document.addEventListener('change', (e) => {
+      const minInp = e.target.closest('[data-req-min]');
+      if (minInp) enforceReqMinValue(minInp);
     });
 
     document.addEventListener('click', async (e) => {
-      const openBtn = e.target.closest('[data-opt-open-item]');
-      if (openBtn && state.optDisplayedItems) {
+      const reqPick = e.target.closest('[data-req-pick]');
+      if (reqPick) {
+        openReqModPicker(Number(reqPick.dataset.reqPick));
+        return;
+      }
+      const reqClr = e.target.closest('[data-req-clear]');
+      if (reqClr) {
+        state.upgReqSlots[Number(reqClr.dataset.reqClear)] = null;
+        renderReqModSlots();
+        return;
+      }
+      const pickMod = e.target.closest('[data-pick-mod]');
+      if (pickMod && state.upgPickerSlotIdx >= 0) {
+        const [gi, mi] = pickMod.dataset.pickMod.split(':').map(Number);
+        const mod = state.upgMeta?.required_mod_groups?.[gi]?.mods?.[mi];
+        if (mod) {
+          state.upgReqSlots[state.upgPickerSlotIdx] = {
+            id: mod.id,
+            label: mod.label,
+            min: mod.default_min,
+          };
+          state.upgReqOpen = true;
+          renderReqModSlots();
+        }
+        $('req-mod-modal')?.classList.add('hidden');
+        return;
+      }
+
+      const rowSel = e.target.closest('[data-upg-select]');
+      if (rowSel && state.upgResult) {
+        state.upgSelectedIdx = Number(rowSel.dataset.upgSelect);
+        renderUpgradeResults();
+        return;
+      }
+
+      const openBtn = e.target.closest('[data-upg-open-item]');
+      if (openBtn && state.upgResult) {
         if (openBtn.disabled) return;
-        const it = state.optDisplayedItems[Number(openBtn.dataset.optOpenItem)];
+        const it = (state.upgResult.upgrades || [])[Number(openBtn.dataset.upgOpenItem)];
         if (it) {
           const origHtml = openBtn.innerHTML;
           openBtn.disabled = true;
           openBtn.textContent = '⏳ Abrindo Trade2...';
           try {
-            const res = await api('/api/optimizer/open-item', {
+            const res = await api('/api/upgrades/open-item', {
               method: 'POST',
-              body: { live_item_key: it.live_item_key || '', trade_url: it.trade_url || '', slot: it.slot || '' },
+              body: {
+                league: state.upgResult.league || $('upg-league')?.value || 'Conquerors of Wraeclast',
+                item: it,
+                fallback_url: state.upgResult.trade_url || '',
+              },
             });
-            if (res.deduped) {
-              openBtn.textContent = '✅ Já aberto';
-            } else {
-              openBtn.textContent = '✅ Aba aberta';
-              toast(`🌐 Item exato (${it.item_name}) aberto no navegador!`, 'ok');
-            }
+            openBtn.textContent = res.deduped ? '✅ Já aberto' : '✅ Aberto no navegador';
+            if (!res.deduped) toast(`🌐 ${it.display_name || it.name} aberto no Trade2 (0 API calls)!`, 'ok');
           } catch (err) {
             toast(err.message, 'err');
           } finally {
@@ -1660,13 +1877,49 @@
         }
         return;
       }
-      const copyBtn = e.target.closest('[data-opt-copy-whisper]');
-      if (copyBtn && state.optDisplayedItems) {
-        const it = state.optDisplayedItems[Number(copyBtn.dataset.optCopyWhisper)];
+
+      const equipBtn = e.target.closest('[data-upg-equip-item]');
+      if (equipBtn && state.upgResult) {
+        const it = (state.upgResult.upgrades || [])[Number(equipBtn.dataset.upgEquipItem)];
+        if (it && it.item_text) {
+          const slotMeta = (state.upgMeta?.slots || []).find((s) => s.key === state.upgResult.slot_key);
+          const targetSlot = slotMeta?.pob_slot || state.upgResult.slot_key || '';
+          try {
+            const snap = await api('/api/items/equip', {
+              method: 'POST',
+              body: { slot: targetSlot, raw_text: it.item_text },
+            });
+            state.treePowerMap = null;
+            applySnapshot(snap);
+            toast(`✅ ${it.display_name || it.name} equipado em ${targetSlot}! Clique em Salvar XML para gravar.`, 'ok');
+          } catch (err) {
+            toast(err.message, 'err');
+          }
+        }
+        return;
+      }
+
+      const copyW = e.target.closest('[data-upg-copy-whisper]');
+      if (copyW && state.upgResult) {
+        const it = (state.upgResult.upgrades || [])[Number(copyW.dataset.upgCopyWhisper)];
         if (it && it.whisper && navigator.clipboard) {
           navigator.clipboard.writeText(it.whisper).then(
             () => toast('📋 Whisper copiado!', 'ok'),
             () => toast('Não foi possível copiar o whisper.', 'err'),
+          );
+        } else {
+          toast('Este item está em Compra Instantânea (use Ir para Hideout).', 'info');
+        }
+        return;
+      }
+
+      const copyP = e.target.closest('[data-upg-copy-pob]');
+      if (copyP && state.upgResult) {
+        const it = (state.upgResult.upgrades || [])[Number(copyP.dataset.upgCopyPob)];
+        if (it && it.item_text && navigator.clipboard) {
+          navigator.clipboard.writeText(it.item_text).then(
+            () => toast('📄 Texto do item copiado (compatível com PoB2)!', 'ok'),
+            () => toast('Não foi possível copiar o item.', 'err'),
           );
         }
       }
@@ -1811,7 +2064,6 @@
         try {
           const snap = await api('/api/tree/toggle', { method: 'POST', body: { node_id: node.id } });
           state.treePowerMap = null;
-          state.optAudit = null;
           applySnapshot(snap);
           toast(`${snap.tree_action === 'allocated' ? '✨ Nó alocado' : '↩️ Nó removido'}: ${node.name || `#${node.id}`}`, 'ok');
         } catch (err) {
@@ -1838,7 +2090,6 @@
         await loadBuildsList(false);
         if (snap.saved_path && $('build-select')) $('build-select').value = snap.saved_path;
         state.treePowerMap = null;
-        state.optAudit = null;
         applySnapshot(snap);
         toast('✅ Build importada e carregada com sucesso!', 'ok');
       } catch (err) { toast(err.message, 'err'); }
@@ -1855,8 +2106,21 @@
 
   async function boot() {
     wireEvents();
+    const qsTab = new URLSearchParams(window.location.search).get('tab');
+    if (qsTab && ['home', 'tree', 'items', 'skills', 'config', 'upgrades'].includes(qsTab)) {
+      switchTab(qsTab);
+    }
+    window.addEventListener('message', (ev) => {
+      const msg = ev.data;
+      if (msg && msg.type === 'nexus-workbench-tab' && msg.tab) {
+        if (['home', 'tree', 'items', 'skills', 'config', 'upgrades'].includes(msg.tab)) {
+          switchTab(msg.tab);
+        }
+      }
+    });
     const ready = await checkEngineStatus();
     await loadBuildsList(ready);
+    await loadUpgradesMeta(true);
   }
 
   document.addEventListener('DOMContentLoaded', boot);

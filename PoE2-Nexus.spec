@@ -82,7 +82,7 @@ a = Analysis(
         'poe2_workbench.engine_manager',
         'poe2_workbench.icon_resolver',
         'poe2_workbench.workbench_engine',
-        'poe2_workbench.workbench_optimizer',
+        'poe2_workbench.upgrade_bridge',
         'nexus_shell_bridge',
         'poe2_nexus_shell',
         'poe2_nexus_shell.server',

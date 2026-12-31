@@ -25,7 +25,7 @@ except ImportError:
     )
 
 TRADE2_BASE = "https://www.pathofexile.com/api/trade2"
-USER_AGENT = "OAuth poe2-bot/2.2.1 (contact: https://github.com/FallenGod666/PoE2-Nexus)"
+USER_AGENT = "OAuth poe2-bot/2.2.1 (contact: https://github.com/FallenGod666/PoE2-Bot)"
 STATS_CACHE_FILE = "trade2_stats_cache.json"
 STATS_CACHE_TTL_SECONDS = 86400  # 24 horas
 ITEMS_CACHE_FILE = "trade2_items_cache.json"
@@ -320,7 +320,7 @@ _ENDPOINT_HITS = {
 }
 _ENDPOINT_RULES = {
     # Defaults conservadores até a 1ª resposta oficial trazer X-Rate-Limit-Ip real da GGG
-    "search": [(5, 10), (14, 60)],
+    "search": [(4, 10), (11, 60)],
     "fetch": [(6, 4), (16, 12)],
     "other": [(10, 10)],
 }
@@ -329,6 +329,7 @@ _ENDPOINT_NEXT_TS = {
     "fetch": 0.0,
     "other": 0.0,
 }
+_PACING_LOCK = threading.Lock()
 
 
 def _record_endpoint_hit(endpoint):
@@ -389,20 +390,54 @@ def register_trade2_rate_limit_ban(seconds):
     return wait_s
 
 
-def wait_for_trade2_pacing(max_wait=12.0, endpoint="search", on_wait=None):
-    """Respeita ban 429 (abortando sem bater na API!) e espera preventiva exata da janela deslizante da GGG."""
+def get_trade2_quota_status(endpoint="search"):
+    """Retorna cota preventiva restante na janela longa (60s) e cooldown ativo (sem fazer chamadas HTTP)."""
+    now = time.time()
     rem_ban = get_trade2_rate_limit_remaining()
-    if rem_ban > 0:
-        raise Trade2RateLimitError(rem_ban)
-    wait = _compute_bucket_wait_seconds(endpoint)
-    if wait > 0:
-        actual_wait = min(wait, max_wait)
-        if on_wait and actual_wait >= 0.6:
-            try:
-                on_wait(actual_wait)
-            except Exception:
-                pass
-        time.sleep(actual_wait)
+    wait_s = _compute_bucket_wait_seconds(endpoint, now=now)
+    rules = _ENDPOINT_RULES.get(endpoint) or [(4, 10), (11, 60)]
+    hits = _ENDPOINT_HITS.get(endpoint) or []
+    long_max, long_period = max(rules, key=lambda r: r[1])
+    safe_cap = max(1, long_max - 1) if long_max >= 4 else long_max
+    used = sum(1 for t in hits if (now - t) < (long_period + 0.35))
+    return {
+        "ban_remaining_sec": round(rem_ban, 1),
+        "wait_sec": round(wait_s, 1),
+        "used": int(used),
+        "safe_cap": int(safe_cap),
+        "remaining": max(0, int(safe_cap - used)),
+        "period_sec": int(long_period),
+    }
+
+
+def wait_for_trade2_pacing(max_wait=15.0, endpoint="search", on_wait=None):
+    """
+    Respeita ban 429 e a janela deslizante real da GGG sem NUNCA disparar com bucket cheio.
+    Se o tempo necessário exceder `max_wait`, aborta preventivamente (antes de bater na API!)
+    para impedir que a GGG aplique ban de 30 minutos (HTTP 429).
+    """
+    with _PACING_LOCK:
+        rem_ban = get_trade2_rate_limit_remaining()
+        if rem_ban > 0:
+            raise Trade2RateLimitError(rem_ban)
+        wait = _compute_bucket_wait_seconds(endpoint)
+        if wait > max_wait:
+            raise Trade2RateLimitError(
+                wait,
+                message=(
+                    f"Proteção anti-ban ativa: aguarde {format_rate_limit_wait(wait)} para "
+                    f"liberar a cota da GGG (evita bloqueio de 30 min)."
+                ),
+            )
+        if wait > 0:
+            if on_wait and wait >= 0.6:
+                try:
+                    on_wait(wait)
+                except Exception:
+                    pass
+            time.sleep(wait)
+        # Registra o hit imediatamente antes de enviar a requisição para manter a janela 100% precisa
+        _record_endpoint_hit(endpoint)
 
 
 def _update_rate_limit_from_headers(headers, endpoint="search"):
@@ -424,39 +459,39 @@ def _update_rate_limit_from_headers(headers, endpoint="search"):
             return
 
         parsed_rules = []
-        hits = _ENDPOINT_HITS.setdefault(endpoint, [])
-        for lim_part, st_part in zip(limits_raw.split(","), states_raw.split(",")):
-            lim_nums = [int(x) for x in lim_part.strip().split(":")]
-            st_nums = [int(x) for x in st_part.strip().split(":")]
-            if len(st_nums) >= 3 and st_nums[2] > 0:
-                _RATE_LIMIT_BAN_UNTIL = max(_RATE_LIMIT_BAN_UNTIL, now + st_nums[2] + 1.0)
-            if len(lim_nums) >= 2 and len(st_nums) >= 2:
-                max_hits, period = lim_nums[0], lim_nums[1]
-                cur_hits = st_nums[0]
-                parsed_rules.append((max_hits, period))
+        with _PACING_LOCK:
+            hits = _ENDPOINT_HITS.setdefault(endpoint, [])
+            for lim_part, st_part in zip(limits_raw.split(","), states_raw.split(",")):
+                lim_nums = [int(x) for x in lim_part.strip().split(":")]
+                st_nums = [int(x) for x in st_part.strip().split(":")]
+                if len(st_nums) >= 3 and st_nums[2] > 0:
+                    _RATE_LIMIT_BAN_UNTIL = max(_RATE_LIMIT_BAN_UNTIL, now + st_nums[2] + 1.0)
+                if len(lim_nums) >= 2 and len(st_nums) >= 2:
+                    max_hits, period = lim_nums[0], lim_nums[1]
+                    cur_hits = st_nums[0]
+                    parsed_rules.append((max_hits, period))
 
-                # Se o servidor reportar mais hits do que temos no histórico local (ex: outra aba/ferramenta no mesmo IP),
-                # sincroniza o histórico para respeitar o teto real do IP!
-                local_recent = [t for t in hits if (now - t) < period]
-                if cur_hits > len(local_recent):
-                    missing = cur_hits - len(local_recent)
-                    for _ in range(min(missing, max_hits)):
-                        hits.append(now)
+                    # Se o servidor reportar mais hits do que temos no histórico local (ex: outra aba/ferramenta no mesmo IP),
+                    # sincroniza o histórico para respeitar o teto real do IP!
+                    local_recent = [t for t in hits if (now - t) < period]
+                    if cur_hits > len(local_recent):
+                        missing = cur_hits - len(local_recent)
+                        for _ in range(min(missing, max_hits)):
+                            hits.append(now)
 
-                # Quando estamos a 1 hit de estourar o bucket da GGG, agenda uma pausa preventiva real
-                safe_cap = max(1, max_hits - 1) if max_hits >= 4 else max_hits
-                if cur_hits >= safe_cap:
-                    recent_sorted = sorted([t for t in hits if (now - t) < (period + 0.35)])
-                    if len(recent_sorted) >= safe_cap:
-                        oldest = recent_sorted[-safe_cap]
-                        pause = max(1.2, (oldest + period + 0.5) - now)
-                    else:
-                        pause = max(1.5, period / max(1, max_hits))
-                    # Limita pausa automática a 12s para nunca travar a UI
-                    _ENDPOINT_NEXT_TS[endpoint] = max(_ENDPOINT_NEXT_TS.get(endpoint, 0.0), now + min(pause, 12.0))
+                    # Quando estamos a 1 hit de estourar o bucket da GGG, agenda pausa preventiva EXATA (sem truncar!)
+                    safe_cap = max(1, max_hits - 1) if max_hits >= 4 else max_hits
+                    if cur_hits >= safe_cap:
+                        recent_sorted = sorted([t for t in hits if (now - t) < (period + 0.35)])
+                        if len(recent_sorted) >= safe_cap:
+                            oldest = recent_sorted[-safe_cap]
+                            pause = max(1.2, (oldest + period + 0.5) - now)
+                        else:
+                            pause = max(1.5, period / max(1, max_hits))
+                        _ENDPOINT_NEXT_TS[endpoint] = max(_ENDPOINT_NEXT_TS.get(endpoint, 0.0), now + pause)
 
-        if parsed_rules:
-            _ENDPOINT_RULES[endpoint] = parsed_rules
+            if parsed_rules:
+                _ENDPOINT_RULES[endpoint] = parsed_rules
     except Exception:
         pass
 

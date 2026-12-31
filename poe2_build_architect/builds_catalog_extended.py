@@ -84,12 +84,44 @@ def _make_build(
     main_skill = gems[0]["active_gem"]
     second_skill = gems[1]["active_gem"] if len(gems) > 1 else main_skill
 
+    _EARLY_ACT1_SKILL_FALLBACK = {
+        "Hexblast": "Essence Drain + Contagion (antes de Hexblast Lv 11)",
+        "Spiral Volley": "Blade of Night + Poison (antes de Spiral Volley Lv 13)",
+        "Ancestral Warrior Totem": "Rolling Slam + Furious Slam (antes do Totem Lv 13)",
+        "Gas Arrow": "Lightning Arrow + Lightning Rod (antes de Gas Arrow Lv 7)",
+        "Artillery Ballista": "Explosive Grenade (antes de Ballista Lv 7)",
+        "Volcanic Fissure": "Rolling Slam + Furious Slam (antes de Fissure Lv 7)",
+        "Cyclone": "Shield Charge + Bleed (antes de Cyclone Lv 7)",
+        "Detonate Dead": "Unearth + Bone Cage (antes de DD Lv 7)",
+        "Comet": "Ice Nova + Frost Bomb (antes de Comet Lv 11)",
+        "Rampage": "Maul + Furious Slam (antes de Rampage Lv 11)",
+        "Stampede": "Rolling Slam + Furious Slam (antes de Stampede Lv 11)",
+        "Flame Breath": "Rend + Wing Blast (antes de Flame Breath Lv 13)",
+    }
+    _EARLY_ACT3_SECOND_FALLBACK = {
+        "Hammer of the Gods": "Furious Slam (antes de Hammer of the Gods Lv 13)",
+        "Flame Breath": "Oil Barrage (antes de Flame Breath Lv 13)",
+        "Walking Calamity": "Furious Slam (antes de Walking Calamity Lv 13)",
+        "Ancestral Warrior Totem": "Sunder (antes do Totem Lv 13)",
+        "Comet": "Frost Bomb (antes de Comet Lv 11)",
+        "Hexblast": "Dark Effigy (antes de Hexblast Lv 11)",
+        "Spiral Volley": "Gas Arrow (antes de Spiral Volley Lv 13)",
+        "Stampede": "Rolling Slam (antes de Stampede Lv 11)",
+        "Rampage": "Furious Slam (antes de Rampage Lv 11)",
+        "Archmage": "Convalescence + Clarity I (antes de Archmage Lv 14)",
+        "Cast on Elemental Ailment": "Herald of Thunder (antes de Cast on Elemental Ailment Lv 14)",
+        "Cast on Critical": "Herald of Ice (antes de Cast on Critical Lv 14)",
+    }
+    act1_skill_lbl = _EARLY_ACT1_SKILL_FALLBACK.get(main_skill, main_skill)
+    act3_second_lbl = _EARLY_ACT3_SECOND_FALLBACK.get(second_skill, second_skill)
+
     default_stages = {
         15: _stage(
-            f"Ato 1 — Início com {main_skill} (Lvl 1–15)",
+            f"Ato 1 — Início com {act1_skill_lbl} (Lvl 1–15)",
             [
-                f"Comece usando {main_skill} com suportes de dano e velocidade",
+                f"Comece usando {act1_skill_lbl} com suportes Tier 1 de dano e velocidade",
                 f"Aloque os primeiros notáveis-chave: {', '.join(notables[15])}",
+                "Freythorn (30 Spirit): Ative sua 1ª Spirit Gem de 30 Spirit (veja a aba Gemas Lvl 15)",
                 "Priorize vida/ES e botas com Movement Speed nos vendors do Ato 1",
             ],
             "Arma com maior dano base/nível de gemas + botas com Movement Speed.",
@@ -98,7 +130,7 @@ def _make_build(
             f"Atos 2–3 — 1ª Ascendência ({a1}) (Lvl 16–30)",
             [
                 f"Complete o 1º Trial e pegue {a1} (power spike imediato da {ascendancy})",
-                f"Integre {second_skill} na rotação de boss/rare",
+                f"Integre {act3_second_lbl} na rotação de boss/rare",
                 f"Aloque {', '.join(notables[30])}",
             ],
             "Feche 50%+ de Resistências Elementais antes do chefe do Ato 3.",

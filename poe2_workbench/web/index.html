@@ -48,7 +48,7 @@
       <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="items">🛡️ Items</button>
       <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="skills">💎 Skills</button>
       <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="config">⚙️ Config</button>
-      <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="optimizer">⚡ Otimizar Build</button>
+      <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="upgrades">🔍 Procurar Upgrades</button>
     </nav>
   </header>
 
@@ -309,104 +309,126 @@
         </div>
       </section>
 
-      <!-- TAB 6: OTIMIZAR BUILD (MULTI-SLOT BUDGET OPTIMIZER + TRADE2 REAL) -->
-      <section class="tab-panel" id="panel-optimizer" data-panel="optimizer">
-        <div class="card">
-          <div class="card-head">
-            <div>
-              <h2>⚡ Otimizador Multi-Slot de Build (Budget Knapsack + Trade2 Real)</h2>
-              <span class="muted-sm">Analisa gargalos da build atual e monta o melhor carrinho de upgrades respeitando orçamento, resistências, atributos e Spirit</span>
+      <!-- TAB 6: PROCURAR UPGRADES (POB2 + TRADE2 ANTI-429 ENGINE) -->
+      <section class="tab-panel" id="panel-upgrades" data-panel="upgrades">
+        <div class="card upg-filter-card">
+          <div class="upg-top-bar">
+            <div class="upg-top-left">
+              <h2>🔍 Procurar Itens &amp; Upgrades (PoB2 + Trade2)</h2>
+              <span id="upg-quota-pill" class="pill pill-ok tabular">🟢 Cota GGG: 11/11</span>
             </div>
-            <div class="btn-row">
-              <button id="btn-opt-trade-slot" class="btn btn-ghost btn-sm" type="button" title="Abrir busca rápida no Trade2 para o slot selecionado">🔍 Procurar Slot no Trade2</button>
-              <button id="btn-opt-audit" class="btn btn-ghost btn-sm" type="button">↻ Reauditar</button>
+            <div class="upg-top-right">
+              <label class="field-lbl" for="upg-league">Liga</label>
+              <select id="upg-league" class="select-ctrl upg-league-sel"></select>
+              <button id="btn-upg-open-search" class="btn btn-indigo btn-sm" type="button" disabled>🌐 Abrir Busca no Trade2</button>
             </div>
           </div>
 
-          <div class="opt-controls-bar">
-            <div class="opt-field">
-              <label class="field-lbl" for="opt-budget">Orçamento &amp; Moeda</label>
-              <div class="opt-budget-row">
-                <input id="opt-budget" class="input-ctrl opt-num" type="number" min="1" max="1000" step="1" value="10" />
-                <select id="opt-currency" class="select-ctrl opt-curr-sel" title="Moeda do orçamento">
-                  <option value="exalted">Exalted</option>
+          <div id="upg-status-banner" class="upg-status-banner hidden"></div>
+
+          <div class="upg-grid-4">
+            <div class="upg-box">
+              <label class="upg-box-lbl" for="upg-slot">SLOT DO EQUIPAMENTO</label>
+              <select id="upg-slot" class="select-ctrl full-w"></select>
+            </div>
+            <div class="upg-box">
+              <label class="upg-box-lbl" for="upg-armour-base">BASE DEFENSIVA</label>
+              <select id="upg-armour-base" class="select-ctrl full-w"></select>
+            </div>
+            <div class="upg-box">
+              <label class="upg-box-lbl" id="upg-weapon-lbl" for="upg-weapon-cat">TIPO DE ARMA / OFFHAND</label>
+              <select id="upg-weapon-cat" class="select-ctrl full-w"></select>
+            </div>
+            <div class="upg-box">
+              <label class="upg-box-lbl" for="upg-rarity">RARIDADE</label>
+              <select id="upg-rarity" class="select-ctrl full-w"></select>
+            </div>
+
+            <div class="upg-box">
+              <label class="upg-box-lbl" for="upg-price">ORÇAMENTO MÁXIMO</label>
+              <div class="upg-dual">
+                <input id="upg-price" class="input-ctrl tabular" type="number" min="1" max="5000" step="1" value="5" />
+                <select id="upg-currency" class="select-ctrl">
+                  <option value="exalted" selected>Exalted</option>
                   <option value="chaos">Chaos</option>
-                  <option value="divine" selected>Divine</option>
+                  <option value="divine">Divine</option>
                 </select>
-                <div id="opt-chips-wrap" class="opt-chips"></div>
+              </div>
+            </div>
+            <div class="upg-box">
+              <label class="upg-box-lbl" for="upg-max-level">NÍVEL REQUERIDO</label>
+              <div class="upg-dual upg-lvl-row">
+                <label class="opt-check"><input id="upg-respect-lvl" type="checkbox" checked /> Respeitar ≤</label>
+                <input id="upg-max-level" class="input-ctrl opt-num-sm tabular" type="number" min="1" max="100" value="100" />
+              </div>
+            </div>
+            <div class="upg-box">
+              <label class="upg-box-lbl" for="upg-corrupted">CORRUPTED</label>
+              <select id="upg-corrupted" class="select-ctrl full-w"></select>
+            </div>
+            <div class="upg-box">
+              <label class="upg-box-lbl" for="upg-min-ilvl">ITEM LEVEL MÍN. • SOCKETS MÍN.</label>
+              <div class="upg-dual">
+                <input id="upg-min-ilvl" class="input-ctrl tabular" type="number" min="0" max="100" placeholder="iLvl ≥" />
+                <input id="upg-min-sockets" class="input-ctrl tabular" type="number" min="0" max="6" placeholder="Sock ≥" />
+              </div>
+            </div>
+          </div>
+
+          <div class="upg-action-bar">
+            <div class="upg-prio-wrap">
+              <span class="upg-box-lbl">PRIORIZAR:</span>
+              <div class="upg-prio-group" id="upg-objective-group" role="group" aria-label="Objetivo do ranking">
+                <button type="button" class="upg-prio-btn" data-upg-obj="ehp">🛡️ EHP</button>
+                <button type="button" class="upg-prio-btn active" data-upg-obj="dps">⚔️ Full DPS</button>
+                <button type="button" class="upg-prio-btn" data-upg-obj="balanced">⚖️ Equilibrado</button>
               </div>
             </div>
 
-            <div class="opt-field">
-              <label class="field-lbl" for="opt-max-level">Nível Máx. (Trava)</label>
-              <input id="opt-max-level" class="input-ctrl opt-num-sm" type="number" min="1" max="100" value="100" title="Nunca recomenda itens com nível requerido acima deste valor" />
+            <div class="upg-action-right">
+              <label class="opt-check upg-buyout-chk">
+                <input id="upg-instant-buyout" type="checkbox" checked /> ⚡ Compra Instantânea
+              </label>
+              <button id="btn-upg-search" class="btn btn-emerald upg-search-btn" type="button">⚡ Buscar Melhor Upgrade</button>
             </div>
-
-            <div class="opt-field">
-              <label class="field-lbl" for="opt-goal">Objetivo</label>
-              <select id="opt-goal" class="select-ctrl">
-                <option value="balanced" selected>⚖️ Balanceado (DPS + EHP)</option>
-                <option value="dps">⚔️ Máximo DPS</option>
-                <option value="ehp">🛡️ Máximo EHP / Sobrevivência</option>
-              </select>
-            </div>
-
-            <div class="opt-field">
-              <label class="field-lbl" for="opt-scope">Escopo da Busca</label>
-              <select id="opt-scope" class="select-ctrl" title="Escolha o grupo de slots para otimizar">
-                <option value="weapons">⚔️ Weapon Set (Armas Equipadas)</option>
-                <option value="equipment" selected>🛡️ Equipamentos (Elmo, Peito, Luvas, Botas, Cinto)</option>
-                <option value="jewellery" id="opt-scope-jewellery">💍 Joias (Amuleto + 2 Anéis)</option>
-              </select>
-            </div>
-
-            <div class="opt-field">
-              <label class="field-lbl" for="opt-ele-res">Ele Res Mín.</label>
-              <input id="opt-ele-res" class="input-ctrl opt-num-sm" type="number" min="0" max="90" value="75" />
-            </div>
-
-            <div class="opt-field">
-              <label class="field-lbl" for="opt-chaos-res">Chaos Res Mín.</label>
-              <input id="opt-chaos-res" class="input-ctrl opt-num-sm" type="number" min="-60" max="75" value="0" />
-            </div>
-
-            <div class="opt-checks">
-              <label class="opt-check"><input id="opt-keep-attr" type="checkbox" checked /> Manter Atributos</label>
-              <label class="opt-check"><input id="opt-keep-spirit" type="checkbox" checked /> Manter Spirit</label>
-              <label class="opt-check opt-check-live"><input id="opt-live-trade" type="checkbox" checked /> 🌐 Busca Real Trade2</label>
-            </div>
-
-            <button id="btn-opt-run" class="btn btn-emerald opt-run-btn" type="button">⚡ Otimizar Build Agora</button>
           </div>
 
-          <div id="opt-progress-box" class="opt-progress hidden">
+          <!-- COLLAPSIBLE REQUIRED ATTRIBUTES (4 SLOTS • 80 OPTIONS) -->
+          <div class="upg-req-wrap">
+            <div class="upg-req-head">
+              <button id="btn-upg-req-toggle" class="upg-req-toggle" type="button" aria-expanded="false">
+                <span id="upg-req-toggle-txt">▸ Atributos Obrigatórios (0/4 ativos • 80 opções)</span>
+              </button>
+              <button id="btn-upg-req-clear" class="btn btn-ghost btn-xs" type="button">🧹 Limpar Todos</button>
+            </div>
+            <div id="upg-req-slots" class="upg-req-slots hidden"></div>
+          </div>
+
+          <div id="upg-progress-box" class="opt-progress hidden">
             <div class="opt-progress-head">
-              <span id="opt-progress-stage">Iniciando otimizador...</span>
-              <strong id="opt-progress-pct" class="tabular">0%</strong>
+              <span id="upg-progress-stage">Iniciando busca...</span>
+              <strong id="upg-progress-pct" class="tabular">0%</strong>
             </div>
-            <div class="progress-bar full-w"><div id="opt-progress-fill" class="progress-fill" style="width:0%"></div></div>
+            <div class="progress-bar full-w"><div id="upg-progress-fill" class="progress-fill" style="width:0%"></div></div>
           </div>
         </div>
 
-        <!-- DIAGNOSTICO DE GARGALOS -->
-        <div class="card">
-          <div class="card-head">
-            <h2>🩺 Diagnóstico de Gargalos por Slot</h2>
-            <span class="muted-sm">Quanto maior a pontuação (0–100), mais urgente é o upgrade daquela peça</span>
+        <!-- RESULTS SPLIT VIEW -->
+        <div class="upg-results-split">
+          <div class="card upg-list-card">
+            <div class="card-head">
+              <h2>🏆 Ranking de Upgrades</h2>
+              <span id="upg-list-meta" class="muted-sm">Clique em um item para ver o comparativo completo do PoB2</span>
+            </div>
+            <div id="upg-results-list" class="upg-results-list">
+              <div class="empty-msg">Escolha o slot, ajuste orçamento e filtros acima e clique em <strong>⚡ Buscar Melhor Upgrade</strong>.</div>
+            </div>
           </div>
-          <div id="opt-bottlenecks-bar" class="opt-bottlenecks"></div>
-          <div id="opt-audit-grid" class="opt-audit-grid">
-            <div class="empty-msg">Carregue uma build para ver o diagnóstico instantâneo dos seus slots.</div>
-          </div>
-        </div>
 
-        <!-- UPGRADES RAROS OTIMIZADOS POR SLOT -->
-        <div class="card">
-          <div class="card-head">
-            <h2>✨ Upgrades Raros Otimizados por Slot</h2>
-          </div>
-          <div id="opt-results-body">
-            <div class="empty-msg">Defina seu orçamento e escopo acima e clique em <strong>⚡ Otimizar Build Agora</strong> para encontrar os melhores itens raros para cada slot.</div>
+          <div class="card upg-detail-card">
+            <div id="upg-detail-body" class="upg-detail-body">
+              <div class="empty-msg">Selecione um item no ranking à esquerda para inspecionar o ganho real de DPS/EHP no motor do PoB2, abrir no Trade2 ou equipar direto na build.</div>
+            </div>
           </div>
         </div>
       </section>
@@ -436,6 +458,20 @@
           <button id="btn-import-cancel" class="btn btn-ghost" type="button">Cancelar</button>
         </div>
       </div>
+    </div>
+  </div>
+
+  <!-- REQUIRED ATTRIBUTE EQUAL-ROW GRID PICKER MODAL (80 MODS) -->
+  <div id="req-mod-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="req-mod-modal-title">
+    <div class="modal-card modal-card-wide">
+      <div class="modal-head">
+        <h3 id="req-mod-modal-title">✨ Escolher Atributo Obrigatório (80 opções)</h3>
+        <button id="btn-req-mod-close" class="btn btn-ghost btn-xs" type="button">✕</button>
+      </div>
+      <div class="req-modal-toolbar">
+        <input id="req-mod-search" class="input-ctrl full-w" type="search" placeholder="🔍 Filtrar atributo (ex.: Life, Resistance, Cold, Spirit, Crit, Spell)..." />
+      </div>
+      <div id="req-mod-groups-body" class="req-mod-groups-body"></div>
     </div>
   </div>
 

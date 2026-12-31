@@ -438,18 +438,6 @@ class PoE2NexusGUI(ctk.CTk):
         )
         self.btn_pob2.pack(side="left", padx=3)
 
-        self.btn_upgrade_finder = ctk.CTkButton(
-            btn_row,
-            text="🔍 Procurar Upgrades",
-            height=30,
-            corner_radius=8,
-            fg_color="#0f766e",
-            hover_color="#115e59",
-            font=ctk.CTkFont(size=12, weight="bold"),
-            command=self.open_upgrade_finder,
-        )
-        self.btn_upgrade_finder.pack(side="left", padx=3)
-
         self.btn_companion_tools = ctk.CTkButton(
             btn_row,
             text="📦 PoB2 & EE2",
@@ -1156,6 +1144,9 @@ class PoE2NexusGUI(ctk.CTk):
                 pass
 
     def open_upgrade_finder(self):
+        if self._get_nexus_shell_controller() is not None:
+            self._launch_nexus_shell("upgrades")
+            return
         self.pob2_service.ensure_paths(self.config.get("pob2_settings", {}))
         pob_cfg = ensure_pob2_profile_config(self.get_current_preset_data().get("pob2"))
         build_path = pob_cfg.get("build_path", "")

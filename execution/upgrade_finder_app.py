@@ -74,7 +74,7 @@ except ImportError:
     )
 
 
-# Paleta moderna Dark Obsidian / Indigo / Emerald (coesa com todo o PoE2-Nexus)
+# Paleta moderna Dark Obsidian / Indigo / Emerald (coesa com todo o PoE2-Bot)
 BG_APP = "#090d16"
 BG_CARD = "#111827"
 BG_CARD_INNER = "#0d1424"
@@ -772,6 +772,10 @@ class _UpgradeFinderMixin:
 
             ctk.CTkLabel(slot_box, text="≥", font=ctk.CTkFont(size=13, weight="bold"), text_color=TEXT_MUTED).grid(row=0, column=1, padx=(0, 4))
             entry_min.grid(row=0, column=2, padx=(0, 4))
+            entry_min.bind(
+                "<FocusOut>",
+                lambda _ev, s=selector, e=entry_min: self._enforce_req_min_floor(s, e),
+            )
 
             ctk.CTkButton(
                 slot_box,
@@ -1094,19 +1098,41 @@ class _UpgradeFinderMixin:
             entry.delete(0, "end")
         self._update_req_toggle_label()
 
+    def _enforce_req_min_floor(self, selector, min_entry):
+        lbl = selector.get()
+        sid, _ = REQUIRED_MOD_BY_LABEL.get(lbl, ("", 0))
+        if not sid:
+            return
+        raw_m = min_entry.get().replace(",", ".").strip()
+        try:
+            val = float(raw_m) if raw_m else 0.0
+        except Exception:
+            val = 0.0
+        if not raw_m or val < 1.0:
+            min_entry.delete(0, "end")
+            min_entry.insert(0, "1")
+
     def _collect_required_mods(self):
         out = []
         for selector, entry in self._req_slots:
             lbl = selector.get()
-            sid, default_min = REQUIRED_MOD_BY_LABEL.get(lbl, ("", 0))
+            sid, _default_min = REQUIRED_MOD_BY_LABEL.get(lbl, ("", 0))
             if not sid:
                 continue
             raw_m = entry.get().replace(",", ".").strip()
+            needs_reset = False
             try:
-                val_min = float(raw_m) if raw_m else float(default_min)
+                val_min = float(raw_m) if raw_m else 1.0
+                if not raw_m or val_min < 1.0:
+                    val_min = 1.0
+                    needs_reset = True
             except Exception:
-                val_min = float(default_min)
-            out.append({"id": sid, "label": lbl, "min": max(0.0, val_min)})
+                val_min = 1.0
+                needs_reset = True
+            if needs_reset:
+                entry.delete(0, "end")
+                entry.insert(0, "1")
+            out.append({"id": sid, "label": lbl, "min": val_min})
         return out
 
     def _sync_base_defense_state(self):
@@ -1587,7 +1613,7 @@ class _UpgradeFinderMixin:
 
 
 class UpgradeFinderWindow(_UpgradeFinderMixin, ctk.CTkToplevel):
-    """Janela integrada ao PoE2-Nexus (abre sempre à frente da janela principal)."""
+    """Janela integrada ao PoE2-Bot (abre sempre à frente da janela principal)."""
 
     def __init__(self, master, pob_dir="", builds_dir="", initial_build_path=""):
         super().__init__(master)

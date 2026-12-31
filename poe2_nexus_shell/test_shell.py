@@ -89,7 +89,7 @@ class TestNexusShellSuite(unittest.TestCase):
         self.assertEqual(st_bad, 400)
         self.assertFalse(bad["ok"])
 
-        # Ensure workbench module starts cleanly via lazy orchestrator
+        # Ensure workbench & upgrades modules route cleanly via lazy orchestrator
         st_ok, mod_res = _http_json(
             self.port, "POST", "/api/shell/ensure-module",
             {"module": "workbench"},
@@ -97,6 +97,15 @@ class TestNexusShellSuite(unittest.TestCase):
         self.assertEqual(st_ok, 200)
         self.assertTrue(mod_res["ok"])
         self.assertIn("http://127.0.0.1:", mod_res["url"])
+        self.assertIn("tab=home", mod_res["url"])
+
+        st_upg, upg_res = _http_json(
+            self.port, "POST", "/api/shell/ensure-module",
+            {"module": "upgrades"},
+        )
+        self.assertEqual(st_upg, 200)
+        self.assertTrue(upg_res["ok"])
+        self.assertIn("tab=upgrades", upg_res["url"])
 
 
 if __name__ == "__main__":

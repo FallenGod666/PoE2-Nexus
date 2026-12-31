@@ -90,7 +90,7 @@ CLASS_PT_NAMES: Dict[str, str] = {
 POE_NINJA_BUILD_INDEX_URL = "https://poe.ninja/poe2/api/data/build-index-state"
 LIVE_PULSE_TTL_SECONDS = 60 * 60  # 60 minutes in-memory cache
 LIVE_PULSE_TIMEOUT_SECONDS = 4.0
-USER_AGENT = "PoE2-Build-Architect/1.0 (https://github.com/FallenGod666/PoE2-Nexus)"
+USER_AGENT = "PoE2-Build-Architect/1.0 (https://github.com/FallenGod666/PoE2-Bot)"
 
 # Verified baseline from Conquerors of Wraeclast poe.ninja/poe2/api/data/build-index-state
 BASELINE_LEAGUE = "Conquerors of Wraeclast"
@@ -585,20 +585,20 @@ CURATED_BUILD_SPECS: List[Dict[str, Any]] = [
                 "Talisman 2H com maior Flat Physical + Flat Fire que encontrar + botas com 10–15% Movement Speed.",
             ),
             30: _stage(
-                "Atos 2–3 — 1ª Ascendancy, Flame Breath & Core Wyvern (Lvl 16–30)",
+                "Atos 2–3 — 1ª Ascendancy, Oil Barrage (Boss) & Core Wyvern (Lvl 16–30)",
                 [
                     "Complete o 1º Trial e pegue Turning of the Seasons (-30% Elemental Exposure automático em Presence + 10% Extra Elemental)",
-                    "Ato 3: Destrave Flame Breath (canalizado aéreo) e combine com Wing Blast + Devour para limpar rares e bosses de ato",
+                    "Ato 3 (Skill Lv 9): Destrave Oil Barrage como seu derretedor de bosses consumindo Power Charges de Devour + Wing Blast (Flame Breath só libera na Skill Lv 13 no Ato 4!)",
                     "Aloque Insulating Hide, Burn Away e Wyvern's Breath para escalar ES recharge e Ailments de Fogo",
-                    "Mantenha Herald of Ash ativo para explosões em cadeia nos packs de campanha",
+                    "Spirit (30 → 60): Mantenha Herald of Ash (30 Spirit) + Convalescence (30 Spirit) ao derrotar Ignagduk no Ato 3",
                 ],
                 "Talisman com % Increased Physical + Flat Fire/Lightning + Attack Speed; comece a buscar bases de Armour/ES.",
             ),
             50: _stage(
-                "Atos 4–6 / Cruel — Rage Infinito & Rodada de Wyvern (Lvl 31–50)",
+                "Atos 4–6 / Cruel — Flame Breath (Skill Lv 13!) & Rage Infinito (Lvl 31–50)",
                 [
                     "Pegue Furious Wellspring (via Druidic Champion) para eliminar o decaimento de Rage e regenerar Rage continuamente",
-                    "Introduza Oil Barrage como consumidor alternativo de Power Charges em single target",
+                    "Skill Lv 13 (Ato 4): Destrave Flame Breath (canalizado aéreo) e mantenha Oil Barrage como burst rápido em bosses móveis",
                     "Aloque o núcleo da Wyvern: Spirit of the Wyvern, Scales of the Wyvern e Molten Claw",
                     "Comece a preparar peças de Energy Shield aproveitando o bônus inato da Wyvern (+50% faster start of ES recharge)",
                 ],
@@ -819,15 +819,15 @@ CURATED_BUILD_SPECS: List[Dict[str, Any]] = [
     # =========================================================================
     {
         "id": "druid_oracle_wyvern_crit",
-        "title": "Oracle Wyvern Crit (Flame Breath + Rend + Forced Outcome)",
+        "title": "Oracle Wyvern Crit (Oil Barrage + Flame Breath + Rend)",
         "class_name": "Druid",
         "ascendancy": "Oracle",
         "tier": "S",
         "meta_tag": "META",
         "is_flagship": True,
-        "playstyle_tags": ["Shapeshift", "Guaranteed Crit", "CI / ES", "Boss Melter", "Herald of Ice"],
+        "playstyle_tags": ["Shapeshift", "Guaranteed Crit", "Oil Barrage", "CI / ES", "Boss Melter", "Herald of Ice"],
         "difficulty_t15": {"score": 3, "label": "Speed Clear / Técnico (3/5)"},
-        "difficulty_pinnacle": {"score": 3, "label": "Derrete Bosses (3/5)"},
+        "difficulty_pinnacle": {"score": 2, "label": "Derrete Bosses (2/5)"},
         "estimated_cost_div": {
             "starter": 4.0,
             "endgame": 110.0,
@@ -837,20 +837,20 @@ CURATED_BUILD_SPECS: List[Dict[str, Any]] = [
         },
         "summary_pt": (
             "O maior teto de burst single-target do Druida: Forced Outcome garante Críticos Inevitáveis "
-            "para empilhar 100% em Critical Damage Multiplier + passivas secretas de The Unseen Path "
-            "(Hidden Forms, Endlessly Soaring, Anger Management) + Blink/Devour + Herald of Ice/Polcirkeln."
+            "para empilhar 100% em Critical Damage Multiplier, usando Rend + Herald of Ice (30 Spirit) no clear "
+            "e Oil Barrage (Skill Lv 9 — derrete bosses desde o Ato 3!) + Flame Breath (Skill Lv 13) + Blink (60 Spirit no Endgame)."
         ),
         "pros": [
             "Forced Outcome entrega Críticos Garantidos — abandone Crit Chance no gear e invista 100% em Crit Damage Multiplier!",
+            "Oil Barrage (Skill Lv 9) derrete bosses já no Ato 3 consumindo Power Charges, e escala com Crit Multi + Multishot/Lightning no Endgame",
             "Acesso exclusivo aos notables ocultos de The Unseen Path (Hidden Forms, Endlessly Soaring, Anger Management)",
             "Entwined Realities salta para clusters pesados ao redor de Chaos Inoculation economizando 10–15 pontos de viagem",
             "The Lesser Harm torna hits e crits inimigos Unlucky contra você — enorme segurança em Uber Bosses",
-            "Limpeza explosiva com Rend + Herald of Ice + Polcirkeln sem nunca sair da forma de Dragão (usa Blink + Devour)",
         ],
         "cons": [
-            "Exige mais investimento inicial (3–5 Div) e posicionamento mais atento que o Shaman",
+            "Blink custa 60 Spirit sozinho — só entra junto com Herald of Ice (30 Spirit) quando você atingir 90+ Spirit (Ato 4–6 / Gear)",
             "NUNCA aloque Resolute Technique — ele anula completamente Forced Outcome",
-            "Precisa balancear Cooldown Recovery Rate (CDR) para spam fluido de Blink em mapas",
+            "Exige gestão ativa de Power Charges (Devour no clear, Wing Blast + Ailith's Chimes em bosses)",
         ],
         "target_notables_by_stage": {
             15: ["Bastion of the Forest", "Insulating Hide"],
@@ -871,30 +871,32 @@ CURATED_BUILD_SPECS: List[Dict[str, Any]] = [
             15: _stage(
                 "Ato 1 — Desbloqueio Wyvern & Base de ES (Lvl 1–15)",
                 [
-                    "Lvl 1–5: Passe as zonas iniciais de Volcano/Maul e ative a forma Wyvern no Talisman no Lvl 6",
+                    "Lvl 1–5: Passe as zonas iniciais de Maul/Volcano e ative a forma Wyvern no Talisman no Lvl 6",
                     "Lvl 6–15: Jogue de Rend + Wing Blast + Devour para clear limpo sem custo de mana",
+                    "Freythorn (30 Spirit): Ligue Herald of Ice (30 Spirit) se tiver Flat Cold em anel/Talisman (ou Herald of Ash 30 Spirit até dropar Cold)",
                     "Aloque Bastion of the Forest e Insulating Hide para conforto de ES recharge cedo",
                 ],
-                "Talisman 2H com Flat Phys/Cold/Fire; guarde qualquer anel com Flat Cold para o Herald of Ice no Ato 3.",
+                "Talisman 2H com Flat Phys/Cold/Fire; guarde qualquer anel com Flat Cold para ativar Shatter do Herald of Ice.",
             ),
             30: _stage(
-                "Atos 2–3 — 1ª Ascendancy & Setup de Wyvern (Lvl 16–30)",
+                "Atos 2–3 — 1ª Ascendancy, Oil Barrage (Boss Melt!) & 60 Spirit (Lvl 16–30)",
                 [
-                    "1º Trial: Aloque The Lesser Harm (pré-requisito direto para Forced Outcome + proteção Unlucky imediata contra hits inimigos)",
+                    "1º Trial: Aloque The Lesser Harm (pré-requisito para Forced Outcome + hits inimigos Unlucky)",
+                    "Skill Lv 9 (Ato 3): Pegue OIL BARRAGE imediatamente! É o seu derretedor de bosses nos Atos 3–4 (Flame Breath só libera na Skill Lv 13 no Ato 4!)",
+                    "Spirit no Ato 3 (60 Spirit totais): Rode Herald of Ice (30 Spirit) + Convalescence (30 Spirit) — Blink custa 60 Spirit sozinho e só entra nos Atos 4–6 (90+ Spirit)!",
                     "Aloque Wyvern's Breath, Spirit of the Wyvern e Molten Claw",
-                    "Comece a usar Flame Breath em bosses de Ato 3 + Herald of Ice para estourar packs",
                 ],
-                "Talisman com Flat Damage + Attack Speed; priorize Energy Shield no Peito e Elmo.",
+                "Talisman com Flat Damage + Attack Speed; priorize Energy Shield no Peito/Elmo e 50%+ Ele Res.",
             ),
             50: _stage(
-                "Atos 4–6 / Cruel — Forced Outcome (Crítico Garantido!) (Lvl 31–50)",
+                "Atos 4–6 / Cruel — Forced Outcome, Flame Breath (Lv 13) & Blink 60 Spirit (Lvl 31–50)",
                 [
                     "2º Trial: Aloque Forced Outcome — motor absoluto da build (Críticos Inevitáveis!)",
-                    "REGRA DE OURO: Jamais aloque Resolute Technique; substitua qualquer stat de Crit Chance por Critical Damage Bonus",
-                    "Adicione Blink + Cooldown Recovery II (CDR) para mobilidade sem depender de Pounce (nunca cancela forma Wyvern)",
-                    "Aloque Scales of the Wyvern e prepare o acesso aos nós ocultos do Oracle",
+                    "REGRA DE OURO: Jamais aloque Resolute Technique; troque Crit Chance por Critical Damage Bonus",
+                    "Skill Lv 13: Destrave Flame Breath para janelas longas de boss, mantendo Oil Barrage 5L para burst rápido/móvel",
+                    "Ao atingir 90–100 Spirit (quests Cruel + gear), troque Convalescence por Blink (60 Spirit) + Herald of Ice (30 Spirit) = 90 Spirit!",
                 ],
-                "Troque o Talisman para um modelo focado em Flat Phys/Fire + altíssimo Critical Damage Bonus (ignore Crit Chance!).",
+                "Talisman focado em Flat Phys/Elemental + altíssimo Critical Damage Bonus (ignore Crit Chance!).",
             ),
             70: _stage(
                 "Mapas Iniciais (T1–T10) — The Unseen Path & Ailith's Chimes (Lvl 51–70)",
@@ -953,10 +955,16 @@ CURATED_BUILD_SPECS: List[Dict[str, Any]] = [
         ],
         "skill_gems": [
             {
-                "group": "Pinnacle Melter (6L) — Forced Outcome Crit",
+                "group": "Boss Burst & Shotgun (6L) — Power Charge Spender",
+                "active_gem": "Oil Barrage",
+                "supports": ["Elemental Armament II", "Supercritical", "Concentrated Area", "Rapid Attacks II", "Lightning Attunement"],
+                "notes_pt": "Core absoluto de single-target desde o Ato 3 (Skill Lv 9)! Consome Power Charges disparando jatos em cadeia que derretem bosses sob Forced Outcome.",
+            },
+            {
+                "group": "Pinnacle Melter (6L) — Aerial Fire Channel",
                 "active_gem": "Flame Breath",
                 "supports": ["Fire Attunement", "Elemental Armament II", "Supercritical", "Ignite II", "Momentum"],
-                "notes_pt": "Cada tick de Flame Breath aplica o multiplicador crítico gigante garantido por Forced Outcome — derrete bosses em segundos.",
+                "notes_pt": "Desbloqueia na Skill Lv 13: cada tick aplica o multiplicador crítico gigante garantido por Forced Outcome em janelas longas de boss.",
             },
             {
                 "group": "Screen Pop Clear (6L)",
@@ -968,25 +976,25 @@ CURATED_BUILD_SPECS: List[Dict[str, Any]] = [
                 "group": "Combo → Power Charges (4L)",
                 "active_gem": "Wing Blast",
                 "supports": ["Culmination II", "Ailith's Chimes", "Rapid Attacks II"],
-                "notes_pt": "Culmination II + Ailith's Chimes enchem Power Charges em lutas solo sem jamais tirar você da forma de Dragão.",
+                "notes_pt": "Culmination II + Ailith's Chimes (Lvl 65) enchem Power Charges em lutas solo sem jamais tirar você da forma de Dragão.",
             },
             {
-                "group": "Mobility (3L — Spirit)",
-                "active_gem": "Blink",
-                "supports": ["Cooldown Recovery II", "Second Wind II"],
-                "notes_pt": "Blink com Cooldown Recovery II substitui Pounce para manter 100% de uptime na forma Wyvern.",
-            },
-            {
-                "group": "Corpse Sustain (2L)",
+                "group": "Corpse Sustain (3L)",
                 "active_gem": "Devour",
                 "supports": ["Rapid Attacks II", "Charge Profusion II"],
                 "notes_pt": "Consome corpos entre packs mantendo Power Charges e vida sempre cheios.",
             },
             {
-                "group": "Herald Chain (4L — Spirit)",
+                "group": "Herald Chain (4L — 30 Spirit)",
                 "active_gem": "Herald of Ice",
                 "supports": ["Magnified Area II", "Cold Attunement", "Cold Exposure", "Biting Frost II"],
-                "notes_pt": "Explode mobs congelados/chilled (via Polcirkeln) acelerando drasticamente o clear de T16.",
+                "notes_pt": "30 Spirit: explode mobs congelados/chilled (via Polcirkeln) acelerando drasticamente o clear de T16.",
+            },
+            {
+                "group": "Mobility (3L — 60 Spirit)",
+                "active_gem": "Blink",
+                "supports": ["Cooldown Recovery II", "Second Wind II"],
+                "notes_pt": "60 Spirit: substitui Pounce no Endgame (90+ Spirit total c/ Herald) mantendo 100% de uptime na forma Wyvern.",
             },
         ],
         "synergy_deep_dive": {

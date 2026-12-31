@@ -1,5 +1,6 @@
 from datetime import datetime, timezone
 import glob
+import json
 import os
 import re
 import time
@@ -16,6 +17,7 @@ try:
         Trade2RateLimitError,
         _update_rate_limit_from_headers,
         format_rate_limit_wait,
+        get_trade2_quota_status,
         get_trade2_rate_limit_remaining,
         register_trade2_rate_limit_ban,
         wait_for_trade2_pacing,
@@ -28,6 +30,7 @@ except ImportError:
         Trade2RateLimitError,
         _update_rate_limit_from_headers,
         format_rate_limit_wait,
+        get_trade2_quota_status,
         get_trade2_rate_limit_remaining,
         register_trade2_rate_limit_ban,
         wait_for_trade2_pacing,
@@ -1642,13 +1645,13 @@ def _execute_upgrade_trade2_search(
     seen_ids=None,
     dedupe_unique_names=False,
     max_per_unique_name=2,
-    max_fetch_chunks=2,
+    max_fetch_chunks=1,
 ):
-    wait_for_trade2_pacing()
+    wait_for_trade2_pacing(endpoint="search")
     lq = urllib.parse.quote(league)
     search_url = f"{TRADE2_BASE}/search/poe2/{lq}"
     resp = _UPGRADE_SESSION.post(search_url, json={"query": query_obj, "sort": sort_obj}, timeout=12)
-    _update_rate_limit_from_headers(resp.headers)
+    _update_rate_limit_from_headers(resp.headers, endpoint="search")
     if resp.status_code == 429:
         ra = resp.headers.get("Retry-After")
         wait_s = register_trade2_rate_limit_ban(float(ra) if ra else 60.0)
@@ -1663,22 +1666,23 @@ def _execute_upgrade_trade2_search(
     if not raw_ids:
         return total, qid, []
 
+    cap_chunks = max(1, min(int(max_fetch_chunks or 1), 2))
     if dedupe_unique_names:
-        ids_pool = raw_ids[: max(max_candidates, int(max_fetch_chunks) * 10)]
+        ids_pool = raw_ids[: min(max(max_candidates, cap_chunks * 10), cap_chunks * 10)]
     else:
-        ids_pool = raw_ids[:max_candidates]
+        ids_pool = raw_ids[: min(max_candidates, cap_chunks * 10)]
 
     fetched = []
     unique_name_counts = {}
-    # API Trade2 aceita até 10 IDs por chamada /fetch
+    # API Trade2 aceita até 10 IDs por chamada /fetch (bucket 'fetch' isolado de 'search'!)
     for i in range(0, len(ids_pool), 10):
         if len(fetched) >= max_candidates:
             break
-        wait_for_trade2_pacing()
+        wait_for_trade2_pacing(endpoint="fetch")
         chunk = ids_pool[i:i + 10]
         fetch_url = f"{TRADE2_BASE}/fetch/{','.join(chunk)}?query={qid}"
         rf = _UPGRADE_SESSION.get(fetch_url, timeout=12)
-        _update_rate_limit_from_headers(rf.headers)
+        _update_rate_limit_from_headers(rf.headers, endpoint="fetch")
         if rf.status_code == 429:
             ra = rf.headers.get("Retry-After")
             wait_s = register_trade2_rate_limit_ban(float(ra) if ra else 60.0)
@@ -1722,7 +1726,7 @@ def search_and_rank_upgrades(
     min_sockets=None,
     equipped_slots=None,
     required_mods=None,
-    max_candidates=30,
+    max_candidates=10,
     progress_cb=None,
 ):
     """Wrapper seguro que alterna e restaura o Weapon Set 2 no PoB2 automaticamente quando necessário."""
@@ -1775,20 +1779,30 @@ def _search_and_rank_upgrades_impl(
     min_sockets=None,
     equipped_slots=None,
     required_mods=None,
-    max_candidates=30,
+    max_candidates=10,
     progress_cb=None,
 ):
     """
-    Pipeline completo do PoB2 Upgrade Finder (multi-ângulo sem login + Únicos + proteção real contra HTTP 429):
-      1. Verifica cache (60s) e cooldown de rate-limit da GGG antes de bater na API
+    Pipeline completo do PoB2 Upgrade Finder (governança rígida anti-429 + PoB2 headless):
+      1. Verifica cache (60s) e cota/cooldown real da GGG antes de bater na API
       2. Calcula os pesos reais de cada atributo na SUA build via PoB2 headless (~200ms)
-      3. Executa busca multi-ângulo com economia de cota no Trade2 oficial (Raros + ângulo dedicado de Únicos)
-      4. Simula TODOS os candidatos (Raros e Únicos) no PoB2 e devolve o ranking exato (+% EHP / +% Full DPS)
+      3. Executa busca enxuta no Trade2 oficial (1 /search + 1 /fetch por padrão; +1 único opcional se houver cota sobrando)
+      4. Simula todos os candidatos no PoB2 e devolve o ranking exato (+% EHP / +% Full DPS)
     """
     t0 = time.perf_counter()
+    max_candidates = max(1, min(int(max_candidates or 10), 14))
     slot_spec = _resolve_slot_spec(slot_key, weapon_category=weapon_category, equipped_slots=equipped_slots)
     category = slot_spec["category"]
     req_list = [rm for rm in (required_mods or []) if rm and _normalize_req_mod_ids(rm.get("id"))]
+    is_boots_slot = (slot_key or "").strip().lower() == "boots" or category == "armour.boots"
+    effective_req_list = list(req_list)
+    if is_boots_slot:
+        has_ms = any(
+            "explicit.stat_2250533757" in _normalize_req_mod_ids(rm.get("id"))
+            for rm in effective_req_list
+        )
+        if not has_ms:
+            effective_req_list.append({"id": "explicit.stat_2250533757", "min": 10})
     arm_base_key = (armour_base_type or "").strip().lower()
     rmode = (rarity_mode or "all").strip().lower()
     if rmode not in ("all", "unique", "rare"):
@@ -1813,7 +1827,7 @@ def _search_and_rank_upgrades_impl(
         tuple(sorted(((eq_slot_info or {}).get("stats") or {}).items())),
         getattr(engine, "current_build_path", "") or "",
     )
-    req_sig = tuple((tuple(_normalize_req_mod_ids(r.get("id"))), float(r.get("min") or 0)) for r in req_list)
+    req_sig = tuple((tuple(_normalize_req_mod_ids(r.get("id"))), float(r.get("min") or 0)) for r in effective_req_list)
 
     # Cache curto (60s) para cliques repetidos nos mesmos parâmetros não gastarem cota da GGG
     cache_key = (
@@ -1883,21 +1897,37 @@ def _search_and_rank_upgrades_impl(
         req_lbl = (" | Exigindo: " + ", ".join(f"{r.get('label', 'Mod')} ≥ {r.get('min', 1)}" for r in req_list)) if req_list else ""
         progress_cb(f"Busca multi-ângulo no Trade2 ({league}) • Pesos: {top_lbls}{base_lbl}{rar_lbl}{req_lbl}...")
 
-    plans = _build_multi_angle_plans(
+    all_plans = _build_multi_angle_plans(
         category=category,
         probed_weights=probed_weights,
         objective=objective,
         max_level=max_level,
-        required_mods=req_list,
+        required_mods=effective_req_list,
         armour_base_type=arm_base_key,
         rarity_mode=rmode,
         equipped_slot_info=eq_slot_info,
     )
 
+    # Governança estrita anti-429: no máximo 1 plano principal de /search por clique
+    # (+ 1 plano opcional de Únicos em modo 'all' somente se houver cota confortável).
+    plans = []
+    if all_plans:
+        primary_plan = dict(all_plans[0])
+        primary_plan["limit"] = min(10, max_candidates)
+        primary_plan["max_fetch_chunks"] = 1
+        plans.append(primary_plan)
+        if rmode == "all":
+            uniq_plan = next((p for p in all_plans if p.get("is_unique_angle")), None)
+            if uniq_plan:
+                up = dict(uniq_plan)
+                up["limit"] = min(4, max(2, max_candidates - 6))
+                up["max_fetch_chunks"] = 1
+                plans.append(up)
+
     seen_ids = set()
     fetched_entries = []
     rare_entries_count = 0
-    rare_cap = max(12, max_candidates - 6) if rmode == "all" else max_candidates
+    rare_cap = max(6, max_candidates - 4) if (rmode == "all" and len(plans) > 1) else max_candidates
     total_matched = 0
     primary_qid = ""
     rate_limit_hit = None
@@ -1906,13 +1936,13 @@ def _search_and_rank_upgrades_impl(
         is_uniq = bool(plan.get("is_unique_angle"))
         if len(fetched_entries) >= max_candidates:
             break
-        if not is_uniq:
-            # Reserva espaço (6 slots) para o ângulo dedicado de Únicos no modo "Todos"
-            if rare_entries_count >= rare_cap:
+        if is_uniq and idx_p > 0:
+            # Só gasta um 2º /search de Únicos se a cota da janela de 60s estiver folgada
+            q_stat = get_trade2_quota_status("search")
+            if q_stat.get("cooldown_sec", 0) > 0 or q_stat.get("remaining", 0) < 5:
                 continue
-        elif rmode == "unique" and idx_p >= 1 and len(fetched_entries) >= 14:
-            # Em Somente Únicos, se o 1º ângulo já trouxe 14+ Únicos distintos, economiza 2º /search
-            break
+        if not is_uniq and rare_entries_count >= rare_cap:
+            continue
 
         q_obj, sort_obj = _build_trade2_upgrade_query(
             category=category,
@@ -1922,7 +1952,7 @@ def _search_and_rank_upgrades_impl(
             max_level=max_level,
             instant_buyout=instant_buyout,
             min_count=plan["min_count"],
-            required_mods=req_list,
+            required_mods=effective_req_list,
             extra_and_filters=plan["extra_and"],
             sort_override=plan["sort"],
             armour_base_type=arm_base_key,
@@ -1948,10 +1978,10 @@ def _search_and_rank_upgrades_impl(
                 max_candidates=want_n,
                 seen_ids=seen_ids,
                 dedupe_unique_names=bool(plan.get("dedupe_unique_names")),
-                max_fetch_chunks=int(plan.get("max_fetch_chunks") or 2),
+                max_fetch_chunks=1,
             )
-            # Se um piso dinâmico calibrado pelo item equipado ficou estrito demais (< 4 itens), relaxa automaticamente!
-            if len(chunk_entries) < 4 and plan.get("relaxed_extra_and"):
+            # Relaxa somente se retornou ZERO itens e ainda há cota livre
+            if len(chunk_entries) == 0 and plan.get("relaxed_extra_and") and get_trade2_quota_status("search").get("remaining", 0) >= 3:
                 q_rel, sort_rel = _build_trade2_upgrade_query(
                     category=category,
                     probed_weights=probed_weights,
@@ -1960,7 +1990,7 @@ def _search_and_rank_upgrades_impl(
                     max_level=max_level,
                     instant_buyout=instant_buyout,
                     min_count=plan["min_count"],
-                    required_mods=req_list,
+                    required_mods=effective_req_list,
                     extra_and_filters=plan["relaxed_extra_and"],
                     sort_override=plan["sort"],
                     armour_base_type=arm_base_key,
@@ -1968,16 +1998,16 @@ def _search_and_rank_upgrades_impl(
                     corrupted_mode=cmode,
                     min_ilvl=ilvl_min_val,
                     min_sockets=sock_min_val,
+                    item_base_type=jewel_base_filter,
                 )
-                time.sleep(0.8)
                 tot_r, qid_r, extra_entries = _execute_upgrade_trade2_search(
                     league=league,
                     query_obj=q_rel,
                     sort_obj=sort_rel,
-                    max_candidates=max(1, want_n - len(chunk_entries)),
-                    seen_ids=seen_ids | {e.get("id") for e in chunk_entries if e.get("id")},
+                    max_candidates=want_n,
+                    seen_ids=seen_ids,
                     dedupe_unique_names=bool(plan.get("dedupe_unique_names")),
-                    max_fetch_chunks=int(plan.get("max_fetch_chunks") or 2),
+                    max_fetch_chunks=1,
                 )
                 if tot_r > tot:
                     tot = tot_r
@@ -1985,7 +2015,7 @@ def _search_and_rank_upgrades_impl(
                     qid = qid_r
                 chunk_entries.extend(extra_entries)
         except Trade2RateLimitError as rl_err:
-            # PARE IMEDIATAMENTE em HTTP 429 — nunca tente outros ângulos ou retry!
+            # PARE IMEDIATAMENTE em cooldown preventivo ou HTTP 429
             rate_limit_hit = rl_err
             break
         except requests.HTTPError as http_err:
@@ -2005,7 +2035,7 @@ def _search_and_rank_upgrades_impl(
                     max_candidates=want_n,
                     seen_ids=seen_ids,
                     dedupe_unique_names=bool(plan.get("dedupe_unique_names")),
-                    max_fetch_chunks=int(plan.get("max_fetch_chunks") or 2),
+                    max_fetch_chunks=1,
                 )
             except Trade2RateLimitError as rl_err:
                 rate_limit_hit = rl_err
@@ -2026,11 +2056,9 @@ def _search_and_rank_upgrades_impl(
                 fetched_entries.append(ent)
                 if not is_uniq:
                     rare_entries_count += 1
-        if idx_p + 1 < len(plans) and len(fetched_entries) < max_candidates:
-            time.sleep(0.85)
 
-    # Fallback só se NÃO bateu rate-limit e retornou < 5 itens
-    if rate_limit_hit is None and len(fetched_entries) < 5:
+    # Fallback somente se retornou ZERO itens e há cota disponível
+    if rate_limit_hit is None and len(fetched_entries) == 0 and get_trade2_quota_status("search").get("remaining", 0) >= 2:
         fb_rarity = "unique" if rmode == "unique" else ("nonunique" if rmode == "rare" else "")
         q_fb, sort_fb = _build_trade2_upgrade_query(
             category=category,
@@ -2040,7 +2068,7 @@ def _search_and_rank_upgrades_impl(
             max_level=max_level,
             instant_buyout=instant_buyout,
             min_count=0,
-            required_mods=req_list,
+            required_mods=effective_req_list,
             sort_override={"price": "desc"},
             armour_base_type=arm_base_key,
             rarity_filter=fb_rarity,
@@ -2054,8 +2082,9 @@ def _search_and_rank_upgrades_impl(
                 league=league,
                 query_obj=q_fb,
                 sort_obj=sort_fb,
-                max_candidates=min(10, max_candidates - len(fetched_entries)),
+                max_candidates=min(10, max_candidates),
                 seen_ids=seen_ids,
+                max_fetch_chunks=1,
             )
             if tot > total_matched:
                 total_matched = tot
@@ -2077,7 +2106,8 @@ def _search_and_rank_upgrades_impl(
             "ok": False,
             "rate_limited": True,
             "retry_after_sec": rate_limit_hit.retry_after_sec,
-            "error": f"Limite da API da GGG atingido (HTTP 429). Aguarde {wait_str} antes de buscar novamente (não clique de novo para não estender o tempo).",
+            "quota": get_trade2_quota_status("search"),
+            "error": f"Proteção anti-429 ativa. Aguarde {wait_str} para a janela da API da GGG liberar (nenhuma chamada extra foi enviada).",
         }
 
     qid = primary_qid
@@ -2091,6 +2121,8 @@ def _search_and_rank_upgrades_impl(
         listing = entry.get("listing") or {}
         item_text = trade2_item_to_poe_text(item_obj, fallback_class=slot_spec["item_class"])
         if not item_text:
+            continue
+        if is_boots_slot and "movement speed" not in item_text.lower():
             continue
 
         comp = engine.compare_item(item_text)
@@ -2180,6 +2212,7 @@ def _search_and_rank_upgrades_impl(
     ranked.sort(key=lambda x: x["score"], reverse=True)
     for idx, item in enumerate(ranked, start=1):
         item["rank"] = idx
+        item["direct_trade_url"] = resolve_direct_item_trade2_url(league, item, fallback_url="")
 
     lq = urllib.parse.quote(league)
     trade_url = f"https://www.pathofexile.com/trade2/search/poe2/{lq}/{qid}" if qid else f"https://www.pathofexile.com/trade2/search/poe2/{lq}"
@@ -2198,6 +2231,7 @@ def _search_and_rank_upgrades_impl(
         "qid": qid,
         "elapsed_ms": int((time.perf_counter() - t0) * 1000),
         "partial_rate_limit": format_rate_limit_wait(rate_limit_hit.retry_after_sec) if rate_limit_hit else "",
+        "quota": get_trade2_quota_status("search"),
     }
     if ranked:
         _UPGRADE_SEARCH_CACHE[cache_key] = (time.time(), result_payload)
@@ -2206,8 +2240,9 @@ def _search_and_rank_upgrades_impl(
 
 def resolve_direct_item_trade2_url(league, upgrade_item, fallback_url=""):
     """
-    Gera um link direto da Trade2 API apontando EXCLUSIVAMENTE para o item selecionado
-    (vendedor + base + iLvl + preço exatos) para o jogador clicar em 'Travel to Hideout' sem procurar na lista!
+    Gera instantaneamente (0 chamadas à API da GGG / 0ms) um link direto do Trade2 (`?q=...`)
+    apontando EXCLUSIVAMENTE para o item selecionado (vendedor + base + iLvl + preço exatos)
+    para abrir direto na sessão autenticada do navegador do jogador!
     """
     if not isinstance(upgrade_item, dict):
         return fallback_url
@@ -2236,61 +2271,24 @@ def resolve_direct_item_trade2_url(league, upgrade_item, fallback_url=""):
         val_num = price_amt if (price_amt % 1) else int(price_amt)
         trade_filters["price"] = {"option": price_curr, "min": val_num, "max": val_num}
 
-    exact_stats = [
-        dict(f) for f in (upgrade_item.get("direct_stat_filters") or [])
-        if isinstance(f, dict) and f.get("id")
-    ][:4]
-
-    def _build_direct_query(stats_list):
-        q = {
-            "status": {"option": "any"},
-            "type": base_type,
-            "filters": {
-                "trade_filters": {"filters": trade_filters},
-            },
-            "stats": [{"type": "and", "filters": stats_list}],
-        }
-        if rarity == "UNIQUE" and item_name and item_name.lower() != base_type.lower():
-            q["name"] = item_name
-        if type_filters:
-            q["filters"]["type_filters"] = {"filters": type_filters}
-        return q
+    q = {
+        "status": {"option": "any"},
+        "type": base_type,
+        "filters": {
+            "trade_filters": {"filters": trade_filters},
+        },
+        "stats": [{"type": "and", "filters": []}],
+    }
+    if rarity == "UNIQUE" and item_name and item_name.lower() != base_type.lower():
+        q["name"] = item_name
+    if type_filters:
+        q["filters"]["type_filters"] = {"filters": type_filters}
 
     lq = urllib.parse.quote(league)
-    search_url = f"{TRADE2_BASE}/search/poe2/{lq}"
-
-    # Tenta primeiro com os mods exatos (id + min/max); se total==0 (ex: mod híbrido somado),
-    # relaxa para apenas IDs dos mods e, em último caso, só vendedor + base + iLvl + preço.
-    attempts = [exact_stats] if exact_stats else [[]]
-    if exact_stats and any("value" in f for f in exact_stats):
-        attempts.append([{"id": f["id"]} for f in exact_stats])
-    if exact_stats:
-        attempts.append([])
-
-    try:
-        for idx_att, st_list in enumerate(attempts):
-            if idx_att > 0:
-                time.sleep(0.55)
-            wait_for_trade2_pacing()
-            resp = _UPGRADE_SESSION.post(
-                search_url,
-                json={"query": _build_direct_query(st_list), "sort": {"price": "asc"}},
-                timeout=10,
-            )
-            _update_rate_limit_from_headers(resp.headers)
-            if resp.status_code == 429:
-                ra = resp.headers.get("Retry-After")
-                register_trade2_rate_limit_ban(float(ra) if ra else 60.0)
-                return fallback_url
-            if resp.ok:
-                data = resp.json() or {}
-                qid = data.get("id") or ""
-                total = int(data.get("total") or 0)
-                if qid and (total > 0 or idx_att == len(attempts) - 1):
-                    direct_url = f"https://www.pathofexile.com/trade2/search/poe2/{lq}/{qid}"
-                    upgrade_item["direct_trade_url"] = direct_url
-                    return direct_url
-    except Exception:
-        pass
-
-    return fallback_url
+    q_param = urllib.parse.quote(
+        json.dumps({"query": q, "sort": {"price": "asc"}}, separators=(",", ":")),
+        safe="",
+    )
+    direct_url = f"https://www.pathofexile.com/trade2/search/poe2/{lq}?q={q_param}"
+    upgrade_item["direct_trade_url"] = direct_url
+    return direct_url

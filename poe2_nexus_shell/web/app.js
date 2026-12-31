@@ -4,6 +4,7 @@
 
   const MODULE_LABELS = {
     workbench: 'Character Workbench',
+    upgrades: 'Procurar Itens & Upgrades',
     farm_hub: 'Farm Hub',
     vaal_temple: 'Templo Vaal 9×9',
     build_architect: 'Build Architect',
@@ -71,11 +72,20 @@
 
     const token = ++state.pendingLoadToken;
     const forceReload = Boolean(opts.forceReload);
+    const frameKey = targetMod === 'upgrades' ? 'workbench' : targetMod;
 
-    // Show kept-alive frame immediately if already mounted and URL hasn't changed
-    const existing = state.frames.get(targetMod);
+    // Show kept-alive frame immediately if already mounted and context hasn't changed
+    const existing = state.frames.get(frameKey);
     if (existing && !forceReload && !opts.contextChanged) {
-      state.frames.forEach((f, k) => f.classList.toggle('active', k === targetMod));
+      state.frames.forEach((f, k) => f.classList.toggle('active', k === frameKey));
+      if (frameKey === 'workbench' && existing.contentWindow) {
+        try {
+          existing.contentWindow.postMessage(
+            { type: 'nexus-workbench-tab', tab: targetMod === 'upgrades' ? 'upgrades' : 'home' },
+            '*',
+          );
+        } catch (_) {}
+      }
       showLoader(targetMod, false);
       $('suite-error')?.classList.add('hidden');
       return;
@@ -99,30 +109,39 @@
         return;
       }
 
-      let frame = state.frames.get(targetMod);
-      const prevUrl = state.frameUrls.get(targetMod) || '';
+      let frame = state.frames.get(frameKey);
+      const prevUrl = state.frameUrls.get(frameKey) || '';
       if (!frame) {
         frame = document.createElement('iframe');
         frame.className = 'module-frame';
-        frame.setAttribute('data-module-frame', targetMod);
+        frame.setAttribute('data-module-frame', frameKey);
         frame.setAttribute('title', MODULE_LABELS[targetMod] || targetMod);
         frame.addEventListener('load', () => {
-          if (state.activeModule === targetMod) {
-            showLoader(targetMod, false);
+          const activeKey = state.activeModule === 'upgrades' ? 'workbench' : state.activeModule;
+          if (activeKey === frameKey) {
+            showLoader(state.activeModule, false);
           }
         });
         $('suite-stage')?.appendChild(frame);
-        state.frames.set(targetMod, frame);
+        state.frames.set(frameKey, frame);
       }
 
       if (forceReload || prevUrl !== data.url) {
-        state.frameUrls.set(targetMod, data.url);
+        state.frameUrls.set(frameKey, data.url);
         frame.src = data.url;
       } else {
+        if (frameKey === 'workbench' && frame.contentWindow) {
+          try {
+            frame.contentWindow.postMessage(
+              { type: 'nexus-workbench-tab', tab: targetMod === 'upgrades' ? 'upgrades' : 'home' },
+              '*',
+            );
+          } catch (_) {}
+        }
         showLoader(targetMod, false);
       }
 
-      state.frames.forEach((f, k) => f.classList.toggle('active', k === targetMod));
+      state.frames.forEach((f, k) => f.classList.toggle('active', k === frameKey));
     } catch (err) {
       if (token === state.pendingLoadToken) {
         showError(err.message || String(err));

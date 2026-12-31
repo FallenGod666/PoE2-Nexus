@@ -34,7 +34,7 @@ DEFAULT_HOST = "127.0.0.1"
 DEFAULT_PORT = 8760
 SSE_KEEPALIVE_SEC = 15.0
 
-VALID_MODULES = ("workbench", "farm_hub", "vaal_temple", "build_architect", "copilot")
+VALID_MODULES = ("workbench", "upgrades", "farm_hub", "vaal_temple", "build_architect", "copilot")
 
 
 def get_web_dir() -> Path:
@@ -140,14 +140,15 @@ class NexusShellHTTPServer(ThreadingHTTPServer):
         clean_build = str(build_path or "").strip()
 
         try:
-            if mod == "workbench":
+            if mod in ("workbench", "upgrades"):
                 ctrl = _import_controller("workbench_bridge", "get_workbench_controller")
                 if ctrl is None:
                     return False, "Character Workbench indisponível."
                 base = ctrl.ensure_started()
-                url = f"{base}/"
+                params: Dict[str, str] = {"tab": "upgrades" if mod == "upgrades" else "home"}
                 if clean_build:
-                    url += "?" + urllib.parse.urlencode({"build": clean_build})
+                    params["build"] = clean_build
+                url = f"{base}/?" + urllib.parse.urlencode(params)
             elif mod in ("farm_hub", "vaal_temple"):
                 ctrl = _import_controller("farm_hub_bridge", "get_farm_hub_controller")
                 if ctrl is None:

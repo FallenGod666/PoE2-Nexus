@@ -9,8 +9,8 @@
 Entregar uma interface 60 FPS dark-luxury inspirada no fluxo do **Solved Exile** rodando **100% local e offline (~50ms por recálculo)** sobre o motor de cálculo headless do **Path of Building Community (PoE2) — Licença MIT**, permitindo ao jogador inspecionar e manipular seu personagem (itens, gemas, configurações de combate e impacto de DPS/EHP por slot) sem precisar abrir a janela desktop do PoB2.
 
 ## 2. Contrato Estrito de Produção (Verificado pelo QA Gate Pipeline)
-- ACTIVE_UI_TABS: home, tree, items, skills, config, optimizer
-- REQUIRED_FILES: SPEC.md, engine_manager.py, icon_resolver.py, workbench_bridge.lua, workbench_engine.py, workbench_optimizer.py, server.py, run_workbench.py, test_workbench.py, web/index.html, web/styles.css, web/app.js
+- ACTIVE_UI_TABS: home, tree, items, skills, config, upgrades
+- REQUIRED_FILES: SPEC.md, engine_manager.py, icon_resolver.py, workbench_bridge.lua, workbench_engine.py, upgrade_bridge.py, server.py, run_workbench.py, test_workbench.py, web/index.html, web/styles.css, web/app.js
 - **Zero Demo Tabs / Zero Demo Routes:** Nenhuma aba `demo`, `/demo`, `sandbox`, `debug` ou itens fictícios em produção.
 - **Zero CDN:** 100% dos assets (`index.html`, `styles.css`, `app.js`) locais; nenhuma URL de CDN em HTML/CSS.
 - **100% GGG ToS-Safe:** Zero leitura de memória, zero automação de gameplay, zero spoofing de OAuth de terceiros.
@@ -54,14 +54,15 @@ Entregar uma interface 60 FPS dark-luxury inspirada no fluxo do **Solved Exile**
    - `POST /api/items/preview`
    - `POST /api/items/equip`
    - `POST /api/items/unequip`
-   - `POST /api/optimizer/audit`
-   - `POST /api/optimizer/run`
-   - `GET  /api/optimizer/job`
-   - `POST /api/optimizer/open-item`
+   - `GET  /api/upgrades/meta`
+   - `POST /api/upgrades/search`
+   - `GET  /api/upgrades/job`
+   - `POST /api/upgrades/open-item`
+   - `POST /api/upgrades/open-search`
    - `POST /api/trade/open-slot`
    - `GET  /api/icon`
 6. `run_workbench.py` — Launcher standalone (`--port 8795`, `--no-browser`) abrindo janela Edge/Chrome `--app` sem barras.
-7. `web/index.html`, `web/styles.css`, `web/app.js` — Cockpit 3 colunas estilo Solved Exile (Sidebar fixa de stats à esquerda, 6 abas no centro — Home, Tree 60 FPS, Items, Skills, Config, Otimizar Build — e Inspector de item dark-fantasy à direita).
+7. `web/index.html`, `web/styles.css`, `web/app.js` — Cockpit estilo Solved Exile (Sidebar fixa de stats à esquerda e 6 abas no centro — Home, Tree 60 FPS, Items, Skills, Config, Procurar Upgrades).
 
 ## 4. Fora do Escopo Atual (Explicitado no Release Packet)
 - Sincronização OAuth direta com conta GGG (aguardando GGG reabrir registros OAuth).

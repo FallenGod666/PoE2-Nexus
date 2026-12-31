@@ -837,6 +837,10 @@
     if (maxBtn) {
       maxBtn.setAttribute('href', b.maxroll_url || 'https://maxroll.gg/poe2/build-guides');
     }
+    const ninjaBtn = $('btn-open-poeninja');
+    if (ninjaBtn) {
+      ninjaBtn.setAttribute('href', 'https://poe.ninja/poe2/builds');
+    }
   }
 
   function switchDetailTab(tabName, shouldPersist) {
@@ -1280,10 +1284,17 @@
           );
         }).join('');
 
+        const spTotal = Number(stageObj.total_spirit_reserved || 0);
+        const spCap = Number(stageObj.stage_spirit_cap || 0);
+        const spBadgeHtml = spTotal > 0
+          ? '<span class="badge-pill badge-spirit">🔮 Spirit: ' + spTotal + (spCap > 0 && spCap < 900 ? ' / ' + spCap + ' (Campanha)' : ' Spirit') + '</span>'
+          : '';
+
         stageGuideEl.innerHTML =
           '<div class="gems-stage-card">' +
             '<div class="gems-stage-hdr">' +
               '<span class="badge-pill badge-gold">' + escapeHtml(stageObj.stage_badge_pt || ('Lvl ' + lvl)) + '</span>' +
+              spBadgeHtml +
               '<h3 class="gems-stage-title">' + escapeHtml(stageObj.title_pt || 'Progressão de Gemas') + '</h3>' +
             '</div>' +
             (stageObj.summary_pt ? '<p class="gems-stage-summary">' + escapeHtml(stageObj.summary_pt) + '</p>' : '') +
@@ -1332,10 +1343,11 @@
               '<span class="gem-link-arrow">→</span><span class="gem-support-pill">' + escapeHtml(sup) + '</span>'
             ).join('');
 
+          const spCost = Number(g.spirit_cost || 0);
           const badgesHtml =
             '<div class="gem-hdr-badges">' +
               (isSpirit
-                ? '<span class="badge-pill badge-spirit">✨ SPIRIT</span>'
+                ? '<span class="badge-pill badge-spirit">✨ ' + (spCost > 0 ? (spCost + ' SPIRIT') : 'SPIRIT') + '</span>'
                 : '<span class="badge-pill badge-gold">' + sockCount + 'L</span>') +
               (g.gem_tier_hint ? '<span class="gem-tier-chip mono">' + escapeHtml(g.gem_tier_hint) + '</span>' : '') +
             '</div>';

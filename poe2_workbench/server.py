@@ -29,7 +29,7 @@ if not getattr(sys, "frozen", False):
     if _r not in sys.path:
         sys.path.insert(0, _r)
 
-from poe2_workbench import engine_manager, icon_resolver, workbench_optimizer
+from poe2_workbench import engine_manager, icon_resolver, upgrade_bridge
 from poe2_workbench.workbench_engine import WorkbenchEngine
 
 try:
@@ -157,7 +157,7 @@ class WorkbenchHTTPServer(ThreadingHTTPServer):
             self._tree_bytes = loader.get_compact_graph_json_bytes()
             return self._tree_bytes
 
-    def resolve_active_xml_for_optimizer(self) -> str:
+    def resolve_active_xml_for_upgrades(self) -> str:
         """Return active XML path (writing a temp snapshot if user made unsaved edits)."""
         cur_path = self.engine.loaded_path
         if not cur_path:
@@ -165,7 +165,7 @@ class WorkbenchHTTPServer(ThreadingHTTPServer):
         if self.engine.is_dirty:
             xml_text = self.engine.export_xml_text()
             if xml_text:
-                tmp_file = Path(tempfile.gettempdir()) / "poe2_nexus_workbench_live_opt.xml"
+                tmp_file = Path(tempfile.gettempdir()) / "poe2_nexus_workbench_live_upg.xml"
                 tmp_file.write_text(xml_text, encoding="utf-8")
                 return str(tmp_file)
         return cur_path
@@ -325,13 +325,26 @@ class WorkbenchRequestHandler(BaseHTTPRequestHandler):
                 pass
             return
 
-        if path == "/api/optimizer/job":
+        if path == "/api/upgrades/meta":
+            qs = urllib.parse.parse_qs(parsed.query)
+            league = (qs.get("league") or [DEFAULT_LEAGUE])[0].strip() or DEFAULT_LEAGUE
+            bpath = self.server.resolve_active_xml_for_upgrades()
+            snap = self.server.engine.get_snapshot() if bpath else None
+            meta = upgrade_bridge.get_upgrades_meta(
+                build_path=bpath,
+                snapshot=snap if isinstance(snap, dict) and snap.get("ok") else None,
+                league=league,
+            )
+            self._send_json(HTTPStatus.OK, meta)
+            return
+
+        if path == "/api/upgrades/job":
             qs = urllib.parse.parse_qs(parsed.query)
             job_id = (qs.get("id") or [""])[0].strip()
             if not job_id:
                 self._send_json(HTTPStatus.BAD_REQUEST, {"ok": False, "error": "id required"})
                 return
-            st = workbench_optimizer.get_job_status(job_id)
+            st = upgrade_bridge.get_upgrade_job(job_id)
             if not st:
                 self._send_json(HTTPStatus.NOT_FOUND, {"ok": False, "error": "job_not_found"})
                 return
@@ -423,62 +436,41 @@ class WorkbenchRequestHandler(BaseHTTPRequestHandler):
             self._send_json(HTTPStatus.OK if res.get("ok") else HTTPStatus.BAD_REQUEST, res)
             return
 
-        if path == "/api/optimizer/audit":
-            bpath = str(body.get("build_path") or "").strip() or self.server.resolve_active_xml_for_optimizer()
+        if path == "/api/upgrades/search":
+            bpath = str(body.get("build_path") or "").strip() or self.server.resolve_active_xml_for_upgrades()
             if not bpath:
                 self._send_json(HTTPStatus.BAD_REQUEST, {"ok": False, "error": "Carregue uma build primeiro."})
                 return
+            snap = self.server.engine.get_snapshot()
+            params = dict(body)
+            params["build_path"] = bpath
             try:
-                aud = workbench_optimizer.audit_build(bpath)
-                self._send_json(HTTPStatus.OK, {"ok": True, "audit": aud})
-            except Exception as exc:
-                self._send_json(HTTPStatus.BAD_REQUEST, {"ok": False, "error": str(exc)})
-            return
-
-        if path == "/api/optimizer/run":
-            bpath = str(body.get("build_path") or "").strip() or self.server.resolve_active_xml_for_optimizer()
-            if not bpath:
-                self._send_json(HTTPStatus.BAD_REQUEST, {"ok": False, "error": "Carregue uma build primeiro."})
-                return
-            params = {
-                "build_path": bpath,
-                "budget_amount": float(body.get("budget_amount") or body.get("budget_div") or 10.0),
-                "budget_currency": str(body.get("budget_currency") or "exalted"),
-                "max_level": int(body.get("max_level")) if body.get("max_level") is not None else None,
-                "goal": str(body.get("goal") or "balanced"),
-                "min_ele_res": int(body.get("min_ele_res") if body.get("min_ele_res") is not None else 75),
-                "min_chaos_res": int(body.get("min_chaos_res") if body.get("min_chaos_res") is not None else 0),
-                "keep_attributes": bool(body.get("keep_attributes", True)),
-                "keep_spirit": bool(body.get("keep_spirit", True)),
-                "use_live_trade": bool(body.get("use_live_trade", True)),
-                "scope": str(body.get("scope") or "equipment"),
-                "has_ring3": bool(body.get("has_ring3", False)),
-                "league": str(body.get("league") or DEFAULT_LEAGUE),
-            }
-            if isinstance(body.get("slots"), list) and body["slots"]:
-                params["slots"] = [str(s) for s in body["slots"]]
-            try:
-                job_id = workbench_optimizer.start_optimization_job(params)
+                job_id = upgrade_bridge.start_upgrade_search_job(
+                    params,
+                    snapshot=snap if isinstance(snap, dict) and snap.get("ok") else None,
+                )
                 self._send_json(HTTPStatus.OK, {"ok": True, "job_id": job_id})
             except Exception as exc:
                 self._send_json(HTTPStatus.BAD_REQUEST, {"ok": False, "error": str(exc)})
             return
 
-        if path == "/api/optimizer/open-item":
-            live_key = str(body.get("live_item_key") or "").strip()
-            fallback_url = str(body.get("trade_url") or "").strip()
-            slot = str(body.get("slot") or "").strip()
+        if path == "/api/upgrades/open-item":
+            league = str(body.get("league") or DEFAULT_LEAGUE).strip() or DEFAULT_LEAGUE
+            item_obj = body.get("item") if isinstance(body.get("item"), dict) else {}
+            fallback_url = str(body.get("fallback_url") or body.get("trade_url") or "").strip()
             dry_run = bool(body.get("dry_run", False))
-            dedupe_key = f"item:{live_key or fallback_url or slot}"
+            dedupe_key = f"upg-item:{item_obj.get('listing_id') or item_obj.get('direct_trade_url') or fallback_url}"
 
             if not self.server.acquire_open_slot(dedupe_key, cooldown_sec=3.0):
                 self._send_json(HTTPStatus.OK, {"ok": True, "opened": False, "deduped": True})
                 return
 
             try:
-                final_url = workbench_optimizer.resolve_exact_item_url(live_key, fallback_url)
+                final_url = str(item_obj.get("direct_trade_url") or "").strip()
                 if not final_url:
-                    final_url = _resolve_trade2_slot_url(slot or "Ring 1")
+                    final_url = upgrade_bridge.resolve_direct_item_url(league, item_obj, fallback_url=fallback_url)
+                if not final_url:
+                    final_url = fallback_url or _resolve_trade2_slot_url(str(item_obj.get("slot_label") or "Ring 1"), league=league)
                 if not dry_run:
                     try:
                         if hasattr(os, "startfile"):
@@ -489,6 +481,32 @@ class WorkbenchRequestHandler(BaseHTTPRequestHandler):
                         webbrowser.open(final_url, new=2)
                 self.server.release_open_slot(dedupe_key, opened=True)
                 self._send_json(HTTPStatus.OK, {"ok": True, "opened": True, "deduped": False, "url": final_url})
+            except Exception as exc:
+                self.server.release_open_slot(dedupe_key, opened=False)
+                self._send_json(HTTPStatus.BAD_REQUEST, {"ok": False, "error": str(exc)})
+            return
+
+        if path == "/api/upgrades/open-search":
+            url = str(body.get("url") or "").strip()
+            dry_run = bool(body.get("dry_run", False))
+            if not url or not url.startswith("https://www.pathofexile.com/trade2/"):
+                self._send_json(HTTPStatus.BAD_REQUEST, {"ok": False, "error": "URL do Trade2 inválida."})
+                return
+            dedupe_key = f"upg-search:{url}"
+            if not self.server.acquire_open_slot(dedupe_key, cooldown_sec=2.5):
+                self._send_json(HTTPStatus.OK, {"ok": True, "opened": False, "deduped": True})
+                return
+            try:
+                if not dry_run:
+                    try:
+                        if hasattr(os, "startfile"):
+                            os.startfile(url)  # type: ignore[attr-defined]
+                        else:
+                            webbrowser.open(url, new=2)
+                    except Exception:
+                        webbrowser.open(url, new=2)
+                self.server.release_open_slot(dedupe_key, opened=True)
+                self._send_json(HTTPStatus.OK, {"ok": True, "opened": True, "deduped": False, "url": url})
             except Exception as exc:
                 self.server.release_open_slot(dedupe_key, opened=False)
                 self._send_json(HTTPStatus.BAD_REQUEST, {"ok": False, "error": str(exc)})
