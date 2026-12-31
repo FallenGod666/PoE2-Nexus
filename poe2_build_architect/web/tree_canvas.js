@@ -144,8 +144,41 @@
       this._needsDraw = false;
       this._destroyed = false;
 
+      // Official PoB2 WebP sprite atlases (ascendancy portraits + 620 passive icons)
+      this._assetsStarted = false;
+      this._manifest = null;
+      this._ascImg = null;
+      this._actImg = null;
+      this._disImg = null;
+
       this._bindEvents();
       this.resize();
+      this._loadSpriteAtlases();
+    }
+
+    _loadSpriteAtlases() {
+      if (this._assetsStarted) return;
+      this._assetsStarted = true;
+      fetch('/api/tree/assets/manifest.json')
+        .then((r) => (r.ok ? r.json() : null))
+        .then((mf) => {
+          if (!mf || !mf.ok) return;
+          this._manifest = mf;
+          const loadImg = (url, prop) => {
+            const im = new Image();
+            im.decoding = 'async';
+            im.onload = () => {
+              this[prop] = im;
+              this.requestRender();
+            };
+            im.src = url;
+          };
+          loadImg('/api/tree/assets/ascendancies.webp', '_ascImg');
+          loadImg('/api/tree/assets/skills_active.webp', '_actImg');
+          loadImg('/api/tree/assets/skills_disabled.webp', '_disImg');
+          this.requestRender();
+        })
+        .catch(() => {});
     }
 
     /* ----------------------------------------------------------------------
@@ -167,8 +200,12 @@
       this.ascCenters = payload.asc_centers || {};
 
       const rawNodes = payload.nodes;
+      const iconTable = Array.isArray(payload.icons) ? payload.icons : [];
+      const nodeIcons = Array.isArray(payload.node_icons) ? payload.node_icons : [];
       for (let i = 0; i < rawNodes.length; i++) {
         const row = rawNodes[i];
+        const icIdx = i < nodeIcons.length ? Number(nodeIcons[i]) : -1;
+        const iconPath = (icIdx >= 0 && icIdx < iconTable.length) ? String(iconTable[icIdx]) : '';
         let node;
         if (Array.isArray(row)) {
           node = {
@@ -179,6 +216,7 @@
             type: Number(row[4]) || 0,
             asc: String(row[5] || ''),
             stats: Array.isArray(row[6]) ? row[6] : [],
+            icon: iconPath,
           };
         } else {
           node = {
@@ -189,6 +227,7 @@
             type: this._typeCodeFromString(row.type),
             asc: String(row.asc || row.ascendancyName || ''),
             stats: Array.isArray(row.stats) ? row.stats : [],
+            icon: iconPath || String(row.icon || ''),
           };
         }
 
@@ -222,9 +261,17 @@
         bucket.push(node);
       }
 
-      // Resolve edges with direct node references for 60 FPS zero-lookup draw loop
+      // Resolve edges with direct node references + official PoB2 curved arcs for 60 FPS draw loop
       this.edges = [];
       const rawEdges = Array.isArray(payload.edges) ? payload.edges : [];
+      const arcByIdx = new Map();
+      const rawArcs = Array.isArray(payload.edge_arcs) ? payload.edge_arcs : [];
+      for (let i = 0; i < rawArcs.length; i++) {
+        const ar = rawArcs[i];
+        if (Array.isArray(ar) && ar.length >= 4) {
+          arcByIdx.set(Number(ar[0]), { cx: Number(ar[1]), cy: Number(ar[2]), r: Number(ar[3]) });
+        }
+      }
       for (let i = 0; i < rawEdges.length; i++) {
         const e = rawEdges[i];
         let aId;
@@ -244,6 +291,18 @@
               a2: Number(e[6]),
               ccw: Boolean(e[7]),
             };
+          } else if (arcByIdx.has(i)) {
+            const ar = arcByIdx.get(i);
+            const na = this.nodeMap.get(aId);
+            const nb = this.nodeMap.get(bId);
+            if (na && nb && ar.r > 0) {
+              const a1 = Math.atan2(na.y - ar.cy, na.x - ar.cx);
+              const a2 = Math.atan2(nb.y - ar.cy, nb.x - ar.cx);
+              let diff = a2 - a1;
+              while (diff > Math.PI) diff -= Math.PI * 2;
+              while (diff < -Math.PI) diff += Math.PI * 2;
+              arc = { cx: ar.cx, cy: ar.cy, r: ar.r, a1, a2, ccw: diff < 0 };
+            }
           }
         } else if (e && typeof e === 'object') {
           aId = Number(e.a != null ? e.a : e.from);
@@ -870,6 +929,10 @@
       const visMaxY = this.cam.y + (h * 0.5) / scale + margin;
 
       const invScale = 1 / scale;
+      const curAscLow = String(this.activeAscName || '').toLowerCase();
+
+      // 0. Outer Class Arcs + Official PoB2 Ascendancy Medallion Portraits (no Lich/Abyssal Lich overlap!)
+      this._drawClassArcsAndAscendancies(ctx, visMinX, visMaxX, visMinY, visMaxY, scale, invScale, curAscLow);
 
       // 1. EDGES (batched by color tier for peak 60 FPS throughput!)
       const bgEdges = [];
@@ -885,6 +948,9 @@
         if (e.maxX < visMinX || e.minX > visMaxX || e.maxY < visMinY || e.minY > visMaxY) {
           continue;
         }
+        const ascEdge = (e.a.asc || e.b.asc || '').toLowerCase();
+        if (ascEdge === 'abyssal lich' && curAscLow !== 'abyssal lich') continue;
+        if (ascEdge === 'lich' && curAscLow === 'abyssal lich') continue;
         const idA = e.a.id;
         const idB = e.b.id;
 
@@ -912,23 +978,34 @@
         }
       }
 
-      this._strokeEdgeBatch(ctx, bgEdges, COLORS.edgeBg, Math.max(14, 1.0 * invScale));
-      this._strokeEdgeBatch(ctx, ascBgEdges, COLORS.edgeAscBg, Math.max(14, 1.0 * invScale));
+      this._strokeEdgeBatch(ctx, bgEdges, 'rgba(116, 134, 160, 0.34)', Math.max(15, 0.95 * invScale));
+      this._strokeEdgeBatch(ctx, ascBgEdges, 'rgba(155, 135, 195, 0.34)', Math.max(15, 0.95 * invScale));
       this._strokeEdgeBatch(ctx, futureEdges, COLORS.edgeFuture, Math.max(22, 1.8 * invScale));
       this._strokeEdgeBatch(ctx, extraEdges, COLORS.edgeExtra, Math.max(26, 2.2 * invScale));
+      this._strokeEdgeBatch(ctx, earlierEdges, 'rgba(16, 185, 129, 0.28)', Math.max(58, 4.6 * invScale));
       this._strokeEdgeBatch(ctx, earlierEdges, COLORS.edgeEarlier, Math.max(30, 2.6 * invScale));
+      this._strokeEdgeBatch(ctx, newEdges, 'rgba(245, 178, 52, 0.32)', Math.max(66, 5.2 * invScale));
       this._strokeEdgeBatch(ctx, newEdges, COLORS.edgeNew, Math.max(36, 3.2 * invScale));
 
-      // 2. NODES (Layer 1: Unallocated background, Layer 2: Future, Layer 3: Active/Compare/Search)
+      // 2. NODES (Official PoE2 Sprite Icons + Ornate Frames)
       const activeNodes = [];
       const searchNodes = [];
       const nodes = this.nodes;
       const strokeBase = Math.max(8, 1.15 * invScale);
+      const mf = this._manifest;
+      const iconMap = mf ? mf.icons : null;
+      const iconTile = mf ? mf.icon_tile : 48;
+      const useIcons = Boolean(iconMap && this._actImg && this._disImg);
 
       for (let i = 0; i < nodes.length; i++) {
         const n = nodes[i];
         if (n.x < visMinX || n.x > visMaxX || n.y < visMinY || n.y > visMaxY) {
           continue;
+        }
+        if (n.asc) {
+          const alow = n.asc.toLowerCase();
+          if (alow === 'abyssal lich' && curAscLow !== 'abyssal lich') continue;
+          if (alow === 'lich' && curAscLow === 'abyssal lich') continue;
         }
         const isMatch = this.searchMatchSet.has(n.id);
         if (isMatch) searchNodes.push(n);
@@ -944,23 +1021,30 @@
           continue;
         }
 
-        // Fast background node draw
-        const r = Math.max(n.radius, 1.6 * invScale);
-        ctx.fillStyle = n.asc
-          ? COLORS.nodeAscBgFill
-          : (n.type === TYPE_KEYSTONE ? COLORS.nodeKeystoneBgFill : (n.type === TYPE_NOTABLE ? COLORS.nodeNotableBgFill : COLORS.nodeBgFill));
+        // Background node with real dimmed PoE2 icon when large enough
+        const r = Math.max(n.radius, 1.7 * invScale);
+        const screenR = r * scale;
+        ctx.fillStyle = n.type === TYPE_JEWEL ? '#0b1626' : '#0f1625';
         ctx.strokeStyle = n.asc
-          ? COLORS.nodeAscBgStroke
-          : (n.type === TYPE_KEYSTONE ? COLORS.nodeKeystoneBgStroke : (n.type === TYPE_NOTABLE ? COLORS.nodeNotableBgStroke : COLORS.nodeBgStroke));
+          ? '#7c5ca8'
+          : (n.type === TYPE_KEYSTONE ? '#b97a45' : (n.type === TYPE_NOTABLE ? '#8b7346' : (n.type === TYPE_JEWEL ? '#38bdf8' : '#475569')));
         ctx.lineWidth = strokeBase;
         this._drawNodeShape(ctx, n.x, n.y, r, n.type);
         ctx.fill();
-        if (scale >= 0.028 || n.type !== TYPE_SMALL) {
+        if (useIcons && n.icon && screenR >= 3.0) {
+          const ic = iconMap[n.icon];
+          if (ic) {
+            const ir = r * 0.88;
+            ctx.drawImage(this._disImg, ic[0] * iconTile, ic[1] * iconTile, iconTile, iconTile, n.x - ir, n.y - ir, ir * 2, ir * 2);
+          }
+        }
+        if (scale >= 0.025 || n.type !== TYPE_SMALL) {
+          this._drawNodeShape(ctx, n.x, n.y, r, n.type);
           ctx.stroke();
         }
       }
 
-      // Layer 2 & 3: Highlighted Build / Compare Nodes
+      // Layer 2 & 3: Highlighted Build / Compare Nodes (with real crisp active icons!)
       for (let i = 0; i < activeNodes.length; i++) {
         const n = activeNodes[i];
         const isNew = this.newSet.has(n.id);
@@ -968,6 +1052,7 @@
         const isExt = this.extraSet.has(n.id);
         const isFut = this.futureSet.has(n.id);
         const isHover = n === this.hoverNode;
+        const isAlloc = isNew || isEar || isExt;
 
         const minScreenR = isNew ? 4.8 : (isEar || isExt ? 3.8 : 2.8);
         const r = Math.max(n.radius * (isHover ? 1.18 : 1.0), minScreenR * invScale);
@@ -1008,10 +1093,26 @@
 
         this._drawNodeShape(ctx, n.x, n.y, r, n.type);
         ctx.fill();
+        const ic = (useIcons && n.icon && r * scale >= 2.8) ? iconMap[n.icon] : null;
+        if (ic) {
+          const ir = r * 0.90;
+          ctx.drawImage(
+            isAlloc ? this._actImg : this._disImg,
+            ic[0] * iconTile,
+            ic[1] * iconTile,
+            iconTile,
+            iconTile,
+            n.x - ir,
+            n.y - ir,
+            ir * 2,
+            ir * 2
+          );
+          this._drawNodeShape(ctx, n.x, n.y, r, n.type);
+        }
         ctx.stroke();
 
-        // Inner bright core dot for allocated nodes
-        if (isNew || isEar || isExt) {
+        // Inner bright core dot only when sprite icons are not loaded yet
+        if (!ic && isAlloc) {
           ctx.beginPath();
           ctx.arc(n.x, n.y, r * 0.42, 0, Math.PI * 2);
           ctx.fillStyle = isNew ? COLORS.goldBright : (isEar ? COLORS.emerald : COLORS.violetBright);
@@ -1065,6 +1166,130 @@
         }
       }
 
+      ctx.restore();
+    }
+
+    _drawClassArcsAndAscendancies(ctx, visMinX, visMaxX, visMinY, visMaxY, scale, invScale, curAscLow) {
+      const ascCenters = this.ascCenters || {};
+      const mf = this._manifest;
+      const ascImg = this._ascImg;
+
+      // Outer Class Arcs (WITCH, SHADOW, MONK, DRUID, etc.)
+      const byClass = new Map();
+      for (const [ascName, c] of Object.entries(ascCenters)) {
+        const low = ascName.toLowerCase();
+        if (low === 'abyssal lich' && curAscLow !== 'abyssal lich') continue;
+        if (low === 'lich' && curAscLow === 'abyssal lich') continue;
+        if (!c.cls) continue;
+        if (!byClass.has(c.cls)) byClass.set(c.cls, []);
+        byClass.get(c.cls).push({ ang: Math.atan2(c.y, c.x), dist: Math.hypot(c.x, c.y), r: c.r || 1500 });
+      }
+      ctx.save();
+      for (const [cls, list] of byClass.entries()) {
+        let sx = 0, sy = 0, rSum = 0;
+        for (const it of list) {
+          sx += Math.cos(it.ang);
+          sy += Math.sin(it.ang);
+          rSum += it.dist + it.r + 380;
+        }
+        const meanAng = Math.atan2(sy, sx);
+        let minRel = Infinity, maxRel = -Infinity;
+        for (const it of list) {
+          let d = it.ang - meanAng;
+          while (d > Math.PI) d -= Math.PI * 2;
+          while (d < -Math.PI) d += Math.PI * 2;
+          if (d < minRel) minRel = d;
+          if (d > maxRel) maxRel = d;
+        }
+        const outerR = rSum / list.length;
+        const startAng = meanAng + minRel - 0.085;
+        const endAng = meanAng + maxRel + 0.085;
+        const midAng = meanAng + (minRel + maxRel) * 0.5;
+        const lbl = cls.toUpperCase();
+        const fontPx = Math.round(clamp(12.5 * invScale, 240, 560));
+        ctx.font = '600 ' + fontPx + 'px "Cinzel", "Georgia", "Segoe UI", serif';
+        const gapAng = Math.min((endAng - startAng) * 0.42, (ctx.measureText(lbl).width + 480) / Math.max(outerR, 1));
+
+        ctx.strokeStyle = 'rgba(148, 163, 184, 0.30)';
+        ctx.lineWidth = Math.max(18, 1.15 * invScale);
+        if (midAng - gapAng * 0.5 > startAng) {
+          ctx.beginPath();
+          ctx.arc(0, 0, outerR, startAng, midAng - gapAng * 0.5, false);
+          ctx.stroke();
+        }
+        if (endAng > midAng + gapAng * 0.5) {
+          ctx.beginPath();
+          ctx.arc(0, 0, outerR, midAng + gapAng * 0.5, endAng, false);
+          ctx.stroke();
+        }
+        ctx.save();
+        ctx.translate(Math.cos(midAng) * outerR, Math.sin(midAng) * outerR);
+        let rot = midAng + Math.PI * 0.5;
+        if (midAng > 0 && midAng < Math.PI) rot -= Math.PI;
+        ctx.rotate(rot);
+        ctx.fillStyle = 'rgba(186, 198, 218, 0.62)';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(lbl, 0, 0);
+        ctx.restore();
+      }
+      ctx.restore();
+
+      // Official Circular Ascendancy Portraits
+      ctx.save();
+      for (const [ascName, c] of Object.entries(ascCenters)) {
+        const low = ascName.toLowerCase();
+        if (low === 'abyssal lich' && curAscLow !== 'abyssal lich') continue;
+        if (low === 'lich' && curAscLow === 'abyssal lich') continue;
+        const r = c.r || 1500;
+        if (c.x + r < visMinX || c.x - r > visMaxX || c.y + r < visMinY || c.y - r > visMaxY) continue;
+        const isMine = curAscLow && low === curAscLow;
+        const tile = mf && mf.ascendancies ? mf.ascendancies[ascName] : null;
+        if (ascImg && tile && mf.asc_tile) {
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(c.x, c.y, r, 0, Math.PI * 2);
+          ctx.clip();
+          ctx.globalAlpha = isMine ? 0.96 : 0.70;
+          ctx.drawImage(
+            ascImg,
+            tile[0] * mf.asc_tile,
+            tile[1] * mf.asc_tile,
+            mf.asc_tile,
+            mf.asc_tile,
+            c.x - r,
+            c.y - r,
+            r * 2,
+            r * 2
+          );
+          const vig = ctx.createRadialGradient(c.x, c.y, r * 0.25, c.x, c.y, r);
+          vig.addColorStop(0, isMine ? 'rgba(6, 9, 16, 0.14)' : 'rgba(6, 9, 16, 0.30)');
+          vig.addColorStop(0.75, isMine ? 'rgba(6, 9, 16, 0.34)' : 'rgba(6, 9, 16, 0.56)');
+          vig.addColorStop(1, 'rgba(4, 6, 12, 0.85)');
+          ctx.fillStyle = vig;
+          ctx.fillRect(c.x - r, c.y - r, r * 2, r * 2);
+          ctx.restore();
+        } else {
+          ctx.beginPath();
+          ctx.arc(c.x, c.y, r, 0, Math.PI * 2);
+          ctx.fillStyle = isMine ? 'rgba(30, 41, 68, 0.55)' : 'rgba(13, 18, 30, 0.65)';
+          ctx.fill();
+        }
+        ctx.beginPath();
+        ctx.arc(c.x, c.y, r, 0, Math.PI * 2);
+        ctx.lineWidth = Math.max(16, (isMine ? 2.4 : 1.1) * invScale);
+        ctx.strokeStyle = isMine ? 'rgba(245, 196, 81, 0.88)' : 'rgba(148, 163, 184, 0.28)';
+        ctx.stroke();
+
+        if (r * scale > 22) {
+          const fs = Math.round(clamp(12.5 * invScale, 190, 420));
+          ctx.font = '700 ' + fs + 'px "Cinzel", "Georgia", "Segoe UI", serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'top';
+          ctx.fillStyle = isMine ? '#fde68a' : '#94a3b8';
+          ctx.fillText(ascName.toUpperCase(), c.x, c.y + r + Math.max(110, 7 * invScale));
+        }
+      }
       ctx.restore();
     }
 

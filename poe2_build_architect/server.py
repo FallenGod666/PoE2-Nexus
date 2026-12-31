@@ -71,7 +71,7 @@ def get_architect_data_dir(data_dir: Optional[Union[Path, str]] = None) -> Path:
     - Explicit `data_dir` override always wins (auto-created if missing).
     - When frozen (PyInstaller `--onefile`): resolves to
       `%LOCALAPPDATA%\\PoE2-Nexus\\build_architect` (fallback `%APPDATA%` / `~`),
-      ensures the directory exists, and auto-migrates legacy `PoE2-Nexus\\build_architect` data.
+      ensures the directory exists, and auto-migrates legacy `PoE2-Bot\\build_architect` data.
     - When NOT frozen (dev / standalone): preserves local `poe2_build_architect/`.
     """
     if data_dir is not None:
@@ -83,7 +83,7 @@ def get_architect_data_dir(data_dir: Optional[Union[Path, str]] = None) -> Path:
         base = os.environ.get("LOCALAPPDATA") or os.environ.get("APPDATA") or str(Path.home())
         target = Path(base) / "PoE2-Nexus" / "build_architect"
         target.mkdir(parents=True, exist_ok=True)
-        legacy = Path(base) / "PoE2-Nexus" / "build_architect"
+        legacy = Path(base) / "PoE2-Bot" / "build_architect"
         if legacy.is_dir() and not (target / "architect_state.json").is_file():
             try:
                 import shutil
@@ -885,6 +885,10 @@ class BuildArchitectRequestHandler(BaseHTTPRequestHandler):
             self._handle_tree_graph(qs)
             return
 
+        if path.startswith("/api/tree/assets/"):
+            self._handle_tree_asset(path[len("/api/tree/assets/"):])
+            return
+
         if path == "/api/pob/local-builds":
             self._handle_pob_local_builds()
             return
@@ -1214,6 +1218,24 @@ class BuildArchitectRequestHandler(BaseHTTPRequestHandler):
                     "Vary": "Accept-Encoding",
                 },
             )
+
+    def _handle_tree_asset(self, filename: str) -> None:
+        from poe2_build_architect import tree_assets as ta
+        pob_dir = str(getattr(self.server.tree_loader, "pob_dir", "") or "") or None
+        data, ctype = ta.get_tree_asset_file(filename.strip("/"), pob_dir=pob_dir)
+        if data is None:
+            self._send_json(HTTPStatus.NOT_FOUND, {"ok": False, "error": "tree_asset_not_found"})
+            return
+        try:
+            self.send_response(HTTPStatus.OK)
+            self.send_header("Content-Type", ctype)
+            self.send_header("Content-Length", str(len(data)))
+            self.send_header("Cache-Control", "public, max-age=86400")
+            self.end_headers()
+            if self.command != "HEAD":
+                self.wfile.write(data)
+        except OSError:
+            pass
 
     def _handle_pob_local_builds(self) -> None:
         builds_dir = ""
@@ -1667,6 +1689,11 @@ def create_server(
     # Pre-warm default serialized + gzipped `/api/tree/graph` bytes so first request is < 10ms
     try:
         srv.get_serialized_tree_graph(class_name=None)
+    except Exception:
+        pass
+    try:
+        from poe2_build_architect import tree_assets as ta
+        ta.warm_tree_assets_async()
     except Exception:
         pass
 

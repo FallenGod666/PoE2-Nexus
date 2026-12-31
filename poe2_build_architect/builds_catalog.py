@@ -1642,8 +1642,8 @@ CURATED_BUILD_SPECS: List[Dict[str, Any]] = [
             {
                 "group": "Bossing (6L) — Ranged Whip",
                 "active_gem": "Thrashing Vines",
-                "supports": ["Concentrated Area", "Considered Casting", "Rapid Casting II", "Brutality II", "Atalui's Bloodletting"],
-                "notes_pt": "Chicoteia bosses à distância segura enquanto as projeções de Fateful Vision duplicam os casts.",
+                "supports": ["Concentrated Area", "Considered Casting", "Accelerated Growth", "Brutality II", "Lifetap"],
+                "notes_pt": "Chicoteia bosses à distância segura com explosões de Accelerated Growth (Overgrown); usa Lifetap para custo em Vida (Lineage Support como Atalui's Bloodletting é limitada a 1 por personagem — fique com ela no Entangle ou inverta se priorizar bossing!).",
             },
             {
                 "group": "Overgrown Enabler (4L)",
@@ -2612,6 +2612,14 @@ def _get_gem_progression_module() -> Optional[Any]:
         return None
 
 
+def _get_gem_metadata_module() -> Optional[Any]:
+    try:
+        from poe2_build_architect import gem_metadata
+        return gem_metadata
+    except Exception:
+        return None
+
+
 # Merge extended catalog covering ALL remaining 15 ascendancies (Lich ED/Contagion, Blood Mage,
 # Abyssal Lich, Assassin, Acolyte of Chayula, Martial Artist, Knight, Pathfinder, Ritualist,
 # Spirit Walker, Disciple of Varashta, Warbringer, Smith of Kitava, Witchhunter, Tactician)
@@ -3040,6 +3048,9 @@ class BuildCatalog:
             gp_mod = _get_gem_progression_module()
             if gp_mod is not None:
                 out["gem_progression"] = gp_mod.get_gem_progression_for_build(out)
+            gm_mod = _get_gem_metadata_module()
+            if gm_mod is not None:
+                gm_mod.enrich_build_gem_metadata(out)
             return out
 
         spec = self._specs_by_id.get(canonical_id)
@@ -3067,6 +3078,9 @@ class BuildCatalog:
             "leveling_guide": lr_mod.get_leveling_guide_for_build(spec) if lr_mod is not None else {},
             "ascendancy_order": deepcopy(spec.get("ascendancy_order", [])),
         }
+        gm_mod = _get_gem_metadata_module()
+        if gm_mod is not None:
+            gm_mod.enrich_build_gem_metadata(detail)
         return detail
 
     def import_pob_xml_as_build(

@@ -112,6 +112,8 @@ class PoB2GemValidator:
                     "exc": exc,
                     "add_st": add_st,
                     "fam": fam,
+                    "ignoreMinionTypes": bool(re.search(r'\bignoreMinionTypes\s*=\s*true', body)),
+                    "cannotBeSupported": bool(re.search(r'\bcannotBeSupported\s*=\s*true', body)),
                 }
 
         # 2. Load Gems.lua (prefer standard non-Unique player gem entries!)
@@ -126,6 +128,8 @@ class PoB2GemValidator:
             name = mn.group(1)
             ge = mge.group(1)
             adds = re.findall(r'additionalGrantedEffectId\d*\s*=\s*"([^"]+)"', body)
+            mt = re.search(r'\bTier\s*=\s*(\d+)', body)
+            mfam = re.search(r'\bgemFamily\s*=\s*"([^"]+)"', body)
             eff = self.effects_by_id.get(ge)
             is_sup = bool(eff and eff["is_support"]) or ("Support" in gid)
             is_unique_variant = ("Unique" in gid) or ("Unique" in ge) or ("Triggered" in gid)
@@ -135,6 +139,9 @@ class PoB2GemValidator:
                 "grantedEffectId": ge,
                 "additional": adds,
                 "is_unique_variant": is_unique_variant,
+                "tier": int(mt.group(1)) if mt else 0,
+                "is_lineage": bool(re.search(r'\blineage\s*=\s*true', body)),
+                "gem_family": mfam.group(1) if mfam else "",
             }
             target_dict = self.support_gems if is_sup else self.active_gems
             existing = target_dict.get(name)
@@ -187,27 +194,42 @@ class PoB2GemValidator:
                     return True
         return False
 
+    def get_gem_tier(self, gem_name: str) -> int:
+        rec = self.support_gems.get(gem_name) or self.active_gems.get(gem_name)
+        return int(rec.get("tier") or 0) if rec else 0
+
+    def is_lineage_support(self, gem_name: str) -> bool:
+        rec = self.support_gems.get(gem_name)
+        return bool(rec and rec.get("is_lineage"))
+
+    def get_gem_family(self, gem_name: str) -> str:
+        rec = self.support_gems.get(gem_name)
+        return str(rec.get("gem_family") or "") if rec else ""
+
     def _support_compatible_with_effect(
         self,
         se: Dict[str, Any],
         supe: Dict[str, Any],
         extra_types: Optional[Set[str]] = None,
     ) -> Tuple[bool, str]:
+        if se.get("cannotBeSupported"):
+            return False, "CANNOT_BE_SUPPORTED"
         extra = extra_types or set()
-        # Check primary skillTypes first, then minionSkillTypes (e.g. Skeletal Arsonist attacks/projectiles)
-        type_sets = [se["skillTypes"] | extra]
-        if se.get("minionSkillTypes"):
-            type_sets.append(se["minionSkillTypes"] | extra)
-        last_reason = "OK"
-        for st in type_sets:
-            if supe["exc"] and _eval_require_rpn(supe["exc"], st):
-                last_reason = f"EXCLUDED({supe['exc']})"
-                continue
-            if supe["req"] and not _eval_require_rpn(supe["req"], st):
-                last_reason = f"MISSING_REQ({supe['req']})"
-                continue
+        # Mirror PoB2 `calcLib.canGrantedEffectSupportActiveSkill` exact semantics:
+        # 1. Exclusions apply to primary skillTypes (never bypassed by minionSkillTypes)
+        # 2. If `ignoreMinionTypes` is False, `minionSkillTypes` can satisfy `requireSkillTypes`
+        primary_st = se["skillTypes"] | extra
+        if supe["exc"] and _eval_require_rpn(supe["exc"], primary_st):
+            return False, f"EXCLUDED({supe['exc']})"
+        if not supe["req"]:
             return True, "OK"
-        return False, last_reason
+        if _eval_require_rpn(supe["req"], primary_st):
+            return True, "OK"
+        if (not supe.get("ignoreMinionTypes")) and se.get("minionSkillTypes"):
+            combined_st = primary_st | se["minionSkillTypes"]
+            if _eval_require_rpn(supe["req"], combined_st):
+                return True, "OK"
+        return False, f"MISSING_REQ({supe['req']})"
 
     def validate_link_group(self, active_gem: str, supports: List[str]) -> List[Tuple[str, str]]:
         """
@@ -286,11 +308,16 @@ class PoB2GemValidator:
                 reasons.append(f"{eff['name']}:{reason}")
             if not compatible:
                 errors.append((sup, f"INCOMPATIBLE({'; '.join(reasons)})"))
-            for fam in supe["fam"]:
-                if fam in seen_family:
-                    errors.append((sup, f"DUPLICATE_FAMILY({fam} with {seen_family[fam]})"))
+            fams = list(supe["fam"])
+            gfam = self.get_gem_family(sup)
+            if gfam and gfam.replace(" ", "").lower() not in {f.replace(" ", "").lower() for f in fams}:
+                fams.append(gfam)
+            for fam in fams:
+                fkey = fam.replace(" ", "").lower()
+                if fkey in seen_family:
+                    errors.append((sup, f"DUPLICATE_FAMILY({fam} with {seen_family[fkey]})"))
                 else:
-                    seen_family[fam] = sup
+                    seen_family[fkey] = sup
 
         return errors
 
@@ -310,10 +337,23 @@ class PoB2GemValidator:
             ]).lower()
             is_minion_build = any(k in build_text for k in ("minion", "skeletal", "arsonist", "cleric", "summoner", "unearth", "companion"))
 
+            seen_lineage: Dict[str, str] = {}
             for grp in b.get("skill_gems", []):
                 active = str(grp.get("active_gem", ""))
                 sups = [str(s) for s in grp.get("supports", [])]
                 notes = str(grp.get("notes_pt", "")).lower()
+                for s in sups:
+                    if self.is_lineage_support(s):
+                        if s in seen_lineage and seen_lineage[s] != active:
+                            issues.append({
+                                "build_id": bid,
+                                "group": str(grp.get("group", "")),
+                                "active_gem": active,
+                                "gem": s,
+                                "reason": f"DUPLICATE_LINEAGE_SUPPORT({s} is Limited to 1 per character; already socketed in {seen_lineage[s]})",
+                            })
+                        else:
+                            seen_lineage[s] = active
                 # PoE 2 1.0 Semantic Guard: Grim Feast is Minion-only (no longer ES overflow!)
                 if active == "Grim Feast":
                     if not is_minion_build:

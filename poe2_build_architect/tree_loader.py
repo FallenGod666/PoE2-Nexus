@@ -249,7 +249,8 @@ class PassiveTreeLoader:
         self.asc_adj: Dict[str, Dict[int, Set[int]]] = {}
         self.class_start_node: Dict[str, int] = {}
         self.asc_start_node: Dict[str, int] = {}
-        self.asc_centers: Dict[str, Dict[str, float]] = {}
+        self.asc_centers: Dict[str, Dict[str, Any]] = {}
+        self._edge_arcs: Dict[Tuple[int, int], List[float]] = {}
         self.bounds: Dict[str, float] = {"min_x": -1000.0, "max_x": 1000.0, "min_y": -1000.0, "max_y": 1000.0}
         self.orbit_radii: List[int] = list(DEFAULT_ORBIT_RADII)
         self.classes_meta: Dict[str, Dict[str, Any]] = {}
@@ -391,8 +392,11 @@ class PassiveTreeLoader:
                 "options": options_clean,
                 "is_hide_connection": bool(rnode.get("isHideConnection")),
                 "group": int(group_idx_1),
+                "group_x": round(float(group_obj.get("x", 0.0)), 1),
+                "group_y": round(float(group_obj.get("y", 0.0)), 1),
                 "orbit": orbit,
                 "orbit_index": orbit_idx,
+                "icon": str(rnode.get("icon") or "").strip().lower(),
             }
             nodes[nid] = node_entry
 
@@ -410,7 +414,9 @@ class PassiveTreeLoader:
                     class_start_node[c_str] = nid
                     class_start_node[c_str.lower()] = nid
 
-        # Pass 2: Symmetrize connections, guard dangling IDs, exclude hidden & cross-boundary edges.
+        # Pass 2: Symmetrize connections, guard dangling IDs, exclude hidden & cross-boundary edges,
+        # and compute exact PoB2 PassiveTree.lua circular arc centers for curved edges.
+        edge_arcs: Dict[Tuple[int, int], List[float]] = {}
         for nid, node in nodes.items():
             if node["is_hide_connection"]:
                 continue
@@ -441,6 +447,34 @@ class PassiveTreeLoader:
                     asc_adj[asc_u][nid].add(vid)
                     asc_adj[asc_u][vid].add(nid)
 
+                ekey = (nid, vid) if nid < vid else (vid, nid)
+                if ekey not in edge_arcs:
+                    try:
+                        c_orb = int(conn.get("orbit", 0))
+                    except (TypeError, ValueError):
+                        c_orb = 0
+                    abs_orb = abs(c_orb)
+                    if c_orb != 0 and abs_orb < len(orbit_radii) and orbit_radii[abs_orb] > 0:
+                        r_arc = float(orbit_radii[abs_orb])
+                        dx = float(other["x"]) - float(node["x"])
+                        dy = float(other["y"]) - float(node["y"])
+                        dist = math.hypot(dx, dy)
+                        if 0.5 < dist < r_arc * 2.0:
+                            perp = math.sqrt(max(0.0, r_arc * r_arc - (dist * dist) / 4.0)) * (1.0 if c_orb > 0 else -1.0)
+                            cx = float(node["x"]) + dx * 0.5 + perp * (dy / dist)
+                            cy = float(node["y"]) + dy * 0.5 - perp * (dx / dist)
+                            if math.isfinite(cx) and math.isfinite(cy):
+                                edge_arcs[ekey] = [round(cx, 1), round(cy, 1), round(r_arc, 1)]
+                    elif (
+                        c_orb == 0
+                        and node["group"] == other["group"]
+                        and node["orbit"] == other["orbit"]
+                        and 0 < node["orbit"] < len(orbit_radii)
+                    ):
+                        r_arc = float(orbit_radii[node["orbit"]])
+                        if r_arc > 0:
+                            edge_arcs[ekey] = [float(node["group_x"]), float(node["group_y"]), round(r_arc, 1)]
+
         # Register switchable ascendancies (e.g., Abyssal Lich shares Lich subgraph & start node).
         for sw_asc, base_asc in SWITCHABLE_ASCENDANCY_BASE.items():
             if base_asc in asc_adj and sw_asc not in asc_adj:
@@ -465,9 +499,13 @@ class PassiveTreeLoader:
                 asc_names.append(aname)
                 bg = a_obj.get("background") or {}
                 if isinstance(bg, dict) and "x" in bg and "y" in bg:
+                    # PoE 2 tree.json stores background.width=1500 at 0.5x image scale (~1500 world radius = 3000 diameter)
+                    bg_w = float(bg.get("width") or 1500.0)
                     asc_bg_centers[aname] = {
                         "x": round(float(bg["x"]), 1),
                         "y": round(float(bg["y"]), 1),
+                        "r": round(max(1500.0, bg_w), 1),
+                        "cls": cname,
                     }
                 ascendancies_meta[aname] = {
                     "name": aname,
@@ -485,6 +523,7 @@ class PassiveTreeLoader:
         self.nodes = nodes
         self.main_adj = main_adj
         self.asc_adj = asc_adj
+        self._edge_arcs = edge_arcs
         self.class_start_node = class_start_node
         self.asc_start_node = asc_start_node
         self.classes_meta = classes_meta
@@ -1065,6 +1104,9 @@ class PassiveTreeLoader:
             base = self._compact_payload_cache
             if base is None:
                 compact_nodes: List[List[Any]] = []
+                icon_table: List[str] = []
+                icon_to_idx: Dict[str, int] = {}
+                node_icons: List[int] = []
                 valid_ids: Set[int] = set()
                 for nid in sorted(self.nodes.keys()):
                     node = self.nodes[nid]
@@ -1083,6 +1125,16 @@ class PassiveTreeLoader:
                         node["asc"],
                         node["stats"],
                     ])
+                    ic_str = str(node.get("icon") or "")
+                    if ic_str:
+                        ic_idx = icon_to_idx.get(ic_str)
+                        if ic_idx is None:
+                            ic_idx = len(icon_table)
+                            icon_to_idx[ic_str] = ic_idx
+                            icon_table.append(ic_str)
+                        node_icons.append(ic_idx)
+                    else:
+                        node_icons.append(-1)
 
                 edge_set: Set[Tuple[int, int]] = set()
                 for u, nbrs in self.main_adj.items():
@@ -1100,7 +1152,13 @@ class PassiveTreeLoader:
                             if v in valid_ids and u != v:
                                 edge_set.add((u, v) if u < v else (v, u))
 
-                compact_edges = [[a, b] for a, b in sorted(edge_set)]
+                sorted_edges = sorted(edge_set)
+                compact_edges = [[a, b] for a, b in sorted_edges]
+                compact_edge_arcs: List[List[Any]] = []
+                for e_idx, (a, b) in enumerate(sorted_edges):
+                    arc = self._edge_arcs.get((a, b))
+                    if arc is not None:
+                        compact_edge_arcs.append([e_idx, arc[0], arc[1], arc[2]])
 
                 class_starts_clean = {
                     cname: sid
@@ -1126,6 +1184,9 @@ class PassiveTreeLoader:
                     "asc_centers": dict(self.asc_centers),
                     "nodes": compact_nodes,
                     "edges": compact_edges,
+                    "icons": icon_table,
+                    "node_icons": node_icons,
+                    "edge_arcs": compact_edge_arcs,
                 }
                 self._compact_payload_cache = base
 

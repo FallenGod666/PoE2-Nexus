@@ -325,6 +325,29 @@ class WorkbenchRequestHandler(BaseHTTPRequestHandler):
                 pass
             return
 
+        if path.startswith("/api/tree/assets/"):
+            fname = path[len("/api/tree/assets/"):].strip("/")
+            try:
+                from poe2_build_architect import tree_assets as ta
+                eng_dir, _ = engine_manager.resolve_engine_dir()
+                data, ctype = ta.get_tree_asset_file(fname, pob_dir=str(eng_dir or "") or None)
+            except Exception:
+                data, ctype = None, "application/octet-stream"
+            if data is None:
+                self._send_json(HTTPStatus.NOT_FOUND, {"ok": False, "error": "tree_asset_not_found"})
+                return
+            try:
+                self.send_response(HTTPStatus.OK)
+                self.send_header("Content-Type", ctype)
+                self.send_header("Content-Length", str(len(data)))
+                self.send_header("Cache-Control", "public, max-age=86400")
+                self.end_headers()
+                if self.command != "HEAD":
+                    self.wfile.write(data)
+            except OSError:
+                pass
+            return
+
         if path == "/api/upgrades/meta":
             qs = urllib.parse.parse_qs(parsed.query)
             league = (qs.get("league") or [DEFAULT_LEAGUE])[0].strip() or DEFAULT_LEAGUE

@@ -338,15 +338,15 @@ HANDCRAFTED_GEM_PROGRESSIONS: Dict[str, Dict[int, Dict[str, Any]]] = {
                 _link(
                     "Bossing (4L–5L) — Ranged Whip",
                     "Thrashing Vines",
-                    ["Concentrated Area", "Considered Casting", "Rapid Casting II", "Brutality II"],
-                    "Substitui Volcano definitivamente: derrete chefes de longe enquanto fica Overgrown pelo Thunderstorm.",
+                    ["Concentrated Area", "Considered Casting", "Accelerated Growth", "Brutality II"],
+                    "Substitui Volcano definitivamente: explode vinhas Overgrown à distância segura (Accelerated Growth é Tier 2 e multiplica muito mais que Cast Speed sob Considered Casting!).",
                     "Skill Lv 9+",
                 ),
                 _link(
                     "Overgrown Enabler (4L)",
                     "Thunderstorm",
-                    ["Prolonged Duration II", "Magnified Area II", "Overabundance II"],
-                    "Cobre a arena inteira de chuva garantindo 100% de uptime do estado Overgrown.",
+                    ["Prolonged Duration II", "Magnified Area II", "Overabundance I"],
+                    "Cobre a arena inteira de chuva garantindo 100% de uptime do estado Overgrown (troque Overabundance I por II ao dropar Tier 4 no Lvl 45+).",
                     "Skill Lv 9+",
                 ),
                 _link(
@@ -359,8 +359,8 @@ HANDCRAFTED_GEM_PROGRESSIONS: Dict[str, Dict[int, Dict[str, Any]]] = {
                 _link(
                     "Spirit ES Emergency (3L) — 30 Spirit",
                     "Convalescence",
-                    ["Cooldown Recovery II", "Clarity I"],
-                    "Começa a recarregar seu Energy Shield instantaneamente sob demanda + Clarity I dá Mana Regen.",
+                    ["Cooldown Recovery I", "Clarity I"],
+                    "Começa a recarregar seu Energy Shield instantaneamente sob demanda + Clarity I dá Mana Regen (sobe para Cooldown Recovery II no Lvl 45+).",
                     "Spirit Lv 4+",
                 ),
             ],
@@ -374,7 +374,7 @@ HANDCRAFTED_GEM_PROGRESSIONS: Dict[str, Dict[int, Dict[str, Any]]] = {
                 "preservando 100% da sua piscina gigante de Mind Over Matter + Eldritch Battery!"
             ),
             step_by_step_pt=[
-                "Lvl 65: Compre e equipe Atalui's Bloodletting (Lineage Support) no Entangle e Thrashing Vines para ativar o combo imortal MoM + EB!",
+                "Lvl 65: Compre e equipe Atalui's Bloodletting (Lineage Support — máx. 1 por personagem!) no Entangle e coloque Lifetap no Thrashing Vines para pagar ambas com Vida e preservar 100% da Mana MoM + EB!",
                 "Mantenha Ravenous Swarm (Corrosion + Armour Demolisher II + Maim) para quebrar armadura de Rares/Bosses em mapas T1–T10.",
                 "Mantenha Convalescence (Cooldown Recovery II + Clarity I + Mysticism I) se ainda estiver híbrido ES/Mana antes de Eldritch Battery completo.",
             ],
@@ -397,8 +397,8 @@ HANDCRAFTED_GEM_PROGRESSIONS: Dict[str, Dict[int, Dict[str, Any]]] = {
                 _link(
                     "Bossing (5L–6L) — Ranged Whip",
                     "Thrashing Vines",
-                    ["Concentrated Area", "Considered Casting", "Rapid Casting II", "Brutality II", "Atalui's Bloodletting"],
-                    "Burst pesado em chefes de mapas T1–T10 sem drenar sua piscina de Mana.",
+                    ["Concentrated Area", "Considered Casting", "Accelerated Growth", "Brutality II", "Lifetap"],
+                    "Burst pesado em chefes de mapas T1–T10 sem drenar Mana (usa Lifetap pois Atalui's Bloodletting é Lineage = 1 por personagem; inverta se quiser priorizar boss!).",
                     "Skill Lv 14–17",
                 ),
                 _link(
@@ -456,8 +456,8 @@ HANDCRAFTED_GEM_PROGRESSIONS: Dict[str, Dict[int, Dict[str, Any]]] = {
                 _link(
                     "Bossing (6L) — Ranged Whip",
                     "Thrashing Vines",
-                    ["Concentrated Area", "Considered Casting", "Rapid Casting II", "Brutality II", "Atalui's Bloodletting"],
-                    "6-Link definitivo de single-target: chicoteia chefes à distância segura com projeções de Fateful Vision.",
+                    ["Concentrated Area", "Considered Casting", "Accelerated Growth", "Brutality II", "Lifetap"],
+                    "6-Link definitivo de single-target: chicoteia chefes com explosões Overgrown + Lifetap preservando 100% da Mana (ou inverta Atalui's Bloodletting do Entangle para cá em Pinnacle Bosses!).",
                     "Skill Lv 19–20 (20% Qual)",
                 ),
                 _link(
@@ -521,8 +521,8 @@ HANDCRAFTED_GEM_PROGRESSIONS: Dict[str, Dict[int, Dict[str, Any]]] = {
                 _link(
                     "Bossing (6L — Lvl 21/20)",
                     "Thrashing Vines",
-                    ["Concentrated Area", "Considered Casting", "Rapid Casting II", "Brutality II", "Atalui's Bloodletting"],
-                    "Lvl 21/20 Corrupted: derrete Pinnacle Bosses em segundos à distância segura.",
+                    ["Concentrated Area", "Considered Casting", "Accelerated Growth", "Brutality II", "Lifetap"],
+                    "Lvl 21/20 Corrupted: derrete Pinnacle Bosses à distância segura com Accelerated Growth + Lifetap (ou mova Atalui's Bloodletting para cá contra Uber Bosses!).",
                     "Skill Lv 20–21 (20% Qual)",
                 ),
                 _link(
@@ -593,14 +593,14 @@ HANDCRAFTED_GEM_PROGRESSIONS: Dict[str, Dict[int, Dict[str, Any]]] = {
                 "para derreter chefes enquanto Flame Breath (Skill Lv 13) só libera no Ato 4!"
             ),
             step_by_step_pt=[
-                "Use o 1º Lesser Jeweller's Orb no Rend (4L: Magnified Area I → Rapid Attacks I → Close Combat I).",
+                "Use o 1º Lesser Jeweller's Orb no Rend (4L: Magnified Area I → Rapid Attacks I → Elemental Armament II).",
                 "No Lvl 28–31 (Uncut Skill Lv 9), pegue Oil Barrage (Elemental Armament II + Concentrated Area + Rapid Attacks I) para explodir chefes de Ato 3!",
                 "Mantenha Devour gerando Power Charges antes de descarregar Oil Barrage nos bosses.",
             ],
             spirit_tip_pt="Atos 2–3 (30 → 60 Spirit): Herald of Ash (30 Spirit) + Convalescence (30 Spirit — recarga instantânea de ES da Wyvern!).",
             rotation_pt="Clear: Rend → Wing Blast → Devour. Boss Ato 3: Encha Power Charges → descarregue Oil Barrage de perto.",
             links=[
-                _link("Map Clear (4L)", "Rend", ["Magnified Area I", "Rapid Attacks I", "Close Combat I"], "Clear rapidíssimo de 0 mana.", "Skill Lv 1 → 9"),
+                _link("Map Clear (4L)", "Rend", ["Magnified Area I", "Rapid Attacks I", "Elemental Armament II"], "Clear rapidíssimo de 0 mana com dano elemental amplificado.", "Skill Lv 1 → 9"),
                 _link("Boss Burst Ato 3 (4L — Antes de Flame Breath)", "Oil Barrage", ["Elemental Armament II", "Concentrated Area", "Rapid Attacks I"], "Consome Power Charges para derreter chefes do Ato 3 antes de Flame Breath (Tier 13)!", "Skill Lv 9"),
                 _link("Stun & Combo (3L)", "Wing Blast", ["Impact Shockwave", "Rapid Attacks I"], "Explode packs e prepara Heavy Stun.", "Skill Lv 3+"),
                 _link("Sustain & Charges (3L)", "Devour", ["Rapid Attacks I", "Charge Profusion I"], "Gera Power Charges extras ao consumir corpos.", "Skill Lv 5+"),
@@ -617,16 +617,16 @@ HANDCRAFTED_GEM_PROGRESSIONS: Dict[str, Dict[int, Dict[str, Any]]] = {
             ),
             step_by_step_pt=[
                 "Uncut Skill Gem Lv 13: Pegue Flame Breath imediatamente! Linke com Fire Attunement + Ignite II + Elemental Armament II + Momentum.",
-                "Atualize os suportes do Rend para Tier 3/4: Magnified Area II, Rapid Attacks II, Stun II, Close Combat II.",
+                "Atualize os suportes do Rend para Tier 3/4: Magnified Area II, Rapid Attacks II, Stun II, Close Combat I (sobe para Close Combat II / Culmination II / Charge Profusion II no Tier 5 em Mapas!).",
                 "Ligue Convalescence (30 Spirit) junto com Herald of Ash (30 Spirit) aproveitando o +50% faster ES recharge da Wyvern!",
             ],
             spirit_tip_pt="Atos 4–6 (60–100 Spirit com Sacred Flow): Herald of Ash (30) + Convalescence (30) + Ghost Dance (30) se usar Evasion/ES!",
             rotation_pt="Clear: Rend → Wing Blast → Devour. Boss: Acumule Rage + Power Charges → decole com Flame Breath canalizado!",
             links=[
                 _link("Boss Melt (5L) — Wyvern Aerial Channel", "Flame Breath", ["Fire Attunement", "Ignite II", "Elemental Armament II", "Momentum"], "Decola cuspindo fogo contínuo consumindo Rage e Power Charges!", "Skill Lv 13+"),
-                _link("Map Clear (5L) — 0 Mana Primary", "Rend", ["Magnified Area II", "Rapid Attacks II", "Stun II", "Close Combat II"], "Limpa telas inteiras sem gastar 1 ponto de Mana.", "Skill Lv 13+"),
-                _link("Stun & Combo (3L)", "Wing Blast", ["Culmination II", "Impact Shockwave"], "Acumula Combo preparando a entrada de Ailith's Chimes no Lvl 65!", "Skill Lv 13+"),
-                _link("Sustain & Charges (3L)", "Devour", ["Rapid Attacks II", "Charge Profusion II"], "Mantém Power Charges e vida sempre cheios.", "Skill Lv 13+"),
+                _link("Map Clear (5L) — 0 Mana Primary", "Rend", ["Magnified Area II", "Rapid Attacks II", "Stun II", "Close Combat I"], "Limpa telas inteiras sem gastar 1 ponto de Mana (sobe Close Combat I -> II em Tier 5 / Mapas).", "Skill Lv 13+"),
+                _link("Stun & Combo (3L)", "Wing Blast", ["Culmination I", "Impact Shockwave"], "Acumula Combo (Tier 3) preparando Culmination II + Ailith's Chimes no Lvl 65!", "Skill Lv 13+"),
+                _link("Sustain & Charges (3L)", "Devour", ["Rapid Attacks II", "Charge Profusion I"], "Mantém Power Charges e vida sempre cheios (sobe para Charge Profusion II em Tier 5).", "Skill Lv 13+"),
                 _link("Spirit Clear (3L) — 30 Spirit", "Herald of Ash", ["Magnified Area II", "Deadly Herald"], "Amplifica as explosões de Overkill em mapas.", "Spirit Lv 10+"),
                 _link("Spirit ES Defense (3L) — 30 Spirit", "Convalescence", ["Cooldown Recovery II", "Clarity I"], "Recarga imediata e ininterrupta de Energy Shield.", "Spirit Lv 10+"),
             ],
@@ -728,11 +728,11 @@ HANDCRAFTED_GEM_PROGRESSIONS: Dict[str, Dict[int, Dict[str, Any]]] = {
             rotation_pt="Clear: Rend → Wing Blast → Devour. Boss: Encha Power Charges (Devour / Wing Blast) → descarregue Oil Barrage de perto até o boss derreter!",
             links=[
                 _link("Boss Burst Ato 3 (4L) — Power Charge Spender", "Oil Barrage", ["Elemental Armament II", "Concentrated Area", "Rapid Attacks I"], "Derretedor de bosses do Ato 3–4! Consome Power Charges disparando rajadas em shotgun.", "Skill Lv 9"),
-                _link("Map Clear (4L) — 0 Mana Primary", "Rend", ["Magnified Area I", "Rapid Attacks I", "Close Combat I"], "Limpa packs em segundos sem gastar mana.", "Skill Lv 1 → 9"),
+                _link("Map Clear (4L) — 0 Mana Primary", "Rend", ["Magnified Area I", "Rapid Attacks I", "Elemental Armament II"], "Limpa packs em segundos sem gastar mana (Tier 2).", "Skill Lv 1 → 9"),
                 _link("Stun & Combo (3L)", "Wing Blast", ["Impact Shockwave", "Rapid Attacks I"], "Atordoa rares e prepara a entrada de Culmination/Ailith's Chimes.", "Skill Lv 3+"),
                 _link("Charges & Sustain (3L)", "Devour", ["Rapid Attacks I", "Charge Profusion I"], "Gera Power Charges extras para alimentar Oil Barrage e Rend.", "Skill Lv 5+"),
                 _link("Spirit Clear (2L) — 30 Spirit", "Herald of Ice", ["Magnified Area I"], "30 Spirit: limpa sobras de packs em cadeia.", "Spirit Lv 4+"),
-                _link("Spirit ES Defense (3L) — 30 Spirit", "Convalescence", ["Cooldown Recovery I", "Clarity I"], "30 Spirit: recarga instantânea de Energy Shield aproveitando o +50% da Wyvern (troca para Blink nos Atos 4–6 quando atingir 90+ Spirit!).", "Spirit Lv 4+"),
+                _link("Spirit ES Defense (3L) — 30 Spirit", "Convalescence", ["Second Wind I", "Clarity I"], "30 Spirit: carga extra de recarga instantânea de Energy Shield (Tier 2; troca para Blink nos Atos 4–6 quando atingir 90+ Spirit!).", "Spirit Lv 4+"),
             ],
         ),
         50: _stage_prog(
@@ -753,9 +753,9 @@ HANDCRAFTED_GEM_PROGRESSIONS: Dict[str, Dict[int, Dict[str, Any]]] = {
             links=[
                 _link("Boss Burst & Shotgun (5L) — Forced Outcome Crit", "Oil Barrage", ["Elemental Armament II", "Supercritical", "Concentrated Area", "Rapid Attacks II"], "Derrete qualquer chefe móvel da campanha Cruel sob Forced Outcome + Power Charges!", "Skill Lv 11–13"),
                 _link("Aerial Boss Melt (5L) — Skill Lv 13!", "Flame Breath", ["Fire Attunement", "Elemental Armament II", "Supercritical", "Momentum"], "Desbloqueia na Skill Lv 13: canal aéreo letal em chefes com janelas mais longas.", "Skill Lv 13"),
-                _link("Map Clear (5L)", "Rend", ["Magnified Area II", "Rapid Attacks II", "Elemental Armament II", "Close Combat II"], "Clear de 0 mana em alta velocidade.", "Skill Lv 11–13"),
-                _link("Combo & Stun (3L)", "Wing Blast", ["Culmination II", "Rapid Attacks II"], "Acumula Combo preparando Ailith's Chimes no Lvl 65.", "Skill Lv 11+"),
-                _link("Sustain & Charges (3L)", "Devour", ["Rapid Attacks II", "Charge Profusion II"], "Mantém Power Charges sempre cheios no clear.", "Skill Lv 11+"),
+                _link("Map Clear (5L)", "Rend", ["Magnified Area II", "Rapid Attacks II", "Elemental Armament II", "Close Combat I"], "Clear de 0 mana em alta velocidade (sobe Close Combat I -> II no Tier 5 em Mapas).", "Skill Lv 11–13"),
+                _link("Combo & Stun (3L)", "Wing Blast", ["Culmination I", "Rapid Attacks II"], "Acumula Combo (Tier 3) preparando Culmination II + Ailith's Chimes no Lvl 65.", "Skill Lv 11+"),
+                _link("Sustain & Charges (3L)", "Devour", ["Rapid Attacks II", "Charge Profusion I"], "Mantém Power Charges sempre cheios no clear (sobe para Charge Profusion II no Tier 5).", "Skill Lv 11+"),
                 _link("Spirit Clear (3L) — 30 Spirit", "Herald of Ice", ["Magnified Area II", "Cold Attunement"], "30 Spirit: explosões em cadeia.", "Spirit Lv 10+"),
                 _link("Spirit Mobility (3L) — 60 Spirit", "Blink", ["Cooldown Recovery II", "Second Wind II"], "60 Spirit: entra agora que você tem 90–100 Spirit totais (Herald 30 + Blink 60 = 90 Spirit)!", "Spirit Lv 10+"),
             ],
@@ -829,7 +829,7 @@ _EARLY_BRIDGE_BY_BUILD: Dict[str, List[Dict[str, Any]]] = {
     ],
     "druid_shaman_bear_slam": [
         _link("Rage & Armour Break (3L)", "Maul", ["Armour Break", "Rapid Attacks I"], "Entra na forma de Urso no Lvl 1, quebra Armadura e enche Rage!", "Skill Lv 1"),
-        _link("Main Slam Ato 1 (3L)", "Furious Slam", ["Heavy Swing", "Fire Attunement"], "Cria fissuras explosivas em área enquanto Rampage (Tier 11) não libera!", "Skill Lv 1"),
+        _link("Main Slam Ato 1 (3L)", "Furious Slam", ["Concentrated Area", "Fire Attunement"], "Cria fissuras explosivas em área enquanto Rampage (Tier 11) não libera!", "Skill Lv 1"),
         _link("Spirit Clear (2L) — 30 Spirit", "Herald of Ash", ["Magnified Area I"], "Explode sobras de packs com Overkill de Fogo.", "Spirit Lv 4"),
     ],
     "druid_oracle_frost_wolf": [
@@ -844,7 +844,7 @@ _EARLY_BRIDGE_BY_BUILD: Dict[str, List[Dict[str, Any]]] = {
     ],
     "sorceress_chronomancer_ice_nova": [
         _link("Main Clear (3L)", "Ice Nova", ["Magnified Area I", "Unleash"], "Explode sobre seus Frostbolts congelando a tela inteira desde o Ato 1.", "Skill Lv 1"),
-        _link("Cold Exposure & Boss (3L)", "Frost Bomb", ["Cold Exposure", "Concentrated Area"], "Aplica Cold Exposure e explode chefes antes de Comet (Tier 11) liberar!", "Skill Lv 1"),
+        _link("Cold Burst & Boss (3L)", "Frost Bomb", ["Cold Attunement", "Concentrated Area"], "Aplica Cold Exposure natural e explode chefes antes de Comet (Tier 11) liberar!", "Skill Lv 1"),
         _link("Spirit Sustain (2L) — 30 Spirit", "Convalescence", ["Clarity I"], "Recarga de ES + Mana Regen contínua na campanha.", "Spirit Lv 4"),
     ],
     "witch_lich_essence_drain": [
@@ -863,7 +863,7 @@ _EARLY_BRIDGE_BY_BUILD: Dict[str, List[Dict[str, Any]]] = {
         _link("Spirit Sustain (2L) — 30 Spirit", "Convalescence", ["Clarity I"], "Sustenta ES e Mana na campanha inicial.", "Spirit Lv 4"),
     ],
     "warrior_titan_furious_slam": [
-        _link("Main Slam Ato 1 (3L)", "Rolling Slam", ["Heavy Swing", "Armour Break"], "Stampede (Lv 11) e Hammer of the Gods (Lv 13) entram depois — Rolling Slam + Furious Slam dominam o Ato 1!", "Skill Lv 1"),
+        _link("Main Slam Ato 1 (3L)", "Rolling Slam", ["Brutality I", "Armour Break"], "Stampede (Lv 11) e Hammer of the Gods (Lv 13) entram depois — Rolling Slam + Furious Slam dominam o Ato 1!", "Skill Lv 1"),
         _link("Aftershock Finisher (3L)", "Furious Slam", ["Fist of War I", "Concentrated Area"], "Destrói chefes do Ato 1 em Heavy Stun.", "Skill Lv 1"),
         _link("Spirit Clear (2L) — 30 Spirit", "Herald of Ash", ["Magnified Area I"], "Explosões de Overkill limpando packs.", "Spirit Lv 4"),
     ],
@@ -893,7 +893,7 @@ _EARLY_BRIDGE_BY_BUILD: Dict[str, List[Dict[str, Any]]] = {
     ],
     "duelist_knight_block_tank": [
         _link("Clear & Block (3L)", "Shield Charge", ["Rapid Attacks I", "Armour Break"], "Avança bloqueando tudo e quebrando armadura nos Atos iniciais.", "Skill Lv 3"),
-        _link("Boss Strike (3L)", "Furious Slam", ["Heavy Swing", "Brutality I"], "Finalizador de alto dano físico contra chefes do Ato 1.", "Skill Lv 1"),
+        _link("Boss Strike (3L)", "Furious Slam", ["Concentrated Area", "Brutality I"], "Finalizador de alto dano físico contra chefes do Ato 1.", "Skill Lv 1"),
         _link("Spirit Defense (2L) — 30 Spirit", "Scavenged Plating", ["Prolonged Duration I"], "30 Spirit: gera pilhas extras de Armour ao quebrar armadura dos inimigos.", "Spirit Lv 4"),
     ],
     "mercenary_witchhunter_galvanic": [
@@ -913,13 +913,13 @@ _ACT3_BRIDGE_BY_BUILD: Dict[str, List[Dict[str, Any]]] = {
     "sorceress_stormweaver_spark": [
         _link("Main Clear (4L)", "Spark", ["Projectile Acceleration", "Pierce I", "Lightning Attunement"], "Dispare através da Flame Wall para multiplicar o DPS nos Atos 2–3!", "Skill Lv 1 → 9"),
         _link("Boss Damage Multiplier (3L)", "Flame Wall", ["Prolonged Duration I", "Magnified Area I"], "Dobra o dano de cada Spark que atravessa a parede de fogo em chefes.", "Skill Lv 1+"),
-        _link("Spirit Defense (3L) — 30 Spirit", "Convalescence", ["Cooldown Recovery I", "Clarity I"], "30 Spirit: recarga de ES + Clarity I (Archmage só entra na Spirit Gem Lv 14 com 100 Spirit!).", "Spirit Lv 4+"),
+        _link("Spirit Defense (3L) — 30 Spirit", "Convalescence", ["Second Wind I", "Clarity I"], "30 Spirit: carga extra de recarga de ES + Clarity I (Archmage só entra na Spirit Gem Lv 14 com 100 Spirit!).", "Spirit Lv 4+"),
         _link("Spirit Clear (2L) — 30 Spirit", "Herald of Thunder", ["Magnified Area I"], "30 Spirit (Ato 3 — 60 Spirit totais): acelera o clear até trocar tudo por Archmage (100 Spirit) nos Mapas!", "Spirit Lv 4+"),
     ],
     "warrior_titan_furious_slam": [
-        _link("Main Slam Atos 2–3 (4L)", "Furious Slam", ["Fist of War I", "Heavy Swing", "Concentrated Area"], "Stampede (Lv 11) e Hammer of the Gods (Lv 13) liberam no Ato 4 — Furious Slam + Rolling Slam destroem o Ato 3!", "Skill Lv 1 → 9"),
+        _link("Main Slam Atos 2–3 (4L)", "Furious Slam", ["Fist of War I", "Brutality II", "Concentrated Area"], "Stampede (Lv 11) e Hammer of the Gods (Lv 13) liberam no Ato 4 — Furious Slam + Rolling Slam destroem o Ato 3!", "Skill Lv 1 → 9"),
         _link("Stun Setup (3L)", "Rolling Slam", ["Armour Break", "Rapid Attacks I"], "Quebra armadura e prepara Heavy Stun nos bosses.", "Skill Lv 1+"),
-        _link("Warcry Buff (3L)", "Infernal Cry", ["Enraged Warcry I", "Corrupting Cry I"], "Empodera o próximo Furious Slam com explosão de Fogo!", "Skill Lv 3+"),
+        _link("Warcry Buff (3L)", "Infernal Cry", ["Fire Attunement", "Battershout"], "Empodera o próximo Furious Slam com explosão de Fogo e quebra de armadura!", "Skill Lv 3+"),
         _link("Spirit Clear (2L) — 30 Spirit", "Herald of Ash", ["Magnified Area I"], "30 Spirit: explosões de Overkill limpando packs.", "Spirit Lv 4+"),
         _link("Spirit Defense (2L) — 30 Spirit", "Scavenged Plating", ["Prolonged Duration I"], "30 Spirit (Ato 3 — 60 Spirit totais): Armour massivo ao quebrar armadura.", "Spirit Lv 4+"),
     ],
@@ -928,11 +928,11 @@ _ACT3_BRIDGE_BY_BUILD: Dict[str, List[Dict[str, Any]]] = {
         _link("Spread Trigger (3L)", "Contagion", ["Magnified Area I", "Unleash"], "Espalha o DoT de Essence Drain por toda a tela.", "Skill Lv 1+"),
         _link("Boss Totem Ato 3 (3L)", "Dark Effigy", ["Controlled Destruction", "Rapid Casting I"], "Skill Lv 9: dispara projéteis extras para cada DoT de Caos no boss!", "Skill Lv 9"),
         _link("Spirit Debuff (3L) — 30 Spirit", "Withering Presence", ["Prolonged Duration I", "Clarity I"], "30 Spirit: empilha Wither automático nos chefes.", "Spirit Lv 4+"),
-        _link("Spirit ES Defense (2L) — 30 Spirit", "Convalescence", ["Cooldown Recovery I"], "30 Spirit (Ato 3 — 60 Spirit totais): recarga instantânea de ES (troque os dois por Blasphemy 60 Spirit quando liberar Hexblast no Lv 11!).", "Spirit Lv 4+"),
+        _link("Spirit ES Defense (2L) — 30 Spirit", "Convalescence", ["Second Wind I"], "30 Spirit (Ato 3 — 60 Spirit totais): carga extra de recarga instantânea de ES (troque os dois por Blasphemy 60 Spirit quando liberar Hexblast no Lv 11!).", "Spirit Lv 4+"),
     ],
     "warrior_warbringer_totems": [
         _link("Main Slam Atos 2–3 (4L)", "Furious Slam", ["Fist of War I", "Armour Break", "Brutality I"], "Ancestral Warrior Totem libera na Skill Lv 13 (Ato 4): use Furious Slam + Sunder (Lv 9) até lá!", "Skill Lv 1 → 9"),
-        _link("Boss Burst Ato 3 (3L)", "Sunder", ["Heavy Swing", "Concentrated Area"], "Skill Lv 9: dano garantido altíssimo em inimigos com Armadura Quebrada!", "Skill Lv 9"),
+        _link("Boss Burst Ato 3 (3L)", "Sunder", ["Brutality II", "Concentrated Area"], "Skill Lv 9: dano garantido altíssimo em inimigos com Armadura Quebrada!", "Skill Lv 9"),
         _link("Spirit Clear (2L) — 30 Spirit", "Herald of Ash", ["Magnified Area I"], "30 Spirit: limpa sobras de packs.", "Spirit Lv 4+"),
         _link("Spirit Defense (2L) — 30 Spirit", "Scavenged Plating", ["Prolonged Duration I"], "30 Spirit (Ato 3 — 60 Spirit totais): Armour extra com Armour Break.", "Spirit Lv 4+"),
     ],
@@ -940,35 +940,64 @@ _ACT3_BRIDGE_BY_BUILD: Dict[str, List[Dict[str, Any]]] = {
         _link("Main Fire Slam Atos 2–3 (4L)", "Volcanic Fissure", ["Fire Attunement", "Magnified Area I", "Rapid Attacks I"], "Skill Lv 7: fissuras de magma em área; detone com Rolling Slam / Furious Slam!", "Skill Lv 7 → 9"),
         _link("Detonador & Boss (3L)", "Furious Slam", ["Fire Attunement", "Concentrated Area"], "Ativa e explode as fissuras vulcânicas derretendo chefes do Ato 3.", "Skill Lv 1+"),
         _link("Spirit Clear (2L) — 30 Spirit", "Herald of Ash", ["Magnified Area I"], "30 Spirit: explosões em cadeia de Fogo.", "Spirit Lv 4+"),
-        _link("Spirit Defense (2L) — 30 Spirit", "Time of Need", ["Cooldown Recovery I"], "30 Spirit (Ato 3 — 60 Spirit totais): reduz o cooldown entre curas periódicas e limpezas de maldições/ailments.", "Spirit Lv 4+"),
+        _link("Spirit Defense (2L) — 30 Spirit", "Time of Need", ["Second Wind I"], "30 Spirit (Ato 3 — 60 Spirit totais): aumenta a disponibilidade de curas periódicas e limpezas de maldições/ailments.", "Spirit Lv 4+"),
     ],
 }
+
+
+# Exact PoE 2 1.0 Uncut Support Gem Tiers (from Data/Gems.lua) for supports above Tier 1
+SUPPORT_GEM_TIER: Dict[str, int] = {
+    # Tier 2 (Item Level 16+ -> unlocks Stage 30+)
+    "Accelerated Growth": 2, "Aftershock I": 2, "Armour Break II": 2, "Brutality II": 2,
+    "Considered Casting": 2, "Deadly Poison I": 2, "Elemental Armament II": 2,
+    "Elemental Penetration": 2, "Herbalism I": 2, "Lifetap": 2, "Maim": 2,
+    "Multishot II": 2, "Mysticism I": 2, "Second Wind I": 2, "Volt": 2,
+    # Tier 3 (Item Level 33+ -> unlocks Stage 50+)
+    "Armour Demolisher II": 3, "Biting Frost I": 3, "Bleed II": 3, "Chain II": 3,
+    "Chaos Attunement": 3, "Close Combat I": 3, "Cooldown Recovery I": 3,
+    "Corrupting Cry I": 3, "Culmination I": 3, "Deadly Herald": 3, "Deep Cuts I": 3,
+    "Feeding Frenzy I": 3, "Fist of War II": 3, "Ice Bite II": 3, "Ignite II": 3,
+    "Longshot II": 3, "Magnified Area II": 3, "Meat Shield II": 3, "Pierce II": 3,
+    "Poison II": 3, "Prolonged Duration II": 3, "Rapid Attacks II": 3,
+    "Swift Affliction II": 3, "Zenith II": 3,
+    # Tier 4 (Item Level 45+ -> unlocks Stage 50+)
+    "Aftershock II": 4, "Boundless Energy II": 4, "Cold Exposure": 4,
+    "Cooldown Recovery II": 4, "Deadly Poison II": 4, "Enraged Warcry I": 4,
+    "Feeding Frenzy II": 4, "Fire Exposure": 4, "Heavy Swing": 4,
+    "Lightning Exposure": 4, "Minion Pact II": 4, "Overabundance II": 4,
+    "Payload": 4, "Rage II": 4, "Rapid Casting II": 4, "Second Wind II": 4, "Stun II": 4,
+    # Tier 5 (Item Level 55+ -> unlocks Stage 70+ ONLY!)
+    "Biting Frost II": 5, "Chaos Mastery": 5, "Charge Profusion II": 5, "Close Combat II": 5,
+    "Cold Mastery": 5, "Corrupting Cry II": 5, "Culmination II": 5, "Deep Cuts II": 5,
+    "Enraged Warcry II": 5, "Fire Mastery": 5, "Heft": 5, "Heightened Curse": 5,
+    "Lightning Mastery": 5, "Minion Mastery": 5, "Physical Mastery": 5, "Supercritical": 5,
+}
+
+
+def _max_support_tier_for_level(target_level: int) -> int:
+    if target_level <= 15:
+        return 1
+    if target_level <= 30:
+        return 2
+    if target_level <= 50:
+        return 4
+    return 5
 
 
 def _downgrade_support_for_level(sup: str, target_level: int) -> Optional[str]:
     """Return tier-appropriate PoE 2 1.0 support for `target_level` (or None if gated to later acts)."""
     if target_level < 70 and sup in LINEAGE_SUPPORTS:
         return None
-    if target_level <= 15:
-        if sup in TIER2_TO_TIER1_SUPPORT:
-            return TIER2_TO_TIER1_SUPPORT[sup]
-        # Avoid high-tier Endgame-only supports in Act 1
-        if sup in ("Accelerated Growth", "Supercritical", "Heft", "Deadly Herald", "Chaos Mastery", "Fire Mastery", "Lightning Mastery", "Minion Mastery"):
-            return None
-        return sup
-    if target_level <= 30:
-        # Acts 2-3 allow Tier 1 & Tier 2; downgrade Tier 3-5 II supports to I
-        if sup in ("Magnified Area II", "Rapid Attacks II", "Rapid Casting II", "Prolonged Duration II", "Cooldown Recovery II",
-                   "Close Combat II", "Overabundance II", "Second Wind II", "Aftershock II", "Deadly Poison II",
-                   "Feeding Frenzy II", "Meat Shield II", "Minion Pact II", "Ice Bite II", "Ignite II", "Pierce II",
-                   "Swift Affliction II", "Zenith II", "Armour Demolisher II", "Armour Break II", "Culmination II",
-                   "Charge Profusion II", "Biting Frost II", "Deep Cuts II", "Enraged Warcry II", "Corrupting Cry II",
-                   "Rage II", "Stun II", "Longshot II", "Fist of War II", "Bleed II", "Poison II", "Boundless Energy II"):
-            return TIER2_TO_TIER1_SUPPORT.get(sup, sup)
-        if sup in ("Supercritical", "Heft", "Chaos Mastery", "Fire Mastery", "Lightning Mastery", "Minion Mastery"):
-            return None
-        return sup
-    return sup
+    max_tier = _max_support_tier_for_level(target_level)
+    cur = sup
+    if SUPPORT_GEM_TIER.get(cur, 1) <= max_tier:
+        return cur
+    # Try stepping Tier II -> Tier I (e.g. Close Combat II [T5] -> Close Combat I [T3] for Lvl 50!)
+    if cur in TIER2_TO_TIER1_SUPPORT:
+        stepped = TIER2_TO_TIER1_SUPPORT[cur]
+        if SUPPORT_GEM_TIER.get(stepped, 1) <= max_tier:
+            return stepped
+    return None
 
 
 def _max_supports_for_level(level: int) -> int:

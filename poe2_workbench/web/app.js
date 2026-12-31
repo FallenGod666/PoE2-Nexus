@@ -698,7 +698,94 @@
     if ($('tree-hud-asc')) $('tree-hud-asc').textContent = `${fmtInt(ch.allocated_ascendancy)} / 8`;
   }
 
+  const _treeAssets = {
+    started: false,
+    manifest: null,
+    ascImg: null,
+    actImg: null,
+    disImg: null,
+  };
+
+  function ensureTreeAssetsLoaded() {
+    if (_treeAssets.started) return;
+    _treeAssets.started = true;
+    fetch('/api/tree/assets/manifest.json')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((mf) => {
+        if (!mf || !mf.ok) return;
+        _treeAssets.manifest = mf;
+        const loadImg = (url, key) => {
+          const im = new Image();
+          im.decoding = 'async';
+          im.onload = () => {
+            _treeAssets[key] = im;
+            scheduleTreeDraw();
+          };
+          im.src = url;
+        };
+        loadImg('/api/tree/assets/ascendancies.webp', 'ascImg');
+        loadImg('/api/tree/assets/skills_active.webp', 'actImg');
+        loadImg('/api/tree/assets/skills_disabled.webp', 'disImg');
+        scheduleTreeDraw();
+      })
+      .catch(() => {});
+  }
+
+  function _computeShortArcAngles(ax, ay, bx, by, cx, cy) {
+    const a1 = Math.atan2(ay - cy, ax - cx);
+    const a2 = Math.atan2(by - cy, bx - cx);
+    let diff = a2 - a1;
+    while (diff > Math.PI) diff -= Math.PI * 2;
+    while (diff < -Math.PI) diff += Math.PI * 2;
+    return { a1, a2, ccw: diff < 0 };
+  }
+
+  function _buildClassArcGroups(ascCenters, curAscLow) {
+    const byClass = new Map();
+    for (const [ascName, c] of Object.entries(ascCenters || {})) {
+      const low = ascName.toLowerCase();
+      if (low === 'abyssal lich' && curAscLow !== 'abyssal lich') continue;
+      if (low === 'lich' && curAscLow === 'abyssal lich') continue;
+      const cls = c.cls || '';
+      if (!cls) continue;
+      const ang = Math.atan2(c.y, c.x);
+      const dist = Math.hypot(c.x, c.y);
+      if (!byClass.has(cls)) byClass.set(cls, []);
+      byClass.get(cls).push({ ang, dist, r: c.r || 1500 });
+    }
+    const groups = [];
+    for (const [cls, list] of byClass.entries()) {
+      if (!list.length) continue;
+      // Unwrap angles cleanly around mean vector (handles +-PI wrap on left side!)
+      let sx = 0, sy = 0, rSum = 0;
+      for (const it of list) {
+        sx += Math.cos(it.ang);
+        sy += Math.sin(it.ang);
+        rSum += it.dist + it.r + 380;
+      }
+      const meanAng = Math.atan2(sy, sx);
+      let minRel = Infinity, maxRel = -Infinity;
+      for (const it of list) {
+        let d = it.ang - meanAng;
+        while (d > Math.PI) d -= Math.PI * 2;
+        while (d < -Math.PI) d += Math.PI * 2;
+        if (d < minRel) minRel = d;
+        if (d > maxRel) maxRel = d;
+      }
+      const pad = 0.085;
+      groups.push({
+        cls: cls.toUpperCase(),
+        outerR: rSum / list.length,
+        startAng: meanAng + minRel - pad,
+        endAng: meanAng + maxRel + pad,
+        midAng: meanAng + (minRel + maxRel) * 0.5,
+      });
+    }
+    return groups;
+  }
+
   async function ensureTreeReady() {
+    ensureTreeAssetsLoaded();
     if (state.treeGraph) {
       if (!state.treeCam.centered) centerTreeOnBuild();
       return;
@@ -709,8 +796,12 @@
       const data = await api('/api/tree/graph');
       state.treeGraph = data;
       state.treeNodeMap = new Map();
-      for (const n of (data.nodes || [])) {
-        // [id, x, y, name, type_code, asc_name, stats]
+      const iconTable = Array.isArray(data.icons) ? data.icons : [];
+      const nodeIcons = Array.isArray(data.node_icons) ? data.node_icons : [];
+      const rawNodes = data.nodes || [];
+      for (let i = 0; i < rawNodes.length; i++) {
+        const n = rawNodes[i];
+        const icIdx = i < nodeIcons.length ? Number(nodeIcons[i]) : -1;
         state.treeNodeMap.set(Number(n[0]), {
           id: Number(n[0]),
           x: Number(n[1]),
@@ -719,8 +810,40 @@
           type: Number(n[4]) || 0,
           asc: String(n[5] || ''),
           stats: Array.isArray(n[6]) ? n[6] : [],
+          icon: icIdx >= 0 && icIdx < iconTable.length ? iconTable[icIdx] : '',
         });
       }
+      // Pre-resolve edges + curved arcs for 60 FPS rendering
+      const arcByIdx = new Map();
+      for (const ar of (data.edge_arcs || [])) {
+        if (Array.isArray(ar) && ar.length >= 4) {
+          arcByIdx.set(Number(ar[0]), { cx: Number(ar[1]), cy: Number(ar[2]), r: Number(ar[3]) });
+        }
+      }
+      const resolvedEdges = [];
+      const rawEdges = data.edges || [];
+      for (let i = 0; i < rawEdges.length; i++) {
+        const a = state.treeNodeMap.get(Number(rawEdges[i][0]));
+        const b = state.treeNodeMap.get(Number(rawEdges[i][1]));
+        if (!a || !b) continue;
+        const arcRaw = arcByIdx.get(i);
+        let arc = null;
+        if (arcRaw && arcRaw.r > 0) {
+          const ang = _computeShortArcAngles(a.x, a.y, b.x, b.y, arcRaw.cx, arcRaw.cy);
+          arc = { cx: arcRaw.cx, cy: arcRaw.cy, r: arcRaw.r, a1: ang.a1, a2: ang.a2, ccw: ang.ccw };
+        }
+        resolvedEdges.push({
+          a,
+          b,
+          arc,
+          asc: a.asc || b.asc || '',
+          minX: Math.min(a.x, b.x) - (arc ? arc.r * 0.35 : 0),
+          maxX: Math.max(a.x, b.x) + (arc ? arc.r * 0.35 : 0),
+          minY: Math.min(a.y, b.y) - (arc ? arc.r * 0.35 : 0),
+          maxY: Math.max(a.y, b.y) + (arc ? arc.r * 0.35 : 0),
+        });
+      }
+      state.treeResolvedEdges = resolvedEdges;
       centerTreeOnBuild();
       drawTreeCanvas();
     } catch (err) {
@@ -784,6 +907,47 @@
     ];
   }
 
+  function _drawOctagonPath(ctx, cx, cy, r) {
+    ctx.beginPath();
+    for (let i = 0; i < 8; i++) {
+      const ang = (Math.PI * 2 * i) / 8 + Math.PI / 8;
+      const px = cx + Math.cos(ang) * r;
+      const py = cy + Math.sin(ang) * r;
+      if (i === 0) ctx.moveTo(px, py);
+      else ctx.lineTo(px, py);
+    }
+    ctx.closePath();
+  }
+
+  function _drawDiamondPath(ctx, cx, cy, r) {
+    ctx.beginPath();
+    ctx.moveTo(cx, cy - r * 1.12);
+    ctx.lineTo(cx + r * 1.12, cy);
+    ctx.lineTo(cx, cy + r * 1.12);
+    ctx.lineTo(cx - r * 1.12, cy);
+    ctx.closePath();
+  }
+
+  function _traceEdgeList(ctx, list, w, h, sc) {
+    ctx.beginPath();
+    for (let i = 0; i < list.length; i++) {
+      const e = list[i];
+      if (e.arc) {
+        const [scx, scy] = worldToScreen(e.arc.cx, e.arc.cy, w, h);
+        const sr = e.arc.r * sc;
+        const sx = scx + Math.cos(e.arc.a1) * sr;
+        const sy = scy + Math.sin(e.arc.a1) * sr;
+        ctx.moveTo(sx, sy);
+        ctx.arc(scx, scy, sr, e.arc.a1, e.arc.a2, e.arc.ccw);
+      } else {
+        const [ax, ay] = worldToScreen(e.a.x, e.a.y, w, h);
+        const [bx, by] = worldToScreen(e.b.x, e.b.y, w, h);
+        ctx.moveTo(ax, ay);
+        ctx.lineTo(bx, by);
+      }
+    }
+  }
+
   function drawTreeCanvas() {
     const canvas = $('tree-canvas');
     const wrap = $('tree-canvas-wrap');
@@ -798,82 +962,215 @@
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.clearRect(0, 0, w, h);
+
+    // Rich dark obsidian background with soft radial atmosphere (Solved Exile aesthetic)
+    ctx.fillStyle = '#07090f';
+    ctx.fillRect(0, 0, w, h);
+    const bgGrad = ctx.createRadialGradient(w * 0.5, h * 0.5, 20, w * 0.5, h * 0.5, Math.max(w, h) * 0.7);
+    bgGrad.addColorStop(0, 'rgba(18, 25, 42, 0.42)');
+    bgGrad.addColorStop(1, 'rgba(5, 7, 12, 0)');
+    ctx.fillStyle = bgGrad;
+    ctx.fillRect(0, 0, w, h);
 
     const cam = state.treeCam;
     const sc = cam.scale;
     const curAsc = (state.snapshot && state.snapshot.character && state.snapshot.character.ascendancy_name) || '';
+    const curAscLow = curAsc.toLowerCase();
+    const mf = _treeAssets.manifest;
+    const ascImg = _treeAssets.ascImg;
+    const actImg = _treeAssets.actImg;
+    const disImg = _treeAssets.disImg;
 
-    // 1. Ascendancy background circles
+    // World frustum for fast culling
+    const padW = 450 / Math.max(sc, 0.01);
+    const visMinX = cam.x - (w * 0.5) / sc - padW;
+    const visMaxX = cam.x + (w * 0.5) / sc + padW;
+    const visMinY = cam.y - (h * 0.5) / sc - padW;
+    const visMaxY = cam.y + (h * 0.5) / sc + padW;
+
+    // 0. Outer Class Arcs & Curved Labels (WITCH, SHADOW, MONK, DRUID, etc.)
     const ascCenters = state.treeGraph.asc_centers || {};
+    const classArcs = _buildClassArcGroups(ascCenters, curAscLow);
+    const [originX, originY] = worldToScreen(0, 0, w, h);
     ctx.save();
-    for (const [ascName, c] of Object.entries(ascCenters)) {
-      const [sx, sy] = worldToScreen(c.x, c.y, w, h);
-      const r = (c.r || 1200) * sc;
-      if (sx + r < -40 || sx - r > w + 40 || sy + r < -40 || sy - r > h + 40) continue;
-      const isMine = curAsc && ascName.toLowerCase() === curAsc.toLowerCase();
-      ctx.beginPath();
-      ctx.arc(sx, sy, Math.max(12, r), 0, Math.PI * 2);
-      ctx.fillStyle = isMine ? 'rgba(56, 189, 248, 0.08)' : 'rgba(15, 23, 42, 0.45)';
-      ctx.fill();
-      ctx.lineWidth = isMine ? 2 : 1;
-      ctx.strokeStyle = isMine ? 'rgba(56, 189, 248, 0.55)' : 'rgba(71, 85, 105, 0.35)';
-      ctx.stroke();
-      if (r > 26) {
-        ctx.fillStyle = isMine ? '#7dd3fc' : '#64748b';
-        ctx.font = `700 ${Math.min(13, Math.max(9, r * 0.14))}px Segoe UI, sans-serif`;
+    for (const grp of classArcs) {
+      const outerR = grp.outerR * sc;
+      if (outerR < 60) continue;
+      const fontSize = Math.min(13, Math.max(8.5, outerR * 0.019));
+      ctx.font = `600 ${fontSize.toFixed(1)}px "Cinzel", "Georgia", "Segoe UI", serif`;
+      const textW = ctx.measureText(grp.cls).width + 24;
+      const gapAng = Math.min((grp.endAng - grp.startAng) * 0.42, textW / Math.max(outerR, 1));
+
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.30)';
+      ctx.lineWidth = 1.1;
+      if (grp.midAng - gapAng * 0.5 > grp.startAng) {
+        ctx.beginPath();
+        ctx.arc(originX, originY, outerR, grp.startAng, grp.midAng - gapAng * 0.5, false);
+        ctx.stroke();
+      }
+      if (grp.endAng > grp.midAng + gapAng * 0.5) {
+        ctx.beginPath();
+        ctx.arc(originX, originY, outerR, grp.midAng + gapAng * 0.5, grp.endAng, false);
+        ctx.stroke();
+      }
+
+      // Draw class label tangentially on the outer arc
+      const tx = originX + Math.cos(grp.midAng) * outerR;
+      const ty = originY + Math.sin(grp.midAng) * outerR;
+      if (tx >= -80 && tx <= w + 80 && ty >= -80 && ty <= h + 80) {
+        ctx.save();
+        ctx.translate(tx, ty);
+        let rot = grp.midAng + Math.PI * 0.5;
+        // Keep text upright on the bottom half of the circle
+        if (grp.midAng > 0 && grp.midAng < Math.PI) {
+          rot -= Math.PI;
+        }
+        ctx.rotate(rot);
+        ctx.fillStyle = 'rgba(186, 198, 218, 0.62)';
         ctx.textAlign = 'center';
-        ctx.fillText(ascName.toUpperCase(), sx, sy + r + 13);
+        ctx.textBaseline = 'middle';
+        ctx.fillText(grp.cls, 0, 0);
+        ctx.restore();
       }
     }
     ctx.restore();
 
-    // 2. Edges (Unallocated pass, then Glowing Allocated pass)
-    const edges = state.treeGraph.edges || [];
-    ctx.beginPath();
-    ctx.strokeStyle = '#1d2940';
-    ctx.lineWidth = Math.max(0.75, 18 * sc);
-    for (let i = 0; i < edges.length; i++) {
-      const a = state.treeNodeMap.get(edges[i][0]);
-      const b = state.treeNodeMap.get(edges[i][1]);
-      if (!a || !b) continue;
-      if (state.treeAllocSet.has(a.id) && state.treeAllocSet.has(b.id)) continue;
-      const [ax, ay] = worldToScreen(a.x, a.y, w, h);
-      const [bx, by] = worldToScreen(b.x, b.y, w, h);
-      if ((ax < -60 && bx < -60) || (ax > w + 60 && bx > w + 60) || (ay < -60 && by < -60) || (ay > h + 60 && by > h + 60)) continue;
-      ctx.moveTo(ax, ay);
-      ctx.lineTo(bx, by);
-    }
-    ctx.stroke();
+    // 1. Ascendancy Official Artwork Medallions (zero Lich/Abyssal Lich overlap!)
+    ctx.save();
+    for (const [ascName, c] of Object.entries(ascCenters)) {
+      const low = ascName.toLowerCase();
+      if (low === 'abyssal lich' && curAscLow !== 'abyssal lich') continue;
+      if (low === 'lich' && curAscLow === 'abyssal lich') continue;
 
-    ctx.beginPath();
-    ctx.strokeStyle = '#f59e0b';
-    ctx.lineWidth = Math.max(1.8, 36 * sc);
-    for (let i = 0; i < edges.length; i++) {
-      const a = state.treeNodeMap.get(edges[i][0]);
-      const b = state.treeNodeMap.get(edges[i][1]);
-      if (!a || !b) continue;
-      if (!(state.treeAllocSet.has(a.id) && state.treeAllocSet.has(b.id))) continue;
-      const [ax, ay] = worldToScreen(a.x, a.y, w, h);
-      const [bx, by] = worldToScreen(b.x, b.y, w, h);
-      ctx.moveTo(ax, ay);
-      ctx.lineTo(bx, by);
-    }
-    ctx.stroke();
+      const [sx, sy] = worldToScreen(c.x, c.y, w, h);
+      const r = (c.r || 1500) * sc;
+      if (sx + r < -50 || sx - r > w + 50 || sy + r < -50 || sy - r > h + 50) continue;
+      const isMine = curAscLow && low === curAscLow;
+      const drawR = Math.max(14, r);
 
-    // 3. Nodes
-    const radiusByType = [22, 42, 62, 46, 70, 52];
+      // Official PoB2 circular portrait artwork
+      const tile = mf && mf.ascendancies ? mf.ascendancies[ascName] : null;
+      if (ascImg && tile && mf.asc_tile) {
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(sx, sy, drawR, 0, Math.PI * 2);
+        ctx.clip();
+        ctx.globalAlpha = isMine ? 0.96 : 0.72;
+        ctx.drawImage(
+          ascImg,
+          tile[0] * mf.asc_tile,
+          tile[1] * mf.asc_tile,
+          mf.asc_tile,
+          mf.asc_tile,
+          sx - drawR,
+          sy - drawR,
+          drawR * 2,
+          drawR * 2
+        );
+        // Subtle dark radial vignette so passive nodes & gold paths stand out clearly
+        const vig = ctx.createRadialGradient(sx, sy, drawR * 0.25, sx, sy, drawR);
+        vig.addColorStop(0, isMine ? 'rgba(6, 9, 16, 0.14)' : 'rgba(6, 9, 16, 0.30)');
+        vig.addColorStop(0.75, isMine ? 'rgba(6, 9, 16, 0.34)' : 'rgba(6, 9, 16, 0.56)');
+        vig.addColorStop(1, 'rgba(4, 6, 12, 0.85)');
+        ctx.fillStyle = vig;
+        ctx.fillRect(sx - drawR, sy - drawR, drawR * 2, drawR * 2);
+        ctx.restore();
+      } else {
+        ctx.beginPath();
+        ctx.arc(sx, sy, drawR, 0, Math.PI * 2);
+        ctx.fillStyle = isMine ? 'rgba(30, 41, 68, 0.55)' : 'rgba(13, 18, 30, 0.65)';
+        ctx.fill();
+      }
+
+      // Metallic border ring
+      ctx.beginPath();
+      ctx.arc(sx, sy, drawR, 0, Math.PI * 2);
+      ctx.lineWidth = isMine ? 2.4 : 1.1;
+      ctx.strokeStyle = isMine ? 'rgba(245, 196, 81, 0.88)' : 'rgba(148, 163, 184, 0.28)';
+      ctx.stroke();
+
+      if (drawR > 24) {
+        const fs = Math.min(13.5, Math.max(8.5, drawR * 0.135));
+        ctx.font = `700 ${fs.toFixed(1)}px "Cinzel", "Georgia", "Segoe UI", serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'top';
+        ctx.fillStyle = isMine ? '#fde68a' : '#94a3b8';
+        ctx.fillText(ascName.toUpperCase(), sx, sy + drawR + 7);
+      }
+    }
+    ctx.restore();
+
+    // 2. Curved & Straight Edges (Unallocated pass, then Glowing 2-Layer Allocated Gold pass)
+    const edges = state.treeResolvedEdges || [];
+    const unallocEdges = [];
+    const allocEdges = [];
+    for (let i = 0; i < edges.length; i++) {
+      const e = edges[i];
+      if (e.maxX < visMinX || e.minX > visMaxX || e.maxY < visMinY || e.minY > visMaxY) continue;
+      if (e.asc) {
+        const ascLow = e.asc.toLowerCase();
+        if (ascLow === 'abyssal lich' && curAscLow !== 'abyssal lich') continue;
+        if (ascLow === 'lich' && curAscLow === 'abyssal lich') continue;
+      }
+      if (state.treeAllocSet.has(e.a.id) && state.treeAllocSet.has(e.b.id)) {
+        allocEdges.push(e);
+      } else {
+        unallocEdges.push(e);
+      }
+    }
+
+    if (unallocEdges.length) {
+      _traceEdgeList(ctx, unallocEdges, w, h, sc);
+      ctx.strokeStyle = 'rgba(116, 134, 160, 0.36)';
+      ctx.lineWidth = Math.max(0.85, 19 * sc);
+      ctx.lineCap = 'round';
+      ctx.stroke();
+    }
+
+    if (allocEdges.length) {
+      // Soft golden outer bloom
+      _traceEdgeList(ctx, allocEdges, w, h, sc);
+      ctx.strokeStyle = 'rgba(245, 178, 52, 0.32)';
+      ctx.lineWidth = Math.max(4.2, 74 * sc);
+      ctx.lineCap = 'round';
+      ctx.stroke();
+
+      // Crisp warm gold core
+      _traceEdgeList(ctx, allocEdges, w, h, sc);
+      ctx.strokeStyle = '#f6c453';
+      ctx.lineWidth = Math.max(1.9, 34 * sc);
+      ctx.lineCap = 'round';
+      ctx.stroke();
+    }
+
+    // 3. Nodes (Official PoE2 Sprite Icons + Ornate Frames, with clean LOD at far zoom)
+    const radiusByType = [26, 48, 72, 50, 74, 54];
+    const iconTile = mf ? mf.icon_tile : 48;
+    const iconMap = mf ? mf.icons : null;
+    const useIcons = Boolean(iconMap && actImg && disImg);
+
+    // Draw unallocated nodes first, then allocated/hovered on top
+    const topNodes = [];
     for (const n of state.treeNodeMap.values()) {
-      const [sx, sy] = worldToScreen(n.x, n.y, w, h);
-      if (sx < -30 || sx > w + 30 || sy < -30 || sy > h + 30) continue;
+      if (n.x < visMinX || n.x > visMaxX || n.y < visMinY || n.y > visMaxY) continue;
+      if (n.asc) {
+        const ascLow = n.asc.toLowerCase();
+        if (ascLow === 'abyssal lich' && curAscLow !== 'abyssal lich') continue;
+        if (ascLow === 'lich' && curAscLow === 'abyssal lich') continue;
+      }
       const alloc = state.treeAllocSet.has(n.id);
       const hovered = state.treeHoverId === n.id;
       const hit = state.treeSearchHits.has(n.id);
-      const baseR = (radiusByType[n.type] || 22) * sc;
+      if (alloc || hovered || hit) {
+        topNodes.push(n);
+        continue;
+      }
+      const [sx, sy] = worldToScreen(n.x, n.y, w, h);
+      const baseR = (radiusByType[n.type] || 26) * sc;
       const r = Math.max(n.type === 0 ? 1.8 : 3.2, baseR);
 
       // Node Power Aura
-      if (state.treePowerActive && state.treePowerMap && !alloc) {
+      if (state.treePowerActive && state.treePowerMap) {
         const pw = state.treePowerMap[String(n.id)];
         if (pw && (pw.dps_pct > 0.3 || pw.ehp_pct > 0.3)) {
           const isDps = pw.dps_pct >= pw.ehp_pct;
@@ -887,53 +1184,132 @@
         }
       }
 
-      // Search Match Ring
-      if (hit) {
-        ctx.beginPath();
-        ctx.arc(sx, sy, r + 5, 0, Math.PI * 2);
-        ctx.strokeStyle = '#38bdf8';
-        ctx.lineWidth = 2.2;
-        ctx.stroke();
+      // Dark socket backdrop
+      if (n.type === 3) _drawDiamondPath(ctx, sx, sy, r);
+      else if (n.type === 2) _drawOctagonPath(ctx, sx, sy, r * 1.08);
+      else { ctx.beginPath(); ctx.arc(sx, sy, r, 0, Math.PI * 2); }
+      ctx.fillStyle = n.type === 3 ? '#0a1624' : '#0f1522';
+      ctx.fill();
+
+      // Official icon sprite (dimmed) when large enough to be crisp
+      const icCoord = (useIcons && n.icon && r >= 3.2) ? iconMap[n.icon] : null;
+      if (icCoord) {
+        const ir = r * 0.90;
+        ctx.drawImage(
+          disImg,
+          icCoord[0] * iconTile,
+          icCoord[1] * iconTile,
+          iconTile,
+          iconTile,
+          sx - ir,
+          sy - ir,
+          ir * 2,
+          ir * 2
+        );
       }
 
-      ctx.beginPath();
+      // Metallic frame
+      if (n.type === 3) _drawDiamondPath(ctx, sx, sy, r);
+      else if (n.type === 2) _drawOctagonPath(ctx, sx, sy, r * 1.08);
+      else { ctx.beginPath(); ctx.arc(sx, sy, r, 0, Math.PI * 2); }
       if (n.type === 3) {
-        // Diamond for Jewel Socket
-        ctx.moveTo(sx, sy - r);
-        ctx.lineTo(sx + r, sy);
-        ctx.lineTo(sx, sy + r);
-        ctx.lineTo(sx - r, sy);
-        ctx.closePath();
+        ctx.strokeStyle = '#38bdf8';
+        ctx.lineWidth = Math.max(1.0, r * 0.14);
+      } else if (n.type === 2) {
+        ctx.strokeStyle = '#b97a45';
+        ctx.lineWidth = Math.max(1.2, r * 0.13);
+      } else if (n.type === 1) {
+        ctx.strokeStyle = '#8b7346';
+        ctx.lineWidth = Math.max(1.0, r * 0.14);
       } else {
-        ctx.arc(sx, sy, r, 0, Math.PI * 2);
+        ctx.strokeStyle = '#475569';
+        ctx.lineWidth = Math.max(0.75, r * 0.14);
+      }
+      ctx.stroke();
+    }
+
+    // Pass 2: Allocated, Search-matched & Hovered Nodes on top with glowing ornate frames!
+    for (let i = 0; i < topNodes.length; i++) {
+      const n = topNodes[i];
+      const [sx, sy] = worldToScreen(n.x, n.y, w, h);
+      const alloc = state.treeAllocSet.has(n.id);
+      const hovered = state.treeHoverId === n.id;
+      const hit = state.treeSearchHits.has(n.id);
+      const baseR = (radiusByType[n.type] || 26) * sc;
+      const r = Math.max(n.type === 0 ? 2.4 : 4.2, baseR * (hovered ? 1.16 : 1.0));
+
+      if (hit) {
+        ctx.beginPath();
+        ctx.arc(sx, sy, r + 5.5, 0, Math.PI * 2);
+        ctx.strokeStyle = '#38bdf8';
+        ctx.lineWidth = 2.4;
+        ctx.stroke();
       }
 
       if (alloc) {
-        if (n.type === 3) ctx.fillStyle = '#22d3ee';
-        else if (n.type === 2) ctx.fillStyle = '#f97316';
-        else if (n.type === 1) ctx.fillStyle = '#f59e0b';
-        else ctx.fillStyle = '#fde047';
-        ctx.fill();
-        ctx.lineWidth = hovered ? 2.5 : 1.2;
-        ctx.strokeStyle = hovered ? '#ffffff' : '#fef3c7';
-        ctx.stroke();
-      } else {
+        // Subtle warm glow behind allocated nodes
+        const glowR = r * (n.type >= 1 ? 1.65 : 1.45);
+        const g = ctx.createRadialGradient(sx, sy, r * 0.4, sx, sy, glowR);
         if (n.type === 3) {
-          ctx.fillStyle = '#0c1c2c';
-          ctx.strokeStyle = '#0284c7';
-        } else if (n.type === 2) {
-          ctx.fillStyle = '#23162b';
-          ctx.strokeStyle = '#c2410c';
-        } else if (n.type === 1) {
-          ctx.fillStyle = '#182134';
-          ctx.strokeStyle = '#9a7b3a';
+          g.addColorStop(0, 'rgba(168, 85, 247, 0.55)');
+          g.addColorStop(1, 'rgba(168, 85, 247, 0)');
         } else {
-          ctx.fillStyle = '#111827';
-          ctx.strokeStyle = '#334155';
+          g.addColorStop(0, 'rgba(245, 185, 66, 0.55)');
+          g.addColorStop(1, 'rgba(245, 185, 66, 0)');
         }
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.arc(sx, sy, glowR, 0, Math.PI * 2);
         ctx.fill();
-        ctx.lineWidth = hovered ? 2.2 : 1;
-        if (hovered) ctx.strokeStyle = '#ffffff';
+      }
+
+      // Socket fill
+      if (n.type === 3) _drawDiamondPath(ctx, sx, sy, r);
+      else if (n.type === 2) _drawOctagonPath(ctx, sx, sy, r * 1.10);
+      else { ctx.beginPath(); ctx.arc(sx, sy, r, 0, Math.PI * 2); }
+      ctx.fillStyle = alloc
+        ? (n.type === 3 ? '#3b1c63' : '#2a1c0a')
+        : '#162033';
+      ctx.fill();
+
+      // Official crisp active/inactive icon sprite
+      const icCoord = (useIcons && n.icon && r >= 2.8) ? iconMap[n.icon] : null;
+      if (icCoord) {
+        const ir = r * 0.92;
+        ctx.drawImage(
+          alloc ? actImg : disImg,
+          icCoord[0] * iconTile,
+          icCoord[1] * iconTile,
+          iconTile,
+          iconTile,
+          sx - ir,
+          sy - ir,
+          ir * 2,
+          ir * 2
+        );
+      } else if (alloc) {
+        ctx.fillStyle = n.type === 3 ? '#c084fc' : '#f6c453';
+        ctx.fill();
+      }
+
+      // Crisp ornate outer ring
+      if (n.type === 3) _drawDiamondPath(ctx, sx, sy, r);
+      else if (n.type === 2) _drawOctagonPath(ctx, sx, sy, r * 1.10);
+      else { ctx.beginPath(); ctx.arc(sx, sy, r, 0, Math.PI * 2); }
+      ctx.lineWidth = hovered ? 2.6 : Math.max(1.3, r * 0.16);
+      ctx.strokeStyle = hovered
+        ? '#ffffff'
+        : (alloc
+          ? (n.type === 3 ? '#c084fc' : (n.type === 2 ? '#fb923c' : '#fde047'))
+          : '#cbd5e1');
+      ctx.stroke();
+
+      // Extra inner accent ring on allocated Notables & Keystones
+      if (alloc && (n.type === 1 || n.type === 2) && r >= 6) {
+        ctx.beginPath();
+        ctx.arc(sx, sy, r * 1.14, 0, Math.PI * 2);
+        ctx.lineWidth = 1;
+        ctx.strokeStyle = 'rgba(253, 224, 71, 0.50)';
         ctx.stroke();
       }
     }
@@ -946,10 +1322,16 @@
     const w = rect.width;
     const h = rect.height;
     const [wx, wy] = screenToWorld(sx, sy, w, h);
+    const curAscLow = ((state.snapshot && state.snapshot.character && state.snapshot.character.ascendancy_name) || '').toLowerCase();
     const maxWorldDist = Math.max(95, 14 / state.treeCam.scale);
     let best = null;
     let bestD2 = maxWorldDist * maxWorldDist;
     for (const n of state.treeNodeMap.values()) {
+      if (n.asc) {
+        const ascLow = n.asc.toLowerCase();
+        if (ascLow === 'abyssal lich' && curAscLow !== 'abyssal lich') continue;
+        if (ascLow === 'lich' && curAscLow === 'abyssal lich') continue;
+      }
       const dx = n.x - wx;
       const dy = n.y - wy;
       const d2 = dx * dx + dy * dy;
@@ -2021,7 +2403,7 @@
     $('tree-search-input')?.addEventListener('input', (e) => updateTreeSearch(e.target.value));
     $('btn-tree-center')?.addEventListener('click', centerTreeOnBuild);
     $('btn-tree-zoom-in')?.addEventListener('click', () => {
-      state.treeCam.scale = Math.min(0.24, state.treeCam.scale * 1.25);
+      state.treeCam.scale = Math.min(0.38, state.treeCam.scale * 1.25);
       scheduleTreeDraw();
     });
     $('btn-tree-zoom-out')?.addEventListener('click', () => {
@@ -2141,7 +2523,7 @@
         const sy = e.clientY - rect.top;
         const [wxBefore, wyBefore] = screenToWorld(sx, sy, rect.width, rect.height);
         const factor = e.deltaY < 0 ? 1.18 : 0.85;
-        state.treeCam.scale = Math.min(0.24, Math.max(0.015, state.treeCam.scale * factor));
+        state.treeCam.scale = Math.min(0.38, Math.max(0.015, state.treeCam.scale * factor));
         const [wxAfter, wyAfter] = screenToWorld(sx, sy, rect.width, rect.height);
         state.treeCam.x += (wxBefore - wxAfter);
         state.treeCam.y += (wyBefore - wyAfter);

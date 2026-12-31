@@ -1327,6 +1327,7 @@
     const gems = (stageObj && Array.isArray(stageObj.links) && stageObj.links.length)
       ? stageObj.links
       : (Array.isArray(b.skill_gems) ? b.skill_gems : []);
+    const gemMetaMap = (b && b.gem_metadata && typeof b.gem_metadata === 'object') ? b.gem_metadata : {};
 
     if (gemsEl) {
       if (!gems.length) {
@@ -1336,12 +1337,46 @@
           const supports = Array.isArray(g.supports) ? g.supports : [];
           const isSpirit = Boolean(g.is_spirit);
           const sockCount = supports.length + 1;
-          const activeCls = isSpirit ? 'gem-active-pill gem-spirit-pill' : 'gem-active-pill';
+          const activeCls = isSpirit ? 'gem-active-pill gem-spirit-pill gem-pill-hoverable' : 'gem-active-pill gem-pill-hoverable';
           const chainHtml =
-            '<span class="' + activeCls + '">' + (isSpirit ? '🔮 ' : skillIcon(g.active_gem) + ' ') + escapeHtml(g.active_gem || 'Skill') + '</span>' +
-            supports.map((sup) =>
-              '<span class="gem-link-arrow">→</span><span class="gem-support-pill">' + escapeHtml(sup) + '</span>'
-            ).join('');
+            '<span class="' + activeCls + '" data-gem-name="' + escapeHtml(g.active_gem || '') + '">' +
+              (isSpirit ? '🔮 ' : skillIcon(g.active_gem) + ' ') + escapeHtml(g.active_gem || 'Skill') +
+            '</span>' +
+            supports.map((sup) => {
+              const sm = gemMetaMap[sup] || {};
+              const isLineage = sm.kind === 'lineage';
+              const supCls = isLineage
+                ? 'gem-support-pill gem-lineage-pill gem-pill-hoverable'
+                : 'gem-support-pill gem-pill-hoverable';
+              return (
+                '<span class="gem-link-arrow">→</span>' +
+                '<span class="' + supCls + '" data-gem-name="' + escapeHtml(sup) + '">' +
+                  (isLineage ? '👑 ' : '') + escapeHtml(sup) +
+                  (isLineage ? ' <span class="gem-lineage-tag">Lineage</span>' : '') +
+                '</span>'
+              );
+            }).join('');
+
+          const linAlts = Array.isArray(g.lineage_alternatives) ? g.lineage_alternatives : [];
+          const lineageAltHtml = linAlts.length
+            ? '<div class="gem-lineage-alt-box">' + linAlts.map((entry) => {
+                const alts = Array.isArray(entry.alternatives) ? entry.alternatives : [];
+                const altPills = alts.map((aname) => {
+                  const am = gemMetaMap[aname] || {};
+                  const tBadge = am.tier ? (' <span class="gem-alt-tier">T' + am.tier + '</span>') : '';
+                  return '<span class="gem-alt-pill gem-pill-hoverable" data-gem-name="' + escapeHtml(aname) + '">' + escapeHtml(aname) + tBadge + '</span>';
+                }).join('<span class="gem-alt-or">ou</span>');
+                return (
+                  '<div class="gem-lineage-alt-row">' +
+                    '<div class="gem-lineage-alt-hdr">' +
+                      '<span class="gem-alt-label">♻️ Alternativa antes da Lineage (' + escapeHtml(entry.lineage_gem || '') + '):</span>' +
+                      '<span class="gem-alt-pills">' + altPills + '</span>' +
+                    '</div>' +
+                    (entry.reason_pt ? '<p class="gem-alt-reason">' + escapeHtml(entry.reason_pt) + '</p>' : '') +
+                  '</div>'
+                );
+              }).join('') + '</div>'
+            : '';
 
           const spCost = Number(g.spirit_cost || 0);
           const badgesHtml =
@@ -1359,6 +1394,7 @@
                 badgesHtml +
               '</div>' +
               '<div class="gem-chain">' + chainHtml + '</div>' +
+              lineageAltHtml +
               (g.notes_pt ? '<p class="gem-notes">' + escapeHtml(g.notes_pt) + '</p>' : '') +
             '</div>'
           );
@@ -2566,6 +2602,118 @@
         });
       });
     }
+
+    initGemHoverTooltips();
+  }
+
+  function initGemHoverTooltips() {
+    let tipEl = document.getElementById('gem-hover-tooltip');
+    if (!tipEl) {
+      tipEl = document.createElement('div');
+      tipEl.id = 'gem-hover-tooltip';
+      tipEl.className = 'gem-hover-tooltip hidden';
+      document.body.appendChild(tipEl);
+    }
+
+    let currentGem = '';
+
+    function attrColorClass(attrStr) {
+      const a = String(attrStr || '').toLowerCase();
+      if (a === 'str') return 'gem-attr-str';
+      if (a === 'dex') return 'gem-attr-dex';
+      if (a === 'int') return 'gem-attr-int';
+      return 'gem-attr-hybrid';
+    }
+
+    function positionTooltip(clientX, clientY) {
+      const pad = 14;
+      const vw = window.innerWidth || 1280;
+      const vh = window.innerHeight || 720;
+      const rect = tipEl.getBoundingClientRect();
+      let left = clientX + 16;
+      let top = clientY + 16;
+      if (left + rect.width + pad > vw) {
+        left = Math.max(pad, clientX - rect.width - 16);
+      }
+      if (top + rect.height + pad > vh) {
+        top = Math.max(pad, clientY - rect.height - 16);
+      }
+      tipEl.style.left = left + 'px';
+      tipEl.style.top = top + 'px';
+    }
+
+    function showGemTooltip(gemName, clientX, clientY) {
+      const b = state.activeBuild;
+      const map = (b && b.gem_metadata && typeof b.gem_metadata === 'object') ? b.gem_metadata : {};
+      const m = map[gemName];
+      if (!m) {
+        tipEl.classList.add('hidden');
+        currentGem = '';
+        return;
+      }
+      if (currentGem !== gemName) {
+        currentGem = gemName;
+        const kind = m.kind || 'support';
+        const kindIcon = kind === 'lineage' ? '👑' : (kind === 'spirit' ? '🔮' : (kind === 'active' ? '✨' : '💎'));
+        const attrHtml = m.attr
+          ? '<span class="gem-tt-attr ' + attrColorClass(m.attr) + '">' + escapeHtml(m.attr) + '</span>'
+          : '';
+        const metaLines = [];
+        if (m.family) metaLines.push('Categoria: ' + escapeHtml(m.family));
+        if (m.tags) metaLines.push('Tags: ' + escapeHtml(m.tags));
+        const budgetAlts = Array.isArray(m.budget_alternatives) ? m.budget_alternatives : [];
+        const budgetHtml = (kind === 'lineage' && budgetAlts.length)
+          ? '<div class="gem-tt-budget"><strong>♻️ Alternativa barata:</strong> ' +
+              budgetAlts.map((an) => {
+                const am = map[an] || {};
+                return escapeHtml(an) + (am.tier ? (' (Tier ' + am.tier + ')') : '');
+              }).join(' ou ') +
+            '</div>'
+          : '';
+
+        tipEl.className = 'gem-hover-tooltip gem-tt-kind-' + kind;
+        tipEl.innerHTML =
+          '<div class="gem-tt-hdr">' +
+            '<span class="gem-tt-name">' + kindIcon + ' ' + escapeHtml(gemName) + '</span>' +
+            attrHtml +
+          '</div>' +
+          '<div class="gem-tt-uncut">' + escapeHtml(m.uncut_label || '') + '</div>' +
+          (metaLines.length ? '<div class="gem-tt-meta">' + metaLines.join(' • ') + '</div>' : '') +
+          (m.desc ? '<p class="gem-tt-desc">' + escapeHtml(m.desc) + '</p>' : '') +
+          budgetHtml;
+      } else {
+        tipEl.classList.remove('hidden');
+      }
+      positionTooltip(clientX, clientY);
+    }
+
+    document.addEventListener('mouseover', (e) => {
+      const pill = e.target && e.target.closest ? e.target.closest('[data-gem-name]') : null;
+      if (!pill) return;
+      const gname = pill.getAttribute('data-gem-name') || '';
+      if (gname) showGemTooltip(gname, e.clientX, e.clientY);
+    });
+
+    document.addEventListener('mousemove', (e) => {
+      if (!currentGem || tipEl.classList.contains('hidden')) return;
+      const pill = e.target && e.target.closest ? e.target.closest('[data-gem-name]') : null;
+      if (!pill) {
+        tipEl.classList.add('hidden');
+        currentGem = '';
+        return;
+      }
+      positionTooltip(e.clientX, e.clientY);
+    });
+
+    document.addEventListener('mouseout', (e) => {
+      const pill = e.target && e.target.closest ? e.target.closest('[data-gem-name]') : null;
+      if (!pill) return;
+      const related = e.relatedTarget && e.relatedTarget.closest ? e.relatedTarget.closest('[data-gem-name]') : null;
+      if (!related) {
+        tipEl.classList.add('hidden');
+        currentGem = '';
+      }
+    });
   }
 
   document.addEventListener('DOMContentLoaded', init);
