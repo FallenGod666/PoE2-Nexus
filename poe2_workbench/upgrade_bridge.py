@@ -26,12 +26,12 @@ from poe2_workbench import engine_manager
 
 try:
     from execution.pob_engine import PoB2HeadlessEngine
-    from execution.poe2_trade_price import get_trade2_quota_status
     from execution import upgrade_finder as uf
 except ImportError:
     from pob_engine import PoB2HeadlessEngine  # type: ignore
-    from poe2_trade_price import get_trade2_quota_status  # type: ignore
     import upgrade_finder as uf  # type: ignore
+
+get_trade2_quota_status = uf.get_trade2_quota_status
 
 DEFAULT_LEAGUE = "Conquerors of Wraeclast"
 AVAILABLE_LEAGUES = [

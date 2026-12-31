@@ -277,11 +277,15 @@ class TestWorkbenchSuite(unittest.TestCase):
         self.assertFalse(o2.get("opened"))
         self.assertTrue(o2.get("deduped"))
 
-        # Verify Trade2 rate-limit governor isolates 'fetch' headers from 'search' rules
+        # Verify Trade2 rate-limit governor isolates 'fetch' headers AND never lets 6h (21600s) bucket poison 300s/60s!
         orig_search_rules = list(tp._ENDPOINT_RULES.get("search") or [])
         orig_fetch_rules = list(tp._ENDPOINT_RULES.get("fetch") or [])
+        saved_states = dict(tp._ENDPOINT_BUCKET_STATES.get("search") or {})
+        saved_next = float(tp._ENDPOINT_NEXT_TS.get("search") or 0.0)
         try:
             tp._ENDPOINT_RULES["search"] = [(4, 10), (11, 60)]
+            tp._ENDPOINT_BUCKET_STATES["search"].clear()
+            tp._ENDPOINT_NEXT_TS["search"] = 0.0
             tp._update_rate_limit_from_headers(
                 {"X-Rate-Limit-Ip": "16:12:60", "X-Rate-Limit-Ip-State": "1:12:0"},
                 endpoint="fetch",
@@ -289,12 +293,25 @@ class TestWorkbenchSuite(unittest.TestCase):
             self.assertEqual(tp._ENDPOINT_RULES["search"], [(4, 10), (11, 60)])
             self.assertEqual(tp._ENDPOINT_RULES["fetch"], [(16, 12)])
 
-            # Verify preventive block when 'search' bucket is full (never clamps & fires into 429!)
+            # Real GGG 4-tier header must NOT cause false 5min 1s block
+            tp._update_rate_limit_from_headers(
+                {
+                    "X-Rate-Limit-Ip": "5:10:60,15:60:300,30:300:1800,300:21600:3600",
+                    "X-Rate-Limit-Ip-State": "1:10:0,1:60:0,2:300:0,57:21600:0",
+                },
+                endpoint="search",
+            )
+            q_live = tp.get_trade2_quota_status("search")
+            self.assertEqual(q_live["cooldown_sec"], 0.0)
+            self.assertGreaterEqual(q_live["remaining"], 10)
+            self.assertEqual(q_live["limit"], 14)
+
+            # Verify preventive block when 'search' bucket is genuinely full
             saved_hits = list(tp._ENDPOINT_HITS["search"])
             try:
                 now_t = time.time()
                 tp._ENDPOINT_HITS["search"].clear()
-                for _ in range(11):
+                for _ in range(15):
                     tp._ENDPOINT_HITS["search"].append(now_t)
                 with self.assertRaises(tp.Trade2RateLimitError):
                     tp.wait_for_trade2_pacing(max_wait=1.0, endpoint="search")
@@ -304,6 +321,8 @@ class TestWorkbenchSuite(unittest.TestCase):
         finally:
             tp._ENDPOINT_RULES["search"] = orig_search_rules
             tp._ENDPOINT_RULES["fetch"] = orig_fetch_rules
+            tp._ENDPOINT_BUCKET_STATES["search"] = saved_states
+            tp._ENDPOINT_NEXT_TS["search"] = saved_next
 
         print(
             f"[WORKBENCH LIVE] {snap['character']['name']} (Lvl {int(snap['character']['level'])}) | "

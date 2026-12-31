@@ -320,9 +320,15 @@ _ENDPOINT_HITS = {
 }
 _ENDPOINT_RULES = {
     # Defaults conservadores até a 1ª resposta oficial trazer X-Rate-Limit-Ip real da GGG
-    "search": [(4, 10), (11, 60)],
+    "search": [(5, 10), (15, 60), (30, 300)],
     "fetch": [(6, 4), (16, 12)],
     "other": [(10, 10)],
+}
+# Estado real reportado pela GGG POR (endpoint, period) — NUNCA mistura hits da janela de 6h na de 5min!
+_ENDPOINT_BUCKET_STATES = {
+    "search": {},
+    "fetch": {},
+    "other": {},
 }
 _ENDPOINT_NEXT_TS = {
     "search": 0.0,
@@ -336,10 +342,30 @@ def _record_endpoint_hit(endpoint):
     now = time.time()
     hits = _ENDPOINT_HITS.setdefault(endpoint, [])
     hits.append(now)
-    # Mantém apenas os últimos 320s de histórico
-    cutoff = now - 320.0
-    if len(hits) > 64:
+    # Mantém apenas os últimos 21700s (6h+) para acompanhar buckets longos sem vazar memória
+    cutoff = now - 21700.0
+    if len(hits) > 400:
         _ENDPOINT_HITS[endpoint] = [t for t in hits if t >= cutoff]
+
+
+def _effective_bucket_hits(endpoint, period, now):
+    """
+    Calcula o uso real de UM bucket específico (endpoint, period) combinando:
+      - hits locais dentro de `period`
+      - estado oficial da GGG (`cur_hits`) sincronizado para ESTE `period` + hits locais após o sync.
+    Jamais contamina um bucket curto (10s/60s/300s) com contagens da janela de 6h (21600s)!
+    """
+    hits = _ENDPOINT_HITS.get(endpoint) or []
+    local_recent = [t for t in hits if (now - t) < (period + 0.35)]
+    st = (_ENDPOINT_BUCKET_STATES.get(endpoint) or {}).get(period)
+    if not st:
+        return len(local_recent), local_recent
+    age = now - float(st.get("updated_at") or 0.0)
+    if age >= period:
+        return len(local_recent), local_recent
+    synced_hits = int(st.get("cur_hits") or 0)
+    hits_since_sync = sum(1 for t in hits if t > float(st.get("updated_at") or 0.0))
+    return max(len(local_recent), synced_hits + hits_since_sync), local_recent
 
 
 def _compute_bucket_wait_seconds(endpoint, now=None):
@@ -347,16 +373,19 @@ def _compute_bucket_wait_seconds(endpoint, now=None):
     now = time.time() if now is None else now
     wait_sec = max(0.0, _NEXT_ALLOWED_TS - now, _ENDPOINT_NEXT_TS.get(endpoint, 0.0) - now)
     rules = _ENDPOINT_RULES.get(endpoint) or []
-    hits = _ENDPOINT_HITS.get(endpoint) or []
     for max_hits, period in rules:
         if max_hits <= 0 or period <= 0:
             continue
         # Mantém margem de segurança de 1 slot em buckets >= 4 para nunca encostar no 429
         safe_cap = max(1, max_hits - 1) if max_hits >= 4 else max_hits
-        recent = [t for t in hits if (now - t) < (period + 0.35)]
-        if len(recent) >= safe_cap:
-            oldest_blocking = sorted(recent)[-safe_cap]
-            needed = (oldest_blocking + period + 0.45) - now
+        eff_hits, local_recent = _effective_bucket_hits(endpoint, period, now)
+        if eff_hits >= safe_cap:
+            if len(local_recent) >= safe_cap:
+                oldest_blocking = sorted(local_recent)[-safe_cap]
+                needed = (oldest_blocking + period + 0.45) - now
+            else:
+                # Uso externo no mesmo IP atingiu o teto: pausa proporcional conservadora sem travar 5min falsamente
+                needed = min(float(period), max(2.0, float(period) / max(1, max_hits)))
             if needed > wait_sec:
                 wait_sec = needed
     return max(0.0, wait_sec)
@@ -391,22 +420,26 @@ def register_trade2_rate_limit_ban(seconds):
 
 
 def get_trade2_quota_status(endpoint="search"):
-    """Retorna cota preventiva restante na janela longa (60s) e cooldown ativo (sem fazer chamadas HTTP)."""
+    """Retorna cota preventiva restante na janela operacional (60s) e cooldown real (sem fazer chamadas HTTP)."""
     now = time.time()
     rem_ban = get_trade2_rate_limit_remaining()
     wait_s = _compute_bucket_wait_seconds(endpoint, now=now)
-    rules = _ENDPOINT_RULES.get(endpoint) or [(4, 10), (11, 60)]
-    hits = _ENDPOINT_HITS.get(endpoint) or []
-    long_max, long_period = max(rules, key=lambda r: r[1])
-    safe_cap = max(1, long_max - 1) if long_max >= 4 else long_max
-    used = sum(1 for t in hits if (now - t) < (long_period + 0.35))
+    rules = _ENDPOINT_RULES.get(endpoint) or [(5, 10), (15, 60), (30, 300)]
+    # Seleciona o bucket operacional de 60s (ou o mais próximo de 60s <= 300s) para exibição clara na UI
+    short_rules = [r for r in rules if r[1] <= 300] or list(rules)
+    disp_max, disp_period = min(short_rules, key=lambda r: abs(r[1] - 60))
+    safe_cap = max(1, disp_max - 1) if disp_max >= 4 else disp_max
+    used, _ = _effective_bucket_hits(endpoint, disp_period, now)
+    cooldown = max(rem_ban, wait_s)
     return {
+        "cooldown_sec": round(cooldown, 1),
         "ban_remaining_sec": round(rem_ban, 1),
         "wait_sec": round(wait_s, 1),
         "used": int(used),
+        "limit": int(safe_cap),
         "safe_cap": int(safe_cap),
         "remaining": max(0, int(safe_cap - used)),
-        "period_sec": int(long_period),
+        "period_sec": int(disp_period),
     }
 
 
@@ -460,6 +493,7 @@ def _update_rate_limit_from_headers(headers, endpoint="search"):
 
         parsed_rules = []
         with _PACING_LOCK:
+            b_states = _ENDPOINT_BUCKET_STATES.setdefault(endpoint, {})
             hits = _ENDPOINT_HITS.setdefault(endpoint, [])
             for lim_part, st_part in zip(limits_raw.split(","), states_raw.split(",")):
                 lim_nums = [int(x) for x in lim_part.strip().split(":")]
@@ -470,16 +504,14 @@ def _update_rate_limit_from_headers(headers, endpoint="search"):
                     max_hits, period = lim_nums[0], lim_nums[1]
                     cur_hits = st_nums[0]
                     parsed_rules.append((max_hits, period))
+                    # Armazena o estado exato ISOLADO por `period` (nunca injeta hits de 6h na janela de 5min!)
+                    b_states[period] = {
+                        "max_hits": max_hits,
+                        "cur_hits": cur_hits,
+                        "updated_at": now,
+                    }
 
-                    # Se o servidor reportar mais hits do que temos no histórico local (ex: outra aba/ferramenta no mesmo IP),
-                    # sincroniza o histórico para respeitar o teto real do IP!
-                    local_recent = [t for t in hits if (now - t) < period]
-                    if cur_hits > len(local_recent):
-                        missing = cur_hits - len(local_recent)
-                        for _ in range(min(missing, max_hits)):
-                            hits.append(now)
-
-                    # Quando estamos a 1 hit de estourar o bucket da GGG, agenda pausa preventiva EXATA (sem truncar!)
+                    # Quando ESTE bucket específico encosta no limite seguro, agenda pausa preventiva apenas se necessário
                     safe_cap = max(1, max_hits - 1) if max_hits >= 4 else max_hits
                     if cur_hits >= safe_cap:
                         recent_sorted = sorted([t for t in hits if (now - t) < (period + 0.35)])
@@ -487,7 +519,7 @@ def _update_rate_limit_from_headers(headers, endpoint="search"):
                             oldest = recent_sorted[-safe_cap]
                             pause = max(1.2, (oldest + period + 0.5) - now)
                         else:
-                            pause = max(1.5, period / max(1, max_hits))
+                            pause = min(float(period), max(1.5, float(period) / max(1, max_hits)))
                         _ENDPOINT_NEXT_TS[endpoint] = max(_ENDPOINT_NEXT_TS.get(endpoint, 0.0), now + pause)
 
             if parsed_rules:
