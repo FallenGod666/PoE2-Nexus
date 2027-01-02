@@ -263,7 +263,7 @@ EXTENDED_BUILD_SPECS: List[Dict[str, Any]] = [
             {"trial": 4, "points": 8, "node_name": "Eldritch Empowerment", "reason_pt": "Gasta 3% do ES ao lançar magias para ganhar +30% More Spell Damage (multiplicador puro em Essence Drain e Dark Effigy) sem travar recarga de ES!"},
         ],
         gems=[
-            {"group": "Core DoT & Spread (6L)", "active_gem": "Essence Drain", "supports": ["Swift Affliction II", "Controlled Destruction", "Chain II", "Intense Agony", "Zenith II"], "notes_pt": "Projétil principal de Chaos DoT. Quando o alvo morre sob Contagion, transfere o DoT com duração renovada para toda a tela."},
+            {"group": "Core DoT & Spread (6L — Lineage Min-Max)", "active_gem": "Essence Drain", "supports": ["Swift Affliction II", "Controlled Destruction", "Chain II", "Intense Agony", "Dialla's Desire"], "notes_pt": "Projétil principal de Chaos DoT. Dialla's Desire (Lineage) eleva diretamente o Nível e Quality do Essence Drain enquanto reduz custo! (Budget: Zenith II ou Chaos Mastery)."},
             {"group": "Spread Trigger (5L)", "active_gem": "Contagion", "supports": ["Magnified Area II", "Prolonged Duration II", "Unleash", "Chaotic Freeze", "Slow Potency"], "notes_pt": "Jogue sempre antes do Essence Drain! Chaotic Freeze transforma seu Chaos DoT em congelamento defensivo de packs inteiros!"},
             {"group": "Boss Melt Totem (6L)", "active_gem": "Dark Effigy", "supports": ["Withering Touch", "Overabundance II", "Rapid Casting II", "Controlled Destruction", "Poison II"], "notes_pt": "Totem que dispara projéteis de Caos para CADA debuff de DoT no boss (ED + Contagion + Poison/Despair) e acumula Wither rapidamente!"},
             {"group": "Curse Aura (4L — Spirit Meta)", "active_gem": "Blasphemy", "supports": ["Despair", "Heightened Curse", "Magnified Area II"], "notes_pt": "Blasphemy (Meta Gem) transforma Despair em aura automática ativando as explosões de Rupture the Soul em todo o mapa."},
@@ -318,7 +318,7 @@ EXTENDED_BUILD_SPECS: List[Dict[str, Any]] = [
             {"trial": 4, "points": 8, "node_name": "Eldritch Empowerment", "reason_pt": "+30% More Spell Damage direto no burst de Hexblast."},
         ],
         gems=[
-            {"group": "Main Nuke (6L)", "active_gem": "Hexblast", "supports": ["Magnified Area II", "Rapid Casting II", "Pinpoint Critical", "Supercritical", "Chaos Mastery"], "notes_pt": "Detona maldições de Blasphemy em explosões críticas de Caos."},
+            {"group": "Main Nuke (6L — Lineage Min-Max)", "active_gem": "Hexblast", "supports": ["Vorana's Siege", "Rapid Casting II", "Pinpoint Critical", "Supercritical", "Chaos Mastery"], "notes_pt": "Vorana's Siege (Lineage) aumenta o AoE no clear E bate mais forte em chefes isolados — o melhor de Magnified + Concentrated Area juntos! (Budget: Magnified Area II)."},
             {"group": "Curse Aura (4L — Spirit Meta)", "active_gem": "Blasphemy", "supports": ["Despair", "Temporal Chains", "Heightened Curse"], "notes_pt": "Blasphemy reaplica Despair e Temporal Chains instantaneamente após cada detonação de Hexblast."},
         ],
         synergy_headline="Blasphemy + Hexblast + Rupture the Soul: Detonações Infinitas de Caos",
@@ -367,7 +367,7 @@ EXTENDED_BUILD_SPECS: List[Dict[str, Any]] = [
             {"trial": 4, "points": 8, "node_name": "Umbral Well", "reason_pt": "Multiplica o teto de dano sombrio e recuperação em lutas longas."},
         ],
         gems=[
-            {"group": "Core Chaos (6L)", "active_gem": "Essence Drain", "supports": ["Swift Affliction II", "Controlled Destruction", "Chain II", "Intense Agony", "Zenith II"], "notes_pt": "Dano principal de Caos escalado por Umbral Well."},
+            {"group": "Core Chaos (6L — Lineage Min-Max)", "active_gem": "Essence Drain", "supports": ["Swift Affliction II", "Controlled Destruction", "Chain II", "Intense Agony", "Dialla's Desire"], "notes_pt": "Dano principal de Caos escalado por Umbral Well + Dialla's Desire (Lineage: +Level & +Quality em Essence Drain!). (Budget: Zenith II)."},
             {"group": "Abyssal Army (4L)", "active_gem": "Unearth", "supports": ["Minion Pact II", "Brutality II", "Feeding Frenzy II"], "notes_pt": "Gera construções ósseas e alimenta Offerings para amplificar dano."},
             {"group": "Boss Totem (4L)", "active_gem": "Dark Effigy", "supports": ["Withering Touch", "Overabundance II", "Rapid Casting II"], "notes_pt": "Aplica Wither contínuo no boss enquanto Essence Drain derrete a vida."},
         ],
@@ -416,7 +416,7 @@ EXTENDED_BUILD_SPECS: List[Dict[str, Any]] = [
             {"trial": 4, "points": 8, "node_name": "Grasping Wounds", "reason_pt": "25% do dano de hits vira perda gradual de vida em 4s (que seu Leech cura na hora!)."},
         ],
         gems=[
-            {"group": "Main Clear/Boss (6L)", "active_gem": "Spark", "supports": ["Rapid Casting II", "Supercritical", "Pierce II", "Prolonged Duration II", "Considered Casting"], "notes_pt": "Com 15% Base Crit, Spark atinge ~100% Crit e enche a tela com Leech constante."},
+            {"group": "Main Clear/Boss (6L — Lineage Min-Max)", "active_gem": "Spark", "supports": ["Rapid Casting II", "Supercritical", "Pierce II", "Atalui's Bloodletting", "Considered Casting"], "notes_pt": "Com 15% Base Crit + Spell Leech do Blood Mage, Atalui's Bloodletting (Lineage) converte custo em Vida e adiciona Physical Damage extra proporcional ao custo! (Budget: Prolonged Duration II)."},
             {"group": "Single Target Burst (5L)", "active_gem": "Bone Cage", "supports": ["Supercritical", "Brutality II", "Concentrated Area", "Spell Cascade"], "notes_pt": "Derrete rares e bosses em área fechada gerando múltiplos Blood Remnants."},
         ],
         synergy_headline="15% Base Crit + 10% Spell Leech + 2x Overflow Life",
@@ -465,7 +465,7 @@ EXTENDED_BUILD_SPECS: List[Dict[str, Any]] = [
             {"trial": 4, "points": 8, "node_name": "Sunder the Flesh", "reason_pt": "15% Crit Base multiplica tanto a explosão quanto a magnitude do Bleed."},
         ],
         gems=[
-            {"group": "Main Explosion (6L)", "active_gem": "Detonate Dead", "supports": ["Brutality II", "Bleed II", "Supercritical", "Magnified Area II", "Spell Echo"], "notes_pt": "Detona cadáveres de alta vida gerando explosões críticas com Sangramento via Blood Barbs."},
+            {"group": "Main Explosion (6L — Lineage Min-Max)", "active_gem": "Detonate Dead", "supports": ["Brutality II", "Bleed II", "Supercritical", "Magnified Area II", "Zarokh's Refrain"], "notes_pt": "Zarokh's Refrain (Lineage) dispara Echo TRIPLO de explosões de corpos com Blood Barbs Bleed derretendo chefes T16! (Budget: Spell Echo)."},
             {"group": "Corpse Generator (4L)", "active_gem": "Unearth", "supports": ["Unleash", "Rapid Casting II", "Magnified Area II"], "notes_pt": "Gera cadáveres instantâneos em bosses (combine com a aura Spirit Sacrifice se usar minions)."},
         ],
         synergy_headline="Blood Barbs + Detonate Dead: Sangramento Elemental Escalado pela Vida do Inimigo",
@@ -510,8 +510,9 @@ EXTENDED_BUILD_SPECS: List[Dict[str, Any]] = [
             {"trial": 4, "points": 8, "node_name": "Prospero's Blade", "reason_pt": "Escalonamento final de lâminas críticas no endgame T16."},
         ],
         gems=[
-            {"group": "Main Attack (6L)", "active_gem": "Blade of Night", "supports": ["Rapid Attacks II", "Supercritical", "Elemental Armament II", "Cold Attunement", "Pinpoint Critical"], "notes_pt": "Skill assinatura de adaga com altíssimo scaling crítico e elemental."},
-            {"group": "Herald Clear (3L — Spirit)", "active_gem": "Herald of Ice", "supports": ["Magnified Area II", "Cold Attunement"], "notes_pt": "Explosões em cadeia de gelo; combine com Herald of Thunder e Ghost Dance (Herbalism I)."},
+            {"group": "Main Attack (6L — Lineage Min-Max)", "active_gem": "Blade of Night", "supports": ["Rapid Attacks II", "Supercritical", "Breachlord's Rift", "Cold Attunement", "Pinpoint Critical"], "notes_pt": "Skill assinatura de adaga com Cold Attunement + 100% Crit; Breachlord's Rift (Lineage) quebra Armadura de alvos congelados aumentando o dano Cold recebido! (Budget: Elemental Armament II)."},
+            {"group": "Boss Freeze & Exposure (3L)", "active_gem": "Frost Bomb", "supports": ["Cold Exposure", "Prolonged Duration II"], "notes_pt": "Aplica Cold Exposure e ajuda a congelar chefes no Weapon Swap/bossing, alimentando Breachlord's Rift e Herald of Ice!"},
+            {"group": "Herald Clear (3L — 30 Spirit)", "active_gem": "Herald of Ice", "supports": ["Magnified Area II", "Cold Attunement"], "notes_pt": "Herald of Ice (30 Spirit) estilhaça packs congelados por Cold Attunement + Frost Bomb + 100% Crit no Endgame (no leveling antes de ter Flat Cold suficiente, use Herald of Ash 30 Spirit temporariamente!)."},
             {"group": "Boss Mark (3L)", "active_gem": "Sniper's Mark", "supports": ["Prolonged Duration II", "Cooldown Recovery II"], "notes_pt": "Ativa Marked for Death multiplicando o crítico contra chefes."},
         ],
         synergy_headline="15% Base Crit Spectral Kris + Marked for Death + Ghost Dance EV/ES",
@@ -559,8 +560,9 @@ EXTENDED_BUILD_SPECS: List[Dict[str, Any]] = [
             {"trial": 4, "points": 8, "node_name": "Soul Collector", "reason_pt": "Escalona speed e poder conforme elimina inimigos em mapas densos."},
         ],
         gems=[
-            {"group": "Main Poison (6L)", "active_gem": "Spiral Volley", "supports": ["Poison II", "Escalating Poison", "Deadly Poison II", "Rapid Attacks II", "Bursting Plague"], "notes_pt": "Aplica múltiplos venenos em área que explodem via Bursting Plague."},
-            {"group": "Poison Prolif (2L — Spirit)", "active_gem": "Herald of Plague", "supports": ["Deadly Herald", "Clarity I"], "notes_pt": "Propaga o veneno mais forte do pack para todos os inimigos próximos."},
+            {"group": "Main Poison (6L — Lineage Min-Max)", "active_gem": "Spiral Volley", "supports": ["Poison II", "Escalating Poison", "Deadly Poison II", "Rapid Attacks II", "Arakaali's Lust"], "notes_pt": "Arakaali's Lust (Lineage) multiplica o dano proporcionalmente aos stacks de Poison no alvo — absurdo em Assassin Critical Poison! (Budget: Bursting Plague)."},
+            {"group": "Frenzy Charge Engine (3L)", "active_gem": "Sniper's Mark", "supports": ["Prolonged Duration II", "Cooldown Recovery II"], "notes_pt": "Ativa no primeiro Crítico no chefe gerando Frenzy Charges sob demanda para empoderar Spiral Volley!"},
+            {"group": "Poison Prolif (3L — 30 Spirit)", "active_gem": "Herald of Plague", "supports": ["Deadly Herald", "Clarity I"], "notes_pt": "Herald of Plague (30 Spirit) propaga o veneno mais forte do pack (Deadly Herald +20 e Clarity I +10 entram só a partir do Ato 4 / Mapas!)."},
             {"group": "Boss Debuff (3L — Spirit)", "active_gem": "Withering Presence", "supports": ["Prolonged Duration II", "Herbalism I"], "notes_pt": "Aplica Wither automático em bosses (combine com Despair manual e Ghost Dance)."},
         ],
         synergy_headline="Lethal Venom + Herald of Plague + Bursting Plague",
@@ -605,7 +607,7 @@ EXTENDED_BUILD_SPECS: List[Dict[str, Any]] = [
             {"trial": 4, "points": 8, "node_name": "Lucid Dreaming", "reason_pt": "Dobra o efeito e a duração das Flames of Chayula — explode seu DPS em T16!"},
         ],
         gems=[
-            {"group": "Main Clear/Boss (6L)", "active_gem": "Tempest Flurry", "supports": ["Rapid Attacks II", "Supercritical", "Chaos Attunement", "Elemental Armament II", "Rage II"], "notes_pt": "Ataques ultrarrápidos que drenam ES instantaneamente via Sap of Nightmares."},
+            {"group": "Main Clear/Boss (6L — Lineage Min-Max)", "active_gem": "Tempest Flurry", "supports": ["Rapid Attacks II", "Supercritical", "Chaos Attunement", "Esh's Radiance", "Rage III"], "notes_pt": "Ataques ultrarrápidos com Rage III [T5] + Esh's Radiance (Lineage: Extra Chaos + Chaos contribui para Shock, sinergizando com Sap of Nightmares e Herald of Thunder!). (Budget: Elemental Armament II)."},
             {"group": "Boss Nuke (5L)", "active_gem": "Tempest Bell", "supports": ["Concentrated Area", "Overabundance II", "Ruthless", "Close Combat II"], "notes_pt": "Derrube o sino e multiplique cada golpe com Extra Chaos das Flames of Chayula."},
             {"group": "Chaos Curse Dash (4L — Meta)", "active_gem": "Hand of Chayula", "supports": ["Despair", "Sniper's Mark", "Heightened Curse"], "notes_pt": "Dash Meta Gem que aplica Despair + Sniper's Mark automaticamente no boss."},
             {"group": "Spirit Clear & Defense (3L)", "active_gem": "Herald of Thunder", "supports": ["Magnified Area II", "Lightning Attunement"], "notes_pt": "Limpa sobras em mapas; combine com Ghost Dance (Herbalism I) para segurança extra."},
@@ -657,7 +659,7 @@ EXTENDED_BUILD_SPECS: List[Dict[str, Any]] = [
             {"trial": 4, "points": 8, "node_name": "Way of the Stonefist", "reason_pt": "Impacto pesado e stun massivo no endgame."},
         ],
         gems=[
-            {"group": "Main Combo (6L)", "active_gem": "Ice Strike", "supports": ["Rapid Attacks II", "Close Combat II", "Supercritical", "Elemental Armament II", "Rage II"], "notes_pt": "Golpes marciais ultrarrápidos com congelamento e stun."},
+            {"group": "Main Combo (6L — Lineage Min-Max)", "active_gem": "Ice Strike", "supports": ["Rapid Attacks II", "Close Combat II", "Supercritical", "Elemental Armament II", "Medved's Felling"], "notes_pt": "Medved's Felling (Lineage suprema de Rage) gera Rage on Hit e dispara o Attack Speed conforme seu Rage sobe no Hollow Form! (Budget: Rage III ou Rage II)."},
             {"group": "Finisher (5L)", "active_gem": "Tempest Bell", "supports": ["Concentrated Area", "Ruthless", "Overabundance II", "Close Combat II"], "notes_pt": "Explosão de área em chefes."},
         ],
         synergy_headline="Hollow Techniques + Way of the Stonefist: Velocidade Marcial Extrema",
@@ -702,7 +704,7 @@ EXTENDED_BUILD_SPECS: List[Dict[str, Any]] = [
             {"trial": 4, "points": 8, "node_name": "Lead the Crusade", "reason_pt": "Pico de poder ofensivo em área e contra bosses."},
         ],
         gems=[
-            {"group": "Main Attack (6L)", "active_gem": "Shield Charge", "supports": ["Rapid Attacks II", "Brutality II", "Close Combat II", "Heft", "Magnified Area II"], "notes_pt": "Avança destruindo packs escalando diretamente com a Armadura do seu escudo!"},
+            {"group": "Main Attack (6L — Lineage Min-Max)", "active_gem": "Shield Charge", "supports": ["Rapid Attacks II", "Brutality II", "Close Combat II", "Styrn's Ferocity", "Magnified Area II"], "notes_pt": "Styrn's Ferocity (Lineage exclusiva de Shield Skills!) esmaga (Crush) o alvo e faz seus hits físicos quebrarem a Armadura automaticamente! (Budget: Heft ou Armour Break II)."},
             {"group": "Boss Counter/Burst (5L)", "active_gem": "Sunder", "supports": ["Brutality II", "Ruthless", "Fist of War II", "Concentrated Area"], "notes_pt": "Golpes pesados devastadores em bosses após bloquear."},
         ],
         synergy_headline="Righteous Bastion + Escudo de Alta Armadura = Defesa Absoluta + Dano",
@@ -748,7 +750,7 @@ EXTENDED_BUILD_SPECS: List[Dict[str, Any]] = [
             {"trial": 4, "points": 8, "node_name": "Running Assault", "reason_pt": "Reduz penalidade de velocidade atacando — clear suave e constante."},
         ],
         gems=[
-            {"group": "Main Skill (6L)", "active_gem": "Acidic Concoction", "supports": ["Multishot II", "Deadly Poison II", "Escalating Poison", "Rapid Attacks II", "Bursting Plague"], "notes_pt": "Acidic Concoction (versão 1.0): joga múltiplos frascos em shotgun aplicando 6+ venenos instantâneos."},
+            {"group": "Main Skill (6L — Lineage Min-Max)", "active_gem": "Acidic Concoction", "supports": ["Multishot II", "Deadly Poison II", "Escalating Poison", "Rapid Attacks II", "Arakaali's Lust"], "notes_pt": "Arakaali's Lust (Lineage) escala exponencialmente o dano conforme os stacks dobrados de Overwhelming Toxicity acumulam no chefe! (Budget: Bursting Plague)."},
             {"group": "Poison Prolif (2L — Spirit)", "active_gem": "Herald of Plague", "supports": ["Deadly Herald", "Clarity I"], "notes_pt": "Propaga o maior veneno do pack por toda a tela."},
             {"group": "Boss Debuff (3L — Spirit)", "active_gem": "Withering Presence", "supports": ["Prolonged Duration II", "Herbalism I"], "notes_pt": "Aplica Wither automático em chefes; combine com Despair manual e Wind Dancer."},
         ],
@@ -796,7 +798,7 @@ EXTENDED_BUILD_SPECS: List[Dict[str, Any]] = [
         ],
         gems=[
             {"group": "Main Clear (6L)", "active_gem": "Gas Arrow", "supports": ["Multishot II", "Deadly Poison II", "Escalating Poison", "Rapid Attacks II", "Magnified Area II"], "notes_pt": "Cria nuvens tóxicas que empilham veneno instantaneamente."},
-            {"group": "Boss Burst (5L)", "active_gem": "Toxic Growth", "supports": ["Concentrated Area", "Deadly Poison II", "Swift Affliction II", "Bursting Plague"], "notes_pt": "Planta pústulas que explodem no boss sob Gas Arrow."},
+            {"group": "Boss Burst (6L — Lineage Min-Max)", "active_gem": "Toxic Growth", "supports": ["Concentrated Area", "Deadly Poison II", "Swift Affliction II", "Bursting Plague", "Arakaali's Lust"], "notes_pt": "Planta pústulas que explodem no boss sob Gas Arrow; Arakaali's Lust (Lineage) multiplica brutalmente o dano pelos stacks de Poison! (Budget: Magnified Area II)."},
         ],
         synergy_headline="Gas Arrow + Overwhelming Toxicity + Enduring Elixirs",
         pillars=[{"title_pt": "1. Nuvens Contínuas + 2x Stacks", "explanation_pt": "Enquanto o boss fica dentro da nuvem de Gas Arrow, os stacks dobrados de Poison derretem a barra de vida."}],
@@ -841,14 +843,15 @@ EXTENDED_BUILD_SPECS: List[Dict[str, Any]] = [
         ],
         gems=[
             {"group": "Main Clear (6L)", "active_gem": "Lightning Spear", "supports": ["Volt", "Rapid Attacks II", "Elemental Armament II", "Fork", "Supercritical"], "notes_pt": "Lanças elétricas amplificadas pelo dano flat massivo dos 3 Breach Rings."},
-            {"group": "Boss Burst (5L)", "active_gem": "Storm Lance", "supports": ["Concentrated Area", "Elemental Penetration", "Overabundance II", "Innervate"], "notes_pt": "Derrete chefes com explosões contínuas de raio."},
+            {"group": "Boss Burst (5L — Lineage Min-Max)", "active_gem": "Storm Lance", "supports": ["Concentrated Area", "Rakiata's Flow", "Overabundance II", "Innervate"], "notes_pt": "Rakiata's Flow (Lineage) inverte as Resistências Elementais dos chefes multiplicando o dano flat colossal dos 3 Anéis! (Budget: Elemental Penetration)."},
+            {"group": "Frenzy Charge Engine (3L)", "active_gem": "Sniper's Mark", "supports": ["Prolonged Duration II", "Cooldown Recovery II"], "notes_pt": "0 Spirit: gera Frenzy Charges nos críticos contra chefes para empoderar Lightning Spear e Storm Lance!"},
         ],
-        synergy_headline="3 Breach Rings + Mystic Attunement (+25%) + Ingenuity Belt = Dano Flat Infinito",
-        pillars=[{"title_pt": "1. Multiplicação de Joalheria", "explanation_pt": "3 Breach Rings com T1 Flat Lightning/Cold + Mystic Attunement entregam mais dano flat que uma arma inteira adicional."}],
-        rotation_pt="Arremesse Lightning Spear limpando telas inteiras → crava Storm Lance nos chefes.",
+        synergy_headline="3 Breach Rings + Mystic Attunement (+25%) + Ingenuity Belt (+20–30%/Anel) = Dano Flat Infinito",
+        pillars=[{"title_pt": "1. Multiplicação de Joalheria", "explanation_pt": "3 Breach Rings com T1 Flat Lightning/Cold + Mystic Attunement (+25%) + Ingenuity (+20–30% por anel no PoE 2 1.0) entregam mais dano flat que uma arma inteira adicional."}],
+        rotation_pt="Aplique Sniper's Mark em chefes (Frenzy Charges) → arremesse Lightning Spear limpando telas → crava Storm Lance nos chefes.",
         gear_items=[
             _gear("Rings (3x Breach Rings!)", "3x High Flat Elemental + Resistances Breach Rings", "Rare", "Core", 15.0, ["T1 Flat Lightning/Cold/Phys Damage", "All Elemental Resistances", "Attributes"], "Multiplicados por +25% via Mystic Attunement!", trade_query_term="Breach Ring"),
-            _gear("Belt", "Ingenuity (70%+ Increased Ring Bonuses)", "Unique", "Upgrade", 25.0, ["Increased Bonuses gained from Equipped Rings"], "Empilha sobre Mystic Attunement nos seus anéis!", poe_ninja_name="Ingenuity", trade_query_term="Ingenuity"),
+            _gear("Belt", "Ingenuity (20–30% Increased Ring Bonuses por Anel)", "Unique", "Upgrade", 25.0, ["20–30% Increased Bonuses gained from Equipped Rings (PoE 2 1.0)"], "Empilha sobre Mystic Attunement nos seus anéis com 50% Quality de Catalysts!", poe_ninja_name="Ingenuity", trade_query_term="Ingenuity"),
         ],
     ),
 
@@ -888,7 +891,8 @@ EXTENDED_BUILD_SPECS: List[Dict[str, Any]] = [
         gems=[
             {"group": "Main Spear (6L)", "active_gem": "Lightning Spear", "supports": ["Rapid Attacks II", "Elemental Armament II", "Volt", "Fork", "Supercritical"], "notes_pt": "Clear fluido amplificado por Sacred Unity."},
             {"group": "Boss Single Target (5L)", "active_gem": "Storm Lance", "supports": ["Concentrated Area", "Elemental Penetration", "Overabundance II", "Innervate"], "notes_pt": "Crava lanças elétricas sob chefes para DPS contínuo."},
-            {"group": "Primal Companion (3L — Spirit)", "active_gem": "Tame Beast", "supports": ["Minion Mastery", "Prolonged Duration II"], "notes_pt": "Companheiro resistente ativando bônus de Bond of the Cat e Sacred Unity."},
+            {"group": "Frenzy & Crit Mark (3L)", "active_gem": "Sniper's Mark", "supports": ["Prolonged Duration II", "Cooldown Recovery II"], "notes_pt": "0 Spirit: gera Frenzy Charges em chefes e amplifica o Crítico que ativa Viridi's Lead no seu Primal Companion!"},
+            {"group": "Primal Companion (4L — Spirit Lineage Min-Max)", "active_gem": "Tame Beast", "supports": ["Minion Mastery", "Prolonged Duration II", "Viridi's Lead"], "notes_pt": "Viridi's Lead (Lineage, 0 Spirit!) transfere Crit Chance e Crit Damage Bonus para o Companion sempre que você dá Crítico! (Budget: Loyalty ou Efficiency II)."},
         ],
         synergy_headline="Sacred Unity + Bond of the Cat + Lança Elemental",
         pillars=[{"title_pt": "1. Sinergia Companheiro + Jogador", "explanation_pt": "Companheiros tanques mantêm os buffs de Sacred Unity e Wild Protector ativos o mapa inteiro."}],
@@ -932,7 +936,7 @@ EXTENDED_BUILD_SPECS: List[Dict[str, Any]] = [
             {"trial": 4, "points": 8, "node_name": "Barya of Navira", "reason_pt": "Camada defensiva e controle de gelo/ES para T16."},
         ],
         gems=[
-            {"group": "Main Spell (6L)", "active_gem": "Fireball", "supports": ["Multishot II", "Rapid Casting II", "Fire Penetration II", "Wildfire", "Considered Casting"], "notes_pt": "Explosões de fogo que trigam a fúria de Ruzhan."},
+            {"group": "Main Spell (6L — Lineage Min-Max)", "active_gem": "Fireball", "supports": ["Multishot II", "Rapid Casting II", "Varashta's Blessing", "Wildfire", "Considered Casting"], "notes_pt": "Varashta's Blessing (Lineage exclusiva da sinergia de Djinns!) concede More Damage para cada Command Skill diferente usada recentemente! (Budget: Fire Penetration II)."},
             {"group": "Fire Multiplier (4L)", "active_gem": "Flame Wall", "supports": ["Prolonged Duration II", "Magnified Area II", "Fire Mastery"], "notes_pt": "Dispare Fireball através da parede para adicionar dano flat de fogo."},
             {"group": "Boss Orb & Exposure (4L)", "active_gem": "Solar Orb", "supports": ["Fire Exposure", "Prolonged Duration II", "Magnified Area II"], "notes_pt": "Aplica Fire Exposure automático nos chefes (combine com Archmage quando tiver Mana)."},
         ],
@@ -979,7 +983,7 @@ EXTENDED_BUILD_SPECS: List[Dict[str, Any]] = [
         ],
         gems=[
             {"group": "Main Totem (6L — Meta)", "active_gem": "Ancestral Warrior Totem", "supports": ["Sunder", "Brutality II", "Rapid Attacks II", "Heft", "Fist of War II"], "notes_pt": "Totens martelam Sunder em área enquanto você se move livremente."},
-            {"group": "Warcry Detonator (4L)", "active_gem": "Seismic Cry", "supports": ["Corrupting Cry II", "Enraged Warcry II", "Magnified Area II"], "notes_pt": "Explode packs via Warcaller's Bellow e aplica Armour Break."},
+            {"group": "Warcry Detonator & Endurance Gen (4L — Lineage Min-Max)", "active_gem": "Seismic Cry", "supports": ["Paquate's Pact", "Enduring Impact II", "Magnified Area II"], "notes_pt": "Paquate's Pact (Lineage) dispara Twisted Pact (Corrupted Blood em área!) enquanto Enduring Impact II gera Endurance Charges ao causar Heavy Stun para invocar Ancestral Warrior Totems! (Budget: Corrupting Cry II)."},
         ],
         synergy_headline="Armadura Negativa (Imploding Impacts) + Turtle Charm + Ancestral Totems",
         pillars=[{"title_pt": "1. Quebra de Armadura Negativa", "explanation_pt": "Anvil's Weight + Imploding Impacts faz bosses tomarem dano físico amplificado dos seus Totens de Sunder."}],
@@ -1024,7 +1028,7 @@ EXTENDED_BUILD_SPECS: List[Dict[str, Any]] = [
             {"trial": 4, "points": 8, "node_name": "Heatproofing", "reason_pt": "Armadura passa a mitigar hits de Fogo/Elementais — tanque absoluto."},
         ],
         gems=[
-            {"group": "Main Fire Slam (6L)", "active_gem": "Volcanic Fissure", "supports": ["Fire Attunement", "Rapid Attacks II", "Fist of War II", "Magnified Area II", "Elemental Armament II"], "notes_pt": "Fissuras vulcânicas que erupcionam em cadeia no mapa."},
+            {"group": "Main Fire Slam (6L — Lineage Min-Max)", "active_gem": "Volcanic Fissure", "supports": ["Fire Attunement", "Rapid Attacks II", "Fist of War II", "Kaom's Madness", "Elemental Armament II"], "notes_pt": "Kaom's Madness (Lineage) multiplica as fissuras vulcânicas criando uma tempestade de lava em toda a arena! (Budget: Magnified Area II)."},
             {"group": "Boss Melt (5L)", "active_gem": "Hammer of the Gods", "supports": ["Fire Penetration II", "Heft", "Ruthless", "Ignite II"], "notes_pt": "Martelada colossal de fogo em bosses atordoados."},
         ],
         synergy_headline="Coal Stoker + Forged in Flame + Smith's Masterwork = 90% All Ele Res com Peitoral Branco",
@@ -1070,7 +1074,7 @@ EXTENDED_BUILD_SPECS: List[Dict[str, Any]] = [
             {"trial": 4, "points": 8, "node_name": "Obsessive Rituals", "reason_pt": "Sorcery Ward entrega uma barreira elemental gigante que se recarrega sozinha."},
         ],
         gems=[
-            {"group": "Main Clear (6L)", "active_gem": "Galvanic Rounds", "supports": ["Rapid Attacks II", "Elemental Armament II", "Lightning Attunement", "Fork", "Innervate"], "notes_pt": "Ativa explosões de Zealous Inquisition em cascata."},
+            {"group": "Main Clear (6L — Lineage Min-Max)", "active_gem": "Galvanic Rounds", "supports": ["Rapid Attacks II", "Elemental Armament II", "Lightning Attunement", "Fork", "Arjun's Medal"], "notes_pt": "Arjun's Medal (Lineage) recarrega automaticamente 1 bolt em todas as munições de Crossbow ao abater inimigos — metralhadora infinita com Zealous Inquisition! (Budget: Innervate)."},
             {"group": "Boss Melt (6L)", "active_gem": "Shockburst Shards", "supports": ["Fresh Clip", "Lightning Attunement", "Elemental Penetration", "Elemental Armament II", "Rapid Attacks II"], "notes_pt": "Finaliza o boss após o Decimating Strike."},
         ],
         synergy_headline="Decimating Strike (-30% HP) + Zealous Inquisition (100% Corpse Pop) + Sorcery Ward",
@@ -1115,7 +1119,7 @@ EXTENDED_BUILD_SPECS: List[Dict[str, Any]] = [
             {"trial": 4, "points": 8, "node_name": "A Solid Plan", "reason_pt": "50% menos reserva de Spirit em buffs persistentes — libera auras extras!"},
         ],
         gems=[
-            {"group": "Main Artillery (6L)", "active_gem": "Artillery Ballista", "supports": ["Rapid Attacks II", "Fire Attunement", "Concentrated Area", "Elemental Armament II", "Overabundance II"], "notes_pt": "Plante ballistas que travam e bombardeiam toda a arena."},
+            {"group": "Main Artillery (6L — Lineage Min-Max)", "active_gem": "Artillery Ballista", "supports": ["Rapid Attacks II", "Fire Attunement", "Darktongue's Reproach", "Elemental Armament II", "Overabundance II"], "notes_pt": "Darktongue's Reproach (Lineage) dispara Bone Spires pesadas ao acertar alvos sob Pin (aplicado pelas Explosive Grenades + Tactician)! (Budget: Concentrated Area)."},
             {"group": "Pinning Grenade (5L)", "active_gem": "Explosive Grenade", "supports": ["Multishot II", "Payload", "Pin", "Magnified Area II"], "notes_pt": "Granadas explosivas sincronizadas com suas Ballistas."},
         ],
         synergy_headline="Suppressing Fire + Right Where We Want Them + Cannons, Ready!",

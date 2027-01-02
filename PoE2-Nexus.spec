@@ -76,6 +76,7 @@ a = Analysis(
         'poe2_build_architect.gem_validator',
         'poe2_build_architect.gem_progression',
         'poe2_build_architect.gem_metadata',
+        'poe2_build_architect.minmax_crafting',
         'poe2_build_architect.tree_assets',
         'poe2_build_architect.leveling_regex',
         'compression',

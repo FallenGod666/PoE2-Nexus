@@ -666,63 +666,61 @@ CURATED_BUILD_SPECS: List[Dict[str, Any]] = [
                 "group": "Boss Melt (6L) — Wyvern Aerial Channel",
                 "active_gem": "Flame Breath",
                 "supports": ["Fire Attunement", "Ignite II", "Elemental Armament II", "Momentum", "Wildfire"],
-                "notes_pt": "Consome Rage continuamente para estender o voo e gasta Power Charge para ganhar dano massivo de Raio e reduzir o dreno de Rage.",
+                "notes_pt": "Canalização aérea de fogo alimentada pelo Rage III do Rend + Power Charges de Wing Blast/Devour!",
             },
             {
-                "group": "Map Clear (6L) — 0 Mana Primary",
+                "group": "Map Clear & Rage Gen (6L) — 0 Mana Primary",
                 "active_gem": "Rend",
-                "supports": ["Magnified Area II", "Rapid Attacks II", "Stun II", "Blazing Critical", "Close Combat II"],
-                "notes_pt": "Custo 0 de mana; quando empoderado com Power Charge do Devour, ganha 10s de alcance estendido e dano extra para limpar telas.",
+                "supports": ["Magnified Area II", "Rapid Attacks II", "Rage III", "Blazing Critical", "Close Combat II"],
+                "notes_pt": "0 custo de mana: Rage III [T5] enche a barra de Rage para Flame Breath E concede grande Attack Speed enquanto não está no Rage máximo!",
             },
             {
                 "group": "Stun & Boss Power Charge Loop (4L)",
                 "active_gem": "Wing Blast",
                 "supports": ["Culmination II", "Impact Shockwave", "Ailith's Chimes"],
-                "notes_pt": "Explode packs em Heavy Stun durante o clear; Culmination II habilita Combo para Ailith's Chimes gerar Power Charges garantidos contra bosses.",
+                "notes_pt": "Culmination II adiciona Combo e Ailith's Chimes converte Combo em Power Charges garantidos em chefes solo! (Budget sem Lineage: Rapid Attacks II ou Stun II).",
             },
             {
                 "group": "Sustain & Corpse Charge Generator (3L)",
                 "active_gem": "Devour",
                 "supports": ["Rapid Attacks II", "Charge Profusion II"],
-                "notes_pt": "Consome corpos entre packs para recuperar vida instantaneamente e manter Power Charges sempre cheios no mapa.",
+                "notes_pt": "Mantém Power Charges e vida cheios durante o clear.",
             },
             {
                 "group": "Single Target Alt (5L)",
                 "active_gem": "Oil Barrage",
                 "supports": ["Elemental Armament II", "Concentrated Area", "Rapid Attacks II", "Fire Penetration II"],
-                "notes_pt": "Alternativa burst que consome Power Charges quando o boss não permite canalizar Flame Breath parado.",
+                "notes_pt": "Burst rápido de Power Charges para chefes muito móveis.",
             },
             {
-                "group": "Spirit Clear (2L — Sacred Flow)",
+                "group": "Spirit Clear (3L — 30+20=50 Spirit)",
                 "active_gem": "Herald of Ash",
                 "supports": ["Magnified Area II", "Deadly Herald"],
-                "notes_pt": "Herald of Ash limpa packs restantes com explosões de Fogo em área ampliada.",
+                "notes_pt": "Herald of Ash (30 Spirit) + Deadly Herald (+20 Spirit) = 50 Spirit reais: explosões de Overkill de Fogo (alternativa secundária: Herald of Thunder pelo Lightning nativo).",
             },
             {
-                "group": "Spirit Defense (Sacred Flow — ES Recharge)",
+                "group": "Spirit Defense (4L — 30+10=40 Spirit)",
                 "active_gem": "Convalescence",
                 "supports": ["Cooldown Recovery II", "Prolonged Duration II", "Clarity I"],
-                "notes_pt": "Convalescence dispara recarga imediata e ininterrupta de Energy Shield em mapas juiced (no PoE 2 1.0, Grim Feast é exclusivo de Minions!); combine com Ghost Dance quando tiver Spirit.",
+                "notes_pt": "Convalescence (30 Spirit) + Clarity I (+10 Spirit) = 40 Spirit reais. Total Endgame = 90 Spirit (cabe nos 100 Spirit da campanha + folga gigante do Sacred Flow!).",
             },
         ],
         "synergy_deep_dive": {
-            "headline_pt": "Como Funciona a Sinergia: Ciclo Power Charge + Rage Infinito + Recarga Relâmpago de ES",
+            "headline_pt": "Como Funciona a Sinergia: Rend (Rage III) + Wing Blast (Ailith's Chimes) → Flame Breath + Recarga Relâmpago de ES",
             "pillars": [
                 {
-                    "title_pt": "1. Loop de Clear (Rend → Wing Blast → Devour)",
+                    "title_pt": "1. Loop de Clear & Rage Gen (Rend [Rage III] → Wing Blast → Devour)",
                     "explanation_pt": (
-                        "Rend custa 0 de mana, golpeia em arco largo e carrega Heavy Stun instantâneo nos mobs. "
-                        "Wing Blast com Impact Shockwave detona o pack inteiro em onda de choque, enquanto Devour "
-                        "consome os corpos gerando cura imediata e Power Charges — que por sua vez dão +10s de alcance e dano extra ao próximo Rend."
+                        "Rend custa 0 de mana, golpeia em arco largo e gera Rage a cada hit via Rage I → II → III (ganhando Attack Speed extra enquanto não está no Rage máximo!). "
+                        "Wing Blast com Impact Shockwave detona o pack inteiro em onda de choque enquanto Herald of Ash explode sobras por Overkill, e Devour consome corpos gerando cura e Power Charges."
                     ),
                 },
                 {
-                    "title_pt": "2. Loop de Boss (Ailith's Chimes → Flame Breath Empoderado)",
+                    "title_pt": "2. Loop de Boss (Rend [Rage III] + Wing Blast [Culmination II + Ailith's Chimes] → Flame Breath)",
                     "explanation_pt": (
-                        "Contra bosses sem corpos para o Devour, você acumula Combo batendo com Rend e descarrega Wing Blast ou Pounce "
-                        "linkado com a Lineage Support Ailith's Chimes (Req Lvl 65). Isso converte Combo em Power Charges cheios! "
-                        "Ao decolar com Flame Breath, o jato consome Power Charge para adicionar dano massivo de Raio + diminuir o gasto de Rage, "
-                        "enquanto Furious Wellspring + Ichlotl's Inferno transformam Rage alto em Fire Damage puro."
+                        "Contra bosses sem corpos para o Devour, você bate com Rend (enchendo a barra de Rage com Rage III e acumulando Combo) e descarrega Wing Blast "
+                        "linkado com Culmination II + Ailith's Chimes (Req Lvl 65), convertendo Combo em Power Charges garantidos! "
+                        "Ao decolar com Flame Breath, o jato consome o Rage acumulado + Power Charge para estender o voo e derreter Pinnacle Bosses com Furious Wellspring + Ichlotl's Inferno."
                     ),
                 },
                 {
@@ -742,9 +740,9 @@ CURATED_BUILD_SPECS: List[Dict[str, Any]] = [
                 },
             ],
             "rotation_pt": (
-                "Mapas: Rend (empoderado) → Wing Blast (explode pack em Stun) → Devour (cura + renova Power Charges). "
-                "Bosses: Aproxime para ativar Turning of the Seasons (-30% Exposure) → Rend para gerar Combo → Pounce/Wing Blast (Ailith's Chimes enche Power Charges) → "
-                "Decole com Flame Breath canalizado até derreter o boss."
+                "Mapas: Rend (gera Rage + empoderado) → Wing Blast (explode pack em Stun) → Devour (cura + renova Power Charges). "
+                "Bosses: Aproxime para ativar Turning of the Seasons (-30% Exposure) → Rend (Rage III enche Rage + Combo) → Wing Blast (Culmination II + Ailith's Chimes enche Power Charges) → "
+                "Decole com Flame Breath (ou Oil Barrage em chefes móveis) até derreter o boss."
             ),
         },
         "gear_items": [
@@ -825,7 +823,7 @@ CURATED_BUILD_SPECS: List[Dict[str, Any]] = [
         "tier": "S",
         "meta_tag": "META",
         "is_flagship": True,
-        "playstyle_tags": ["Shapeshift", "Guaranteed Crit", "Oil Barrage", "CI / ES", "Boss Melter", "Herald of Ice"],
+        "playstyle_tags": ["Shapeshift", "Guaranteed Crit", "Oil Barrage", "CI / ES", "Boss Melter", "Herald of Ash"],
         "difficulty_t15": {"score": 3, "label": "Speed Clear / Técnico (3/5)"},
         "difficulty_pinnacle": {"score": 2, "label": "Derrete Bosses (2/5)"},
         "estimated_cost_div": {
@@ -837,20 +835,20 @@ CURATED_BUILD_SPECS: List[Dict[str, Any]] = [
         },
         "summary_pt": (
             "O maior teto de burst single-target do Druida: Forced Outcome garante Críticos Inevitáveis "
-            "para empilhar 100% em Critical Damage Multiplier, usando Rend + Herald of Ice (30 Spirit) no clear "
-            "e Oil Barrage (Skill Lv 9 — derrete bosses desde o Ato 3!) + Flame Breath (Skill Lv 13) + Blink (60 Spirit no Endgame)."
+            "para empilhar 100% em Critical Damage Multiplier, usando Rend [Rage I → II → III] + Herald of Ash (30 Spirit) no clear "
+            "para gerar Rage e explodir packs por Overkill, e Oil Barrage (Skill Lv 9 — derrete bosses desde o Ato 3!) + Flame Breath (Skill Lv 13) + Blink (60 Spirit no Endgame)."
         ),
         "pros": [
             "Forced Outcome entrega Críticos Garantidos — abandone Crit Chance no gear e invista 100% em Crit Damage Multiplier!",
-            "Oil Barrage (Skill Lv 9) derrete bosses já no Ato 3 consumindo Power Charges, e escala com Crit Multi + Multishot/Lightning no Endgame",
-            "Acesso exclusivo aos notables ocultos de The Unseen Path (Hidden Forms, Endlessly Soaring, Anger Management)",
-            "Entwined Realities salta para clusters pesados ao redor de Chaos Inoculation economizando 10–15 pontos de viagem",
-            "The Lesser Harm torna hits e crits inimigos Unlucky contra você — enorme segurança em Uber Bosses",
+            "Rend com Rage I → II → III alimenta o canal de Flame Breath e concede grande Attack Speed abaixo do Rage máximo",
+            "Herald of Ash (30 Spirit) ativa 100% consistentemente por Overkill de Ataques sem precisar de Polcirkeln ou conversão Cold",
+            "Oil Barrage (Skill Lv 9) derrete bosses já no Ato 3 consumindo Power Charges, e escala com Crit Multi + Lightning no Endgame",
+            "Acesso exclusivo aos notables ocultos de The Unseen Path (Hidden Forms, Endlessly Soaring, Anger Management) + Entwined Realities",
         ],
         "cons": [
-            "Blink custa 60 Spirit sozinho — só entra junto com Herald of Ice (30 Spirit) quando você atingir 90+ Spirit (Ato 4–6 / Gear)",
+            "Blink (60 Spirit) + Herald of Ash (30 Spirit) somam 90 Spirit (110 Spirit com Deadly Herald +20 Spirit, exigindo +10 Spirit no Amuleto/Peito)",
             "NUNCA aloque Resolute Technique — ele anula completamente Forced Outcome",
-            "Exige gestão ativa de Power Charges (Devour no clear, Wing Blast + Ailith's Chimes em bosses)",
+            "Exige gestão ativa de Rage (Rend) e Power Charges (Devour no clear, Wing Blast + Culmination II + Ailith's Chimes em bosses)",
         ],
         "target_notables_by_stage": {
             15: ["Bastion of the Forest", "Insulating Hide"],
@@ -869,44 +867,44 @@ CURATED_BUILD_SPECS: List[Dict[str, Any]] = [
         },
         "stage_guides": {
             15: _stage(
-                "Ato 1 — Desbloqueio Wyvern & Base de ES (Lvl 1–15)",
+                "Ato 1 — Desbloqueio Wyvern, Rend [Rage I] & Herald of Ash (Lvl 1–15)",
                 [
                     "Lvl 1–5: Passe as zonas iniciais de Maul/Volcano e ative a forma Wyvern no Talisman no Lvl 6",
-                    "Lvl 6–15: Jogue de Rend + Wing Blast + Devour para clear limpo sem custo de mana",
-                    "Freythorn (30 Spirit): Ligue Herald of Ice (30 Spirit) se tiver Flat Cold em anel/Talisman (ou Herald of Ash 30 Spirit até dropar Cold)",
+                    "Lvl 6–15: Jogue de Rend (Magnified Area I + Rage I) + Wing Blast + Devour para clear limpo de 0 mana já gerando Rage!",
+                    "Freythorn (30 Spirit): Ligue Herald of Ash (30 Spirit) com Magnified Area I (0 Spirit de suporte — explode packs por Overkill sem depender de Cold!)",
                     "Aloque Bastion of the Forest e Insulating Hide para conforto de ES recharge cedo",
                 ],
-                "Talisman 2H com Flat Phys/Cold/Fire; guarde qualquer anel com Flat Cold para ativar Shatter do Herald of Ice.",
+                "Talisman 2H com maior Flat Phys/Fire/Lightning + Attack Speed; priorize bases de ES cedo.",
             ),
             30: _stage(
-                "Atos 2–3 — 1ª Ascendancy, Oil Barrage (Boss Melt!) & 60 Spirit (Lvl 16–30)",
+                "Atos 2–3 — 1ª Ascendancy, Oil Barrage (Boss Melt!) & 60 Spirit Exatos (Lvl 16–30)",
                 [
                     "1º Trial: Aloque The Lesser Harm (pré-requisito para Forced Outcome + hits inimigos Unlucky)",
                     "Skill Lv 9 (Ato 3): Pegue OIL BARRAGE imediatamente! É o seu derretedor de bosses nos Atos 3–4 (Flame Breath só libera na Skill Lv 13 no Ato 4!)",
-                    "Spirit no Ato 3 (60 Spirit totais): Rode Herald of Ice (30 Spirit) + Convalescence (30 Spirit) — Blink custa 60 Spirit sozinho e só entra nos Atos 4–6 (90+ Spirit)!",
+                    "Spirit no Ato 3 (60/60 Spirit exatos): Rode Herald of Ash (30 Spirit) + Convalescence (30 Spirit com Second Wind I + Prolonged Duration I — SEM Clarity I p/ não estourar 60 Spirit!)",
                     "Aloque Wyvern's Breath, Spirit of the Wyvern e Molten Claw",
                 ],
                 "Talisman com Flat Damage + Attack Speed; priorize Energy Shield no Peito/Elmo e 50%+ Ele Res.",
             ),
             50: _stage(
-                "Atos 4–6 / Cruel — Forced Outcome, Flame Breath (Lv 13) & Blink 60 Spirit (Lvl 31–50)",
+                "Atos 4–6 / Cruel — Forced Outcome, Flame Breath (Lv 13), Rage II & Blink (Lvl 31–50)",
                 [
                     "2º Trial: Aloque Forced Outcome — motor absoluto da build (Críticos Inevitáveis!)",
                     "REGRA DE OURO: Jamais aloque Resolute Technique; troque Crit Chance por Critical Damage Bonus",
-                    "Skill Lv 13: Destrave Flame Breath para janelas longas de boss, mantendo Oil Barrage 5L para burst rápido/móvel",
-                    "Ao atingir 90–100 Spirit (quests Cruel + gear), troque Convalescence por Blink (60 Spirit) + Herald of Ice (30 Spirit) = 90 Spirit!",
+                    "Skill Lv 13: Destrave Flame Breath e suba o Rend para Rage II [T4] para encher a barra de Rage antes de cada jato aéreo!",
+                    "Ao atingir 90–100 Spirit na campanha Cruel, rode Herald of Ash (30 Spirit, suportes 0-Spirit) + Blink (60 Spirit) = 90/100 Spirit!",
                 ],
                 "Talisman focado em Flat Phys/Elemental + altíssimo Critical Damage Bonus (ignore Crit Chance!).",
             ),
             70: _stage(
-                "Mapas Iniciais (T1–T10) — The Unseen Path & Ailith's Chimes (Lvl 51–70)",
+                "Mapas Iniciais (T1–T10) — The Unseen Path, Rage III & Ailith's Chimes (Lvl 51–70)",
                 [
-                    "3º Trial: Aloque The Unseen Path — revela e libera Hidden Forms (+8% Extra Elemental aleatório), Endlessly Soaring (+30% Shapeshift Duration) e Anger Management (+15 Max Rage)",
-                    "Lvl 65: Equipe Ailith's Chimes em Wing Blast para Power Charges garantidos em bosses",
-                    "Equipe Polcirkeln (anel opcional) para Herald of Ice explodir packs inteiros com 1 golpe de Rend",
+                    "3º Trial: Aloque The Unseen Path — revela e libera Hidden Forms (+8% Extra Elemental), Endlessly Soaring (+30% Shapeshift Duration) e Anger Management (+15 Max Rage)",
+                    "Lvl 65: Equipe Culmination II + Ailith's Chimes no Wing Blast para Power Charges garantidos em bosses solo",
+                    "Atualize Rend para Rage III [T5] (enche Rage para Flame Breath + Attack Speed extra) e adicione Deadly Herald (+20 Spirit) no Herald of Ash ao fechar 110+ Spirit",
                     "Aloque Barbaric Strength e Overwhelming Strike para explodir o multiplicador crítico",
                 ],
-                "Starter Maps (3–5 Div): Talisman com Crit Damage Bonus T1 + Ailith's Chimes + Polcirkeln + Peito 600+ ES.",
+                "Starter Maps (3–5 Div): Talisman com Crit Damage Bonus T1 + Ailith's Chimes + Amuleto/Peito com +10+ Spirit + Peito 600+ ES.",
             ),
             85: _stage(
                 "Endgame T15/T16 — Entwined Realities & 9k+ ES (Lvl 71–85)",
@@ -915,7 +913,7 @@ CURATED_BUILD_SPECS: List[Dict[str, Any]] = [
                     "Aloque Thirst for Power, Well of Power e Piercing Claw",
                     "Otimize Belt/Boots com Cooldown Recovery Rate (CDR) para Blink quase instantâneo no mapa",
                 ],
-                "Endgame (35–80 Div): Peito 950+ ES, Amulet +Spirit +Crit Damage Bonus, Belt com CDR + ES.",
+                "Endgame (35–80 Div): Peito 950+ ES, Beacon of Azis ou Amulet +Spirit +Crit Damage Bonus, Belt com CDR + ES.",
             ),
             100: _stage(
                 "Min-Max Uber Boss Delete — Chaos Inoculation + 12k ES (Lvl 86–100)",
@@ -958,73 +956,73 @@ CURATED_BUILD_SPECS: List[Dict[str, Any]] = [
                 "group": "Boss Burst & Shotgun (6L) — Power Charge Spender",
                 "active_gem": "Oil Barrage",
                 "supports": ["Elemental Armament II", "Supercritical", "Concentrated Area", "Rapid Attacks II", "Lightning Attunement"],
-                "notes_pt": "Core absoluto de single-target desde o Ato 3 (Skill Lv 9)! Consome Power Charges disparando jatos em cadeia que derretem bosses sob Forced Outcome.",
+                "notes_pt": "Disparo de projéteis de óleo empoderados por Power Charges com Crítico Garantido (Oracle) — derrete chefes móveis.",
             },
             {
                 "group": "Pinnacle Melter (6L) — Aerial Fire Channel",
                 "active_gem": "Flame Breath",
                 "supports": ["Fire Attunement", "Elemental Armament II", "Supercritical", "Ignite II", "Momentum"],
-                "notes_pt": "Desbloqueia na Skill Lv 13: cada tick aplica o multiplicador crítico gigante garantido por Forced Outcome em janelas longas de boss.",
+                "notes_pt": "Decola cuspindo fogo contínuo consumindo o Rage acumulado pelo Rend (Rage III) + Power Charges de Wing Blast/Devour!",
             },
             {
-                "group": "Screen Pop Clear (6L)",
+                "group": "Screen Pop Clear & Rage Gen (6L)",
                 "active_gem": "Rend",
-                "supports": ["Magnified Area II", "Rapid Attacks II", "Blazing Critical", "Elemental Armament II", "Close Combat II"],
-                "notes_pt": "Combina com Herald of Ice + Polcirkeln para explodir telas inteiras com um único golpe de 0 mana.",
+                "supports": ["Magnified Area II", "Rapid Attacks II", "Rage III", "Elemental Armament II", "Close Combat II"],
+                "notes_pt": "0 custo de mana: Rage III enche sua barra de Rage para estender Flame Breath E dá grande bônus de Attack Speed enquanto você não está no Rage máximo!",
             },
             {
                 "group": "Combo → Power Charges (4L)",
                 "active_gem": "Wing Blast",
                 "supports": ["Culmination II", "Ailith's Chimes", "Rapid Attacks II"],
-                "notes_pt": "Culmination II + Ailith's Chimes (Lvl 65) enchem Power Charges em lutas solo sem jamais tirar você da forma de Dragão.",
+                "notes_pt": "Loop de Power Charges em Boss Solo: Rend acumula Combo, Wing Blast consome Combo via Culmination II + Ailith's Chimes gerando Power Charges garantidos! (Budget sem Lineage: Impact Shockwave ou Stun II).",
             },
             {
-                "group": "Corpse Sustain (3L)",
+                "group": "Corpse Sustain & Charges (3L)",
                 "active_gem": "Devour",
                 "supports": ["Rapid Attacks II", "Charge Profusion II"],
-                "notes_pt": "Consome corpos entre packs mantendo Power Charges e vida sempre cheios.",
+                "notes_pt": "Come corpos durante o clear mantendo Power Charges e vida sempre cheios.",
             },
             {
-                "group": "Herald Chain (4L — 30 Spirit)",
-                "active_gem": "Herald of Ice",
-                "supports": ["Magnified Area II", "Cold Attunement", "Cold Exposure", "Biting Frost II"],
-                "notes_pt": "30 Spirit: explode mobs congelados/chilled (via Polcirkeln) acelerando drasticamente o clear de T16.",
+                "group": "Herald Clear (4L — 30+20=50 Spirit)",
+                "active_gem": "Herald of Ash",
+                "supports": ["Magnified Area II", "Fire Attunement", "Ignite II", "Deadly Herald"],
+                "notes_pt": "Herald of Ash (30 Spirit) + Deadly Herald (+20 Spirit) = 50 Spirit: explode packs inteiros com Overkill de Rend/Oil Barrage! Alternativa secundária: Herald of Thunder (pelo Lightning de Rend/Oil Barrage). Evite Herald of Ice sem conversão Cold/Polcirkeln!",
             },
             {
                 "group": "Mobility (3L — 60 Spirit)",
                 "active_gem": "Blink",
                 "supports": ["Cooldown Recovery II", "Second Wind II"],
-                "notes_pt": "60 Spirit: substitui Pounce no Endgame (90+ Spirit total c/ Herald) mantendo 100% de uptime na forma Wyvern.",
+                "notes_pt": "Blink (60 Spirit): com Herald of Ash (30 Spirit) + Deadly Herald (+20) + Blink (60 Spirit) = 110 Spirit total (requer apenas +10 Spirit no Amuleto/Peito; remova Deadly Herald p/ rodar em 90 Spirit exatos!).",
             },
         ],
         "synergy_deep_dive": {
-            "headline_pt": "Como Funciona a Sinergia: Crítico Inevitável + Árvore Oculta do Oracle + Dragão 100% Uptime",
+            "headline_pt": "Como Funciona a Sinergia: Crítico Inevitável + Rend (Rage III) + Herald of Ash Overkill + Dragão 100% Uptime",
             "pillars": [
                 {
                     "title_pt": "1. Forced Outcome → 100% Foco em Critical Damage Bonus",
                     "explanation_pt": (
                         "Ao invés de dividir afixos entre Crit Chance, Accuracy e Crit Multi, Forced Outcome garante críticos inevitáveis. "
-                        "Isso permite empilhar Barbaric Strength, Overwhelming Strike e T1 Critical Damage Bonus no Talisman/Amulet multiplicando Flame Breath exponencialmente."
+                        "Isso permite empilhar Barbaric Strength, Overwhelming Strike e T1 Critical Damage Bonus no Talisman/Amulet multiplicando Oil Barrage e Flame Breath exponencialmente."
                     ),
                 },
                 {
-                    "title_pt": "2. The Unseen Path + Entwined Realities (Vantagem Exclusiva Oracle)",
+                    "title_pt": "2. Loop Completo de Recursos (Rage III + Power Charges)",
                     "explanation_pt": (
-                        "The Unseen Path destrava nós secretos invisíveis para outras classes: Hidden Forms (+8% Extra Elemental aleatório), "
-                        "Endlessly Soaring (+30% duração de Shapeshift) e Anger Management (+15 Max Rage). Entwined Realities economiza pontos de caminho ao redor do CI."
+                        "Rend com Rage I → II → III gera Rage on Hit (alimentando canais longos de Flame Breath e dando Attack Speed extra abaixo do Rage máximo) e acumula Combo. "
+                        "Wing Blast com Culmination II + Ailith's Chimes converte o Combo em Power Charges garantidos em Boss Solo (enquanto Devour mantém Power Charges no clear)."
                     ),
                 },
                 {
-                    "title_pt": "3. Mobilidade Dragon-Only (Blink + Devour + Polcirkeln)",
+                    "title_pt": "3. Herald of Ash Overkill + The Unseen Path + Blink",
                     "explanation_pt": (
-                        "Dispensar Pounce evita cancelar a forma de Dragão por acidente. Blink com Cooldown Recovery II + CDR atravessa paredes/packs em alta velocidade "
-                        "enquanto Rend + Herald of Ice + Polcirkeln explodem o mapa inteiro."
+                        "Herald of Ash (30 Spirit) explode packs por Overkill de Ataques de forma 100% consistente sem depender de Polcirkeln/conversão Cold (Herald of Thunder é 2ª opção pelo Lightning nativo). "
+                        "The Unseen Path destrava Hidden Forms, Endlessly Soaring e Anger Management (+15 Max Rage), enquanto Blink atravessa mapas mantendo 100% de uptime na forma Wyvern."
                     ),
                 },
             ],
             "rotation_pt": (
-                "Clear: Blink para dentro do pack → Rend (Herald of Ice + Polcirkeln explode a tela) → Devour para renovar Power Charges. "
-                "Boss: Rend para Combo → Wing Blast (Ailith's Chimes = Power Charges cheios) → Flame Breath crítico garantido até o boss evaporar."
+                "Clear: Blink para dentro do pack → Rend [Rage III] (Herald of Ash explode por Overkill) → Devour para renovar Power Charges. "
+                "Boss: Rend [Rage III] enche Rage + Combo → Wing Blast [Culmination II + Ailith's Chimes] enche Power Charges → Oil Barrage (burst) / Flame Breath (canal aéreo crítico) até o boss evaporar."
             ),
         },
         "gear_items": [
@@ -1045,20 +1043,20 @@ CURATED_BUILD_SPECS: List[Dict[str, Any]] = [
                 "Core",
                 3.5,
                 ["Requires Level 65", "Gera Power Charges a partir de Combo gasto"],
-                "Alimenta o Flame Breath em Pinnacle Bosses com Power Charges consistentes.",
+                "Alimenta Oil Barrage e Flame Breath em Pinnacle Bosses com Power Charges garantidos via Wing Blast + Culmination II.",
                 poe_ninja_name="Ailith's Chimes",
                 trade_query_term="Ailith's Chimes",
             ),
             _gear(
-                "Ring (Speed Clear)",
-                "Polcirkeln",
+                "Amulet (Boss BiS)",
+                "Beacon of Azis",
                 "Unique",
-                "Core",
-                2.5,
-                ["Inimigos Chilled podem estilhaçar como se estivessem Frozen"],
-                "Ativa explosões de tela inteira do Herald of Ice com apenas um pouco de Flat Cold no anel/luva.",
-                poe_ninja_name="Polcirkeln",
-                trade_query_term="Polcirkeln",
+                "Upgrade",
+                12.0,
+                ["Critical Hits ignore Enemy Monster Elemental Resistances", "+40–45 Spirit"],
+                "Sinergia absurda com Forced Outcome: seus Críticos Inevitáveis ignoram 100% das resistências elementais e os +40 Spirit pagam Deadly Herald + Convalescence com folga!",
+                poe_ninja_name="Beacon of Azis",
+                trade_query_term="Beacon of Azis",
             ),
             _gear(
                 "Body Armour & Helmet",
@@ -1066,7 +1064,7 @@ CURATED_BUILD_SPECS: List[Dict[str, Any]] = [
                 "Rare",
                 "Core",
                 20.0,
-                ["900+ ES Body / 450+ ES Helmet", "Elemental Resistances Cap", "+Spirit no Body/Amulet para Herald + Blink"],
+                ["900+ ES Body / 450+ ES Helmet", "Elemental Resistances Cap", "+Spirit no Body/Amulet para Herald of Ash (50) + Blink (60)"],
                 "Base defensiva do CI somada ao Unlucky Damage de The Lesser Harm.",
                 trade_query_term="Energy Shield Body Armour",
             ),
@@ -1237,16 +1235,16 @@ CURATED_BUILD_SPECS: List[Dict[str, Any]] = [
                 "notes_pt": "Chove meteoros automaticamente enquanto você corre com Rampage.",
             },
             {
-                "group": "Warcry Empower (4L — Meta)",
+                "group": "Warcry Empower (5L — Lineage Min-Max)",
                 "active_gem": "Ferocious Roar",
-                "supports": ["Enraged Warcry II", "Cooldown Recovery II", "Magnified Area II"],
-                "notes_pt": "Enche Rage e empodera o próximo Furious Slam com dano massivo em área.",
+                "supports": ["Enraged Warcry II", "Cooldown Recovery II", "Magnified Area II", "Olroth's Conviction"],
+                "notes_pt": "Enche Rage e, com Olroth's Conviction (Lineage), empodera MAIS ataques de Furious Slam por rugido! (Budget: Battershout ou Exposing Cry).",
             },
             {
-                "group": "Rage & Armour Break (3L)",
+                "group": "Rage & Armour Break (4L)",
                 "active_gem": "Maul",
-                "supports": ["Armour Break II", "Rage II", "Rapid Attacks II"],
-                "notes_pt": "Aplica Armour Break instantâneo no boss e gera Rage inicial em forma de Urso.",
+                "supports": ["Armour Break II", "Rage III", "Rapid Attacks II"],
+                "notes_pt": "Aplica Armour Break instantâneo e usa Rage III [T5] para gerar Rage + Attack Speed extra abaixo do Rage máximo.",
             },
         ],
         "synergy_deep_dive": {
@@ -1437,16 +1435,16 @@ CURATED_BUILD_SPECS: List[Dict[str, Any]] = [
                 "notes_pt": "Arco de luar gelado que salta no pack e aplica Freeze instantâneo.",
             },
             {
-                "group": "Boss Fragment Detonator (6L)",
+                "group": "Boss Fragment Detonator (6L — Lineage Min-Max)",
                 "active_gem": "Cross Slash",
-                "supports": ["Concentrated Area", "Supercritical", "Elemental Armament II", "Close Combat II", "Elemental Penetration"],
-                "notes_pt": "Junta e detona todos os Ice Fragments rasgados pelo Shred com crítico garantido.",
+                "supports": ["Concentrated Area", "Supercritical", "Elemental Armament II", "Close Combat II", "Rakiata's Flow"],
+                "notes_pt": "Junta e detona todos os Ice Fragments com crítico garantido; Rakiata's Flow inverte as Resistências Elementais dos chefes! (Budget: Elemental Penetration).",
             },
             {
-                "group": "Fragment Ripper (4L)",
+                "group": "Fragment Ripper & Rage Gen (5L)",
                 "active_gem": "Shred",
-                "supports": ["Rapid Attacks II", "Freeze", "Cold Attunement"],
-                "notes_pt": "Arranca Ice Fragments rapidamente de alvos congelados com custo mínimo de mana.",
+                "supports": ["Rapid Attacks II", "Freeze", "Cold Attunement", "Rage III"],
+                "notes_pt": "Arranca Ice Fragments rapidamente e gera Rage constante com Rage III [T5] para alimentar Lunar Blessing no cooldown!",
             },
             {
                 "group": "Cold Exposure Cry (3L)",
@@ -1575,7 +1573,7 @@ CURATED_BUILD_SPECS: List[Dict[str, Any]] = [
                 "Ato 1 — Entangle + Volcano + Ravenous Swarm (Lvl 1–15)",
                 [
                     "Lvl 1–13: Limpe packs com Entangle (Unleash + Brutality I) e derreta chefes com Volcano (Magnified Area I + Overabundance I)",
-                    "Lvl 10 (King in the Mists — 30 Spirit): Pegue Ravenous Swarm (Corrosion + Armour Demolisher I + Clarity I) para quebrar Armadura e ganhar Mana Regen!",
+                    "Lvl 10 (King in the Mists — 30 Spirit): Pegue Ravenous Swarm (Corrosion + Armour Demolisher I + Rapid Attacks I — 30/30 Spirit exatos!) para quebrar Armadura sem estourar o Spirit do Ato 1!",
                     "Lvl 14–15 (Skill Gem Lv 5): Pegue Thunderstorm no fim do Ato 1 para começar a irrigar (Overgrow) o Entangle",
                     "Aloque Radial Force (+AoE) e Raw Power (+20% Spell Damage)",
                 ],
@@ -1786,7 +1784,7 @@ CURATED_BUILD_SPECS: List[Dict[str, Any]] = [
             {"trial": 4, "points": 8, "node_name": "Expert Planning", "reason_pt": "Polimento tático para lutas longas contra Pinnacle Bosses."},
         ],
         "skill_gems": [
-            {"group": "Main DPS (6L)", "active_gem": "Blade of Night", "supports": ["Supercritical", "Chaos Attunement", "Rapid Attacks II", "Close Combat II", "Concentrated Area"], "notes_pt": "Skill assinatura de burst crítico sombrio em alvo único e packs."},
+            {"group": "Main DPS (6L — Lineage Min-Max)", "active_gem": "Blade of Night", "supports": ["Supercritical", "Chaos Attunement", "Rapid Attacks II", "Close Combat II", "Silas' Hunger"], "notes_pt": "Skill assinatura de burst crítico sombrio; Silas' Hunger (Lineage) concede Vampiric Boost exclusivo para Melee Strikes! (Budget: Concentrated Area)."},
             {"group": "Boss Mark (3L)", "active_gem": "Sniper's Mark", "supports": ["Prolonged Duration II", "Cooldown Recovery II"], "notes_pt": "Gera Power Charges e multiplica Critical Damage em bosses."},
             {"group": "Mobility (3L — Spirit)", "active_gem": "Blink", "supports": ["Cooldown Recovery II", "Second Wind II"], "notes_pt": "Reposicionamento instantâneo atrás dos bosses em T16."},
             {"group": "Spirit Defense (2L)", "active_gem": "Ghost Dance", "supports": ["Herbalism I", "Second Wind II"], "notes_pt": "Recupera ES ao ser atingido usando seu pool gigante de Evasion; combine com Wind Dancer (Blindside / Pin)."},
@@ -1870,7 +1868,7 @@ CURATED_BUILD_SPECS: List[Dict[str, Any]] = [
             {"trial": 4, "points": 8, "node_name": "Multiplying Squalls", "reason_pt": "Eleva o limite de tempestades simultâneas multiplicando o dano em Pinnacle Bosses."},
         ],
         "skill_gems": [
-            {"group": "Main Clear & DPS (6L)", "active_gem": "Spark", "supports": ["Projectile Acceleration", "Pierce II", "Rapid Casting II", "Considered Casting", "Elemental Penetration"], "notes_pt": "Projectile Acceleration + Pierce II fazem cada Spark ricochetear e acertar o mesmo alvo múltiplas vezes."},
+            {"group": "Main Clear & DPS (6L — Lineage Min-Max)", "active_gem": "Spark", "supports": ["Vilenta's Propulsion", "Pierce II", "Rapid Casting II", "Considered Casting", "Elemental Penetration"], "notes_pt": "Vilenta's Propulsion (Lineage) faz TODO o seu Cast Speed escalar Projectile Speed — cada Spark rebate pela arena inteira! (Budget: Projectile Acceleration)."},
             {"group": "Boss Trigger (5L — Spirit Meta)", "active_gem": "Cast on Elemental Ailment", "supports": ["Comet", "Spell Cascade", "Boundless Energy II", "Concentrated Area"], "notes_pt": "Meta Gem 1.0: dispara meteoros Comet automaticamente nos bosses sob Shock contínuo."},
             {"group": "Core Spirit Aura (3L)", "active_gem": "Archmage", "supports": ["Lightning Mastery", "Clarity I"], "notes_pt": "Converte sua piscina gigante de Mana em Flat Lightning Damage absurdo."},
         ],
@@ -1954,7 +1952,7 @@ CURATED_BUILD_SPECS: List[Dict[str, Any]] = [
         ],
         "skill_gems": [
             {"group": "Main Clear (6L)", "active_gem": "Ice Nova", "supports": ["Magnified Area II", "Spell Echo", "Elemental Penetration", "Unleash", "Rapid Casting II"], "notes_pt": "Explode em área massiva sobre seus Frostbolts congelando a tela inteira."},
-            {"group": "Boss Nuke (5L)", "active_gem": "Comet", "supports": ["Concentrated Area", "Elemental Penetration", "Biting Frost II", "Supercritical"], "notes_pt": "Descarregue múltiplos Comets durante o Time Freeze + Time Snap."},
+            {"group": "Boss Nuke (6L — Lineage Min-Max)", "active_gem": "Comet", "supports": ["Concentrated Area", "Elemental Penetration", "Biting Frost II", "Supercritical", "Zarokh's Refrain"], "notes_pt": "Zarokh's Refrain (Lineage) dispara Echo TRIPLO (3 Comets num cast!) durante Time Freeze + Time Snap! (Budget: Spell Echo ou Considered Casting)."},
             {"group": "Time Control (4L)", "active_gem": "Time Freeze", "supports": ["Prolonged Duration II", "Cooldown Recovery II", "Magnified Area II"], "notes_pt": "Aumenta a duração do congelamento temporal e reduz o cooldown."},
             {"group": "Cold Exposure (3L)", "active_gem": "Frost Bomb", "supports": ["Cold Exposure", "Prolonged Duration II"], "notes_pt": "Aplica Cold Exposure direto no boss antes do combo de Comet."},
         ],
@@ -2038,7 +2036,7 @@ CURATED_BUILD_SPECS: List[Dict[str, Any]] = [
         ],
         "skill_gems": [
             {"group": "Map Clear (6L)", "active_gem": "Lightning Arrow", "supports": ["Rapid Attacks II", "Elemental Armament II", "Lightning Attunement", "Fork", "Innervate"], "notes_pt": "Limpa telas inteiras disparando raios em cadeia em alta velocidade."},
-            {"group": "Boss Melt (6L)", "active_gem": "Lightning Rod", "supports": ["Multishot II", "Concentrated Area", "Elemental Penetration", "Elemental Armament II", "Heft"], "notes_pt": "Plante 10–15 Rods sob o boss e dispare Orb of Storms / Lightning Arrow para derretê-lo."},
+            {"group": "Boss Melt (6L — Lineage Min-Max)", "active_gem": "Lightning Rod", "supports": ["Multishot II", "Concentrated Area", "Rakiata's Flow", "Elemental Armament II", "Heft"], "notes_pt": "Plante 10–15 Rods sob o boss; Rakiata's Flow (Lineage) inverte a Lightning Resistance dos chefes para delete instantâneo! (Budget: Elemental Penetration)."},
             {"group": "Spirit Clear (3L)", "active_gem": "Herald of Thunder", "supports": ["Lightning Attunement", "Magnified Area II"], "notes_pt": "Explosões elétricas automáticas; combine com Herald of Ice (Cold Attunement + Magnified Area II)."},
             {"group": "Spirit Defense (3L)", "active_gem": "Wind Dancer", "supports": ["Blindside", "Pin"], "notes_pt": "Evasion gigante + knockback defensivo se algum mob chegar perto."},
         ],
@@ -2123,7 +2121,7 @@ CURATED_BUILD_SPECS: List[Dict[str, Any]] = [
         ],
         "skill_gems": [
             {"group": "Boss One-Shot (6L)", "active_gem": "Hammer of the Gods", "supports": ["Fist of War II", "Heft", "Brutality II", "Concentrated Area", "Exploit Weakness"], "notes_pt": "Dispare no boss em Heavy Stun após Seismic Cry + Armour Break para deletar a barra de vida."},
-            {"group": "Map Clear (6L)", "active_gem": "Stampede", "supports": ["Aftershock II", "Armour Break II", "Armour Explosion", "Magnified Area II", "Rapid Attacks II"], "notes_pt": "Corre atropelando packs inteiros com explosões de Armour Break + Aftershocks."},
+            {"group": "Map Clear & Rage Gen (6L — Lineage Min-Max)", "active_gem": "Stampede", "supports": ["Aftershock II", "Armour Break II", "Uruk's Smelting", "Rage III", "Rapid Attacks II"], "notes_pt": "Rage III gera Rage constante para alimentar Enraged Warcry II, enquanto Uruk's Smelting (Lineage) aumenta permanentemente o dano Físico sofrido ao quebrar Armadura! (Budget: Armour Explosion)."},
             {"group": "Warcry Empower (4L)", "active_gem": "Seismic Cry", "supports": ["Enraged Warcry II", "Second Wind II", "Cooldown Recovery II"], "notes_pt": "Empodera o Hammer of the Gods com dano extra massivo e Aftershock garantido."},
             {"group": "Fire Warcry (3L)", "active_gem": "Infernal Cry", "supports": ["Enraged Warcry II", "Magnified Area II"], "notes_pt": "Adiciona dano Extra Fire ao próximo Slam empoderado em bosses."},
         ],
@@ -2291,10 +2289,11 @@ CURATED_BUILD_SPECS: List[Dict[str, Any]] = [
             {"trial": 4, "points": 8, "node_name": "Lead me through Grace...", "reason_pt": "Converte Evasion/ES do Peito em Spirit massivo para rodar Heralds + Convalescence + Ghost Dance + Charged Staff."},
         ],
         "skill_gems": [
-            {"group": "Main Attack (6L)", "active_gem": "Ice Strike", "supports": ["Rapid Attacks II", "Elemental Armament II", "Ice Bite II", "Supercritical", "Close Combat II"], "notes_pt": "Dash curto embutido que congela packs e carrega Combo rapidamente."},
+            {"group": "Main Attack (6L — Lineage Min-Max)", "active_gem": "Ice Strike", "supports": ["Rapid Attacks II", "Elemental Armament II", "Ice Bite II", "Supercritical", "Silas' Hunger"], "notes_pt": "Dash curto embutido que congela packs; Silas' Hunger (Lineage) adiciona Vampiric Boost gigante sem conflitar com Sunder my Enemies! (Budget: Close Combat II)."},
             {"group": "Boss Delete (5L)", "active_gem": "Tempest Bell", "supports": ["Concentrated Area", "Overabundance II", "Ruthless", "Close Combat II"], "notes_pt": "Plante o sino no boss e bata com Ice Strike para ondas de choque que derretem qualquer Pinnacle."},
-            {"group": "Power Charge Buff (3L)", "active_gem": "Charged Staff", "supports": ["Prolonged Duration II", "Lightning Attunement"], "notes_pt": "Consome Power Charges para adicionar ondas de Raio em cada golpe de Ice Strike."},
-            {"group": "Spirit Heralds & Defense (3L)", "active_gem": "Herald of Ice", "supports": ["Magnified Area II", "Cold Attunement", "Cold Exposure"], "notes_pt": "Explode packs congelados; combine com Herald of Thunder, Ghost Dance e Convalescence (Clarity I) via Lead me through Grace."},
+            {"group": "Power Charge Buff (3L)", "active_gem": "Charged Staff", "supports": ["Prolonged Duration II", "Lightning Attunement"], "notes_pt": "Consome Power Charges gerados pelo Combat Frenzy + Keystone Resonance para adicionar ondas de Raio em cada golpe de Ice Strike."},
+            {"group": "Power Charge Engine (2L — 30 Spirit + Resonance)", "active_gem": "Combat Frenzy", "supports": ["Charge Profusion II"], "notes_pt": "Combat Frenzy (30 Spirit) + Keystone Resonance converte os Frenzy Charges de Freeze do Ice Strike em Power Charges automáticos para 100% de uptime no Charged Staff!"},
+            {"group": "Spirit Heralds & Defense (3L — 30 Spirit)", "active_gem": "Herald of Ice", "supports": ["Magnified Area II", "Cold Attunement", "Cold Exposure"], "notes_pt": "Herald of Ice (30 Spirit) + Combat Frenzy (30 Spirit) = 60 Spirit base; combine com Herald of Thunder, Ghost Dance e Convalescence via Lead me through Grace."},
         ],
         "synergy_deep_dive": {
             "headline_pt": "Como Funciona a Sinergia: Crítico Ignora Res + Double Herald Shatter + Tempest Bell",
@@ -2375,7 +2374,7 @@ CURATED_BUILD_SPECS: List[Dict[str, Any]] = [
             {"trial": 4, "points": 8, "node_name": "In for the Kill", "reason_pt": "Acelera finalização e velocidade de movimento contra alvos com ponto fraco aberto."},
         ],
         "skill_gems": [
-            {"group": "Screen Clear (6L)", "active_gem": "Lightning Spear", "supports": ["Volt", "Elemental Armament II", "Rapid Attacks II", "Innervate", "Longshot II"], "notes_pt": "Consumir 1 Frenzy Charge faz a lança dividir em uma tempestade que limpa a tela inteira."},
+            {"group": "Screen Clear (6L — Lineage Min-Max)", "active_gem": "Lightning Spear", "supports": ["Volt", "Elemental Armament II", "Rapid Attacks II", "Innervate", "Eonyr's Thunder"], "notes_pt": "Eonyr's Thunder (Lineage) aplica Electrocute (alimentando Combat Frenzy!) e explode alvos eletrocutados por % da Vida Máxima! (Budget: Longshot II ou Electrocute)."},
             {"group": "Boss Single Target (5L)", "active_gem": "Storm Lance", "supports": ["Multishot II", "Concentrated Area", "Elemental Penetration", "Supercritical"], "notes_pt": "Planta lanças elétricas que pulsam raios contínuos sob o boss."},
             {"group": "Frenzy Engine (3L — Spirit)", "active_gem": "Combat Frenzy", "supports": ["Charge Profusion II", "Precision I"], "notes_pt": "Mantém Frenzy Charges infinitos ao aplicar Electrocute/Freeze nos packs."},
             {"group": "Spirit Clear (3L)", "active_gem": "Herald of Thunder", "supports": ["Magnified Area II", "Lightning Attunement"], "notes_pt": "Limpa sobras de packs automaticamente; combine com Wind Dancer para Evasion extra."},
@@ -2461,7 +2460,7 @@ CURATED_BUILD_SPECS: List[Dict[str, Any]] = [
             {"trial": 4, "points": 8, "node_name": "Manifold Master", "reason_pt": "Completa a maestria de armas (Weapon Swap) para alternar entre Clear Cyclone e Boss Bleed instantaneamente."},
         ],
         "skill_gems": [
-            {"group": "Clear Spin-to-Win (6L — Set 1)", "active_gem": "Cyclone", "supports": ["Bleed II", "Brutality II", "Rapid Attacks II", "Magnified Area II", "Deep Cuts II"], "notes_pt": "Gire pelos packs sem parar aplicando Sangramento em área + Leech contínuo."},
+            {"group": "Clear Spin-to-Win (6L — Set 1 Lineage Min-Max)", "active_gem": "Cyclone", "supports": ["Bleed II", "Brutality II", "Rigwald's Ferocity", "Magnified Area II", "Deep Cuts II"], "notes_pt": "Gire pelos packs sem parar; Rigwald's Ferocity (Lineage) sinergiza direto com o Weapon Swap do Master at Arms! (Budget: Rapid Attacks II)."},
             {"group": "Boss Bleed Finisher (6L — Set 2)", "active_gem": "Blood Hunt", "supports": ["Heft", "Brutality II", "Deep Cuts II", "Concentrated Area", "Exploit Weakness"], "notes_pt": "Troca automática para Set 2 (Weapon Swap) para aplicar e detonar Aggravated Bleed massivo no boss."},
             {"group": "Spirit Clear (3L)", "active_gem": "Herald of Blood", "supports": ["Magnified Area II", "Brutality II"], "notes_pt": "Herald of Blood explode inimigos sangrando em cadeia por toda a tela; combine com Wind Dancer e Scavenged Plating."},
         ],
@@ -2547,7 +2546,7 @@ CURATED_BUILD_SPECS: List[Dict[str, Any]] = [
         ],
         "skill_gems": [
             {"group": "Map Clear (6L)", "active_gem": "Galvanic Rounds", "supports": ["Rapid Attacks II", "Elemental Armament II", "Lightning Attunement", "Fork", "Innervate"], "notes_pt": "Dispara leques elétricos em shotgun limpando packs inteiros instantaneamente."},
-            {"group": "Boss Melt (6L)", "active_gem": "Shockburst Shards", "supports": ["Fresh Clip", "Lightning Attunement", "Elemental Penetration", "Elemental Armament II", "Rapid Attacks II"], "notes_pt": "Metralha bosses que estejam sob Shock com explosões elétricas em altíssima cadência."},
+            {"group": "Boss Melt (6L — Lineage Min-Max)", "active_gem": "Shockburst Shards", "supports": ["Fresh Clip", "Lightning Attunement", "Elemental Penetration", "Elemental Armament II", "Ratha's Assault"], "notes_pt": "Ratha's Assault (Lineage) carrega múltiplos bolts extras com Attack Speed altíssimo e recarrega instantaneamente ao dar Dodge Roll! (Budget: Rapid Attacks II)."},
             {"group": "Shock Enabler (3L)", "active_gem": "Stormcaller Arrow", "supports": ["Lightning Attunement", "Prolonged Duration II"], "notes_pt": "Aplica Shock instantâneo no boss antes de descarregar o pente de Shockburst Shards."},
             {"group": "Spirit Clear (3L)", "active_gem": "Herald of Thunder", "supports": ["Magnified Area II", "Lightning Attunement"], "notes_pt": "Combine com Herald of Ice e Wind Dancer conforme o Spirit disponível."},
         ],
@@ -2616,6 +2615,14 @@ def _get_gem_metadata_module() -> Optional[Any]:
     try:
         from poe2_build_architect import gem_metadata
         return gem_metadata
+    except Exception:
+        return None
+
+
+def _get_minmax_crafting_module() -> Optional[Any]:
+    try:
+        from poe2_build_architect import minmax_crafting
+        return minmax_crafting
     except Exception:
         return None
 
@@ -3051,6 +3058,9 @@ class BuildCatalog:
             gm_mod = _get_gem_metadata_module()
             if gm_mod is not None:
                 gm_mod.enrich_build_gem_metadata(out)
+            mm_mod = _get_minmax_crafting_module()
+            if mm_mod is not None:
+                out["minmax_blueprint"] = mm_mod.get_minmax_blueprint_for_build(out)
             return out
 
         spec = self._specs_by_id.get(canonical_id)
@@ -3081,6 +3091,9 @@ class BuildCatalog:
         gm_mod = _get_gem_metadata_module()
         if gm_mod is not None:
             gm_mod.enrich_build_gem_metadata(detail)
+        mm_mod = _get_minmax_crafting_module()
+        if mm_mod is not None:
+            detail["minmax_blueprint"] = mm_mod.get_minmax_blueprint_for_build(detail)
         return detail
 
     def import_pob_xml_as_build(

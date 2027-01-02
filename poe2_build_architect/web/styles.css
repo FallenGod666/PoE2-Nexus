@@ -3082,10 +3082,464 @@ a {
   color: #E9D5FF;
 }
 
+/* ==========================================================================
+   MIN-MAX APEX BLUEPRINT, POE 2 1.0 CRAFTING & LINEAGE ACQUISITION
+   ========================================================================== */
+.minmax-apex-showcase {
+  padding: 18px;
+  border-radius: var(--radius-md);
+  background:
+    radial-gradient(620px 220px at 8% 0%, rgba(245, 158, 11, 0.13), transparent 65%),
+    radial-gradient(520px 220px at 94% 0%, rgba(168, 85, 247, 0.09), transparent 65%),
+    linear-gradient(180deg, rgba(15, 22, 38, 0.96), rgba(10, 15, 29, 0.98));
+  border: 1px solid var(--gold-border);
+  box-shadow: var(--shadow-card), var(--shadow-gold);
+  gap: 14px;
+}
+
+.minmax-apex-hdr {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.minmax-apex-title-col {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.minmax-kicker {
+  font-size: 11px;
+  font-weight: 850;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.minmax-apex-headline {
+  margin: 0;
+  font-size: clamp(16.5px, 1.7vw, 20px);
+  font-weight: 900;
+  line-height: 1.25;
+  color: var(--gold-bright);
+}
+
+.minmax-synergy-box {
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-inset);
+  border: 1px solid rgba(245, 158, 11, 0.24);
+  border-left: 3px solid var(--gold);
+}
+
+.minmax-synergy-box p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.56;
+}
+
+.minmax-subblock {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.minmax-subblock-hdr {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.minmax-subblock-hdr h4 {
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 850;
+  color: var(--text-primary);
+  letter-spacing: 0.01em;
+}
+
+.minmax-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(195px, 100%), 1fr));
+  gap: 9px;
+}
+
+.minmax-stat-chip {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  background: #080E1C;
+  border: 1px solid rgba(245, 158, 11, 0.26);
+}
+
+.minmax-stat-lbl {
+  font-size: 10.5px;
+  font-weight: 750;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+}
+
+.minmax-stat-val {
+  font-size: 13px;
+  font-weight: 850;
+  color: var(--gold-bright);
+  line-height: 1.3;
+}
+
+.minmax-anoint-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 11px 14px;
+  border-radius: var(--radius-sm);
+  background: linear-gradient(135deg, rgba(168, 85, 247, 0.14), rgba(245, 158, 11, 0.10));
+  border: 1px solid rgba(192, 132, 252, 0.42);
+  font-size: 12.8px;
+  line-height: 1.48;
+  color: var(--text-secondary);
+}
+
+.minmax-anoint-ico {
+  font-size: 18px;
+  line-height: 1.2;
+  flex-shrink: 0;
+}
+
+.minmax-anoint-body strong {
+  color: #E9D5FF;
+  font-weight: 800;
+}
+
+.minmax-chase-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(285px, 100%), 1fr));
+  gap: 11px;
+}
+
+.minmax-chase-card {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 13px 14px;
+  border-radius: var(--radius-sm);
+  background: linear-gradient(160deg, rgba(234, 88, 12, 0.12), rgba(10, 15, 29, 0.94) 58%);
+  border: 1px solid rgba(234, 88, 12, 0.44);
+}
+
+.chase-unique-badge {
+  padding: 2px 7px;
+  border-radius: var(--radius-pill);
+  background: rgba(234, 88, 12, 0.20);
+  border: 1px solid rgba(251, 146, 60, 0.48);
+  color: #FDBA74;
+  font-size: 10px;
+  font-weight: 850;
+  letter-spacing: 0.04em;
+}
+
+.minmax-chase-name {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 850;
+  color: #FB923C;
+  line-height: 1.25;
+}
+
+.minmax-chase-why {
+  margin: 0;
+  font-size: 12.4px;
+  color: var(--text-secondary);
+  line-height: 1.48;
+}
+
+/* STEP-BY-STEP CRAFTING GUIDES (PoE 2 1.0) */
+.crafting-guides-showcase {
+  padding: 16px 18px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(180deg, rgba(56, 189, 248, 0.06), rgba(15, 22, 38, 0.95));
+  border: 1px solid rgba(56, 189, 248, 0.30);
+  box-shadow: var(--shadow-card);
+  gap: 13px;
+}
+
+.crafting-phase-hdr {
+  flex-wrap: wrap;
+}
+
+.crafting-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr));
+  gap: 13px;
+  align-items: stretch;
+}
+
+.crafting-card {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  padding: 15px 16px;
+  border-radius: var(--radius-md);
+  background: var(--bg-inset);
+  border: 1px solid var(--border-subtle);
+}
+
+.crafting-card-hdr {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding-bottom: 9px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+}
+
+.crafting-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.craft-slot-badge {
+  padding: 3px 9px;
+  border-radius: 5px;
+  background: rgba(56, 189, 248, 0.16);
+  border: 1px solid rgba(56, 189, 248, 0.38);
+  color: #7DD3FC;
+  font-size: 11.5px;
+  font-weight: 850;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.craft-ilvl-chip {
+  padding: 3px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.craft-item-goal {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 850;
+  color: var(--gold-bright);
+  line-height: 1.32;
+}
+
+.craft-steps-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.craft-steps-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  font-size: 12.6px;
+  color: var(--text-secondary);
+  line-height: 1.48;
+}
+
+.craft-step-num {
+  flex: 0 0 auto;
+  width: 22px;
+  height: 22px;
+  margin-top: 1px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(245, 158, 11, 0.18);
+  border: 1px solid var(--gold-border);
+  color: var(--gold-bright);
+  font-size: 11px;
+  font-weight: 850;
+}
+
+.craft-step-text {
+  min-width: 0;
+}
+
+.craft-finish-bar {
+  margin-top: auto;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: linear-gradient(135deg, rgba(20, 184, 166, 0.14), rgba(245, 158, 11, 0.12));
+  border: 1px solid rgba(45, 212, 191, 0.36);
+  font-size: 12.3px;
+  line-height: 1.48;
+  color: var(--text-primary);
+}
+
+.craft-finish-lbl {
+  font-weight: 850;
+  color: var(--druid-bright);
+}
+
+.craft-finish-val {
+  color: var(--text-secondary);
+}
+
+/* TAB 3: LINEAGE SUPPORTS ACQUISITION & ALTERNATIVES */
+.lineage-acq-section {
+  border-color: rgba(192, 132, 252, 0.40);
+  background:
+    radial-gradient(540px 200px at 6% 0%, rgba(168, 85, 247, 0.12), transparent 65%),
+    linear-gradient(180deg, rgba(15, 22, 38, 0.98), rgba(10, 15, 29, 0.98));
+}
+
+.lineage-acq-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.lineage-acq-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
+  gap: 12px;
+  align-items: stretch;
+}
+
+.lineage-acq-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 15px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-inset);
+  border: 1px solid rgba(192, 132, 252, 0.30);
+}
+
+.lineage-acq-card.is-equipped {
+  border-color: rgba(16, 185, 129, 0.42);
+}
+
+.lineage-acq-card.is-upgrade {
+  border-color: rgba(245, 158, 11, 0.36);
+}
+
+.lineage-acq-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+}
+
+.lineage-acq-badges {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.lineage-rarity-badge,
+.lineage-usage-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  font-size: 10.8px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.lineage-rarity-pinnacle {
+  background: rgba(245, 158, 11, 0.20);
+  border: 1px solid var(--gold-border);
+  color: var(--gold-bright);
+}
+
+.lineage-rarity-rare {
+  background: var(--violet-dim);
+  border: 1px solid var(--violet-border);
+  color: #E9D5FF;
+}
+
+.lineage-rarity-accessible {
+  background: var(--emerald-dim);
+  border: 1px solid var(--emerald-border);
+  color: #6EE7B7;
+}
+
+.lineage-usage-equipped {
+  background: rgba(20, 184, 166, 0.18);
+  border: 1px solid var(--druid-border);
+  color: var(--druid-bright);
+}
+
+.lineage-usage-upgrade {
+  background: rgba(245, 158, 11, 0.14);
+  border: 1px solid rgba(245, 158, 11, 0.38);
+  color: #FDE68A;
+}
+
+.lineage-acq-details {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.lineage-info-row {
+  font-size: 12.4px;
+  line-height: 1.48;
+  color: var(--text-secondary);
+}
+
+.lineage-info-lbl {
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-right: 4px;
+}
+
+.lineage-info-power {
+  padding: 7px 10px;
+  border-radius: 6px;
+  background: rgba(168, 85, 247, 0.08);
+  border-left: 2px solid rgba(192, 132, 252, 0.65);
+}
+
+.lineage-info-power .lineage-info-lbl {
+  color: #E9D5FF;
+}
+
+.lineage-acq-budget {
+  margin-top: auto;
+  padding: 9px 11px;
+  border-radius: var(--radius-sm);
+  background: rgba(16, 185, 129, 0.08);
+  border: 1px dashed rgba(52, 211, 153, 0.38);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
 @media (max-width: 980px) {
   .twink-guidance-grid,
   .regex-info-grid,
-  .gems-stage-tips-grid {
+  .gems-stage-tips-grid,
+  .crafting-cards-grid,
+  .lineage-acq-grid {
     grid-template-columns: 1fr;
   }
 }

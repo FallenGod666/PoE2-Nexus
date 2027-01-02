@@ -10,23 +10,242 @@ from __future__ import annotations
 
 from typing import Any, Dict, List, Optional
 
-# Budget / League-Start alternatives for every Lineage Support (100% PoB2 Lua verified)
+# Budget / League-Start alternatives for all 25 Lineage Supports used across the 34 builds (100% PoB2 Lua verified)
 LINEAGE_ALTERNATIVES: Dict[str, Dict[str, Any]] = {
-    "Atalui's Bloodletting": {
-        "candidates": ["Lifetap", "Brutality II", "Physical Mastery", "Efficiency I"],
-        "reason_pt": "Enquanto não compra Atalui's Bloodletting (Lineage Lvl 65+), use Lifetap (Tier 2) para pagar em Vida preservando 100% da Mana MoM/EB, ou Brutality II (Tier 2) para mais dano físico.",
-    },
-    "Ailith's Chimes": {
-        "candidates": ["Impact Shockwave", "Rapid Attacks II", "Stun II", "Elemental Armament II"],
-        "reason_pt": "Antes de comprar Ailith's Chimes (Lineage Lvl 65+), use este suporte no Wing Blast para mais velocidade/Stun e mantenha Devour + Charge Profusion II gerando seus Power Charges!",
-    },
-    "Guatelitzi's Ablation": {
-        "candidates": ["Danse Macabre", "Meat Shield II", "Minion Mastery", "Efficiency I"],
-        "reason_pt": "Antes de comprar Guatelitzi's Ablation (Lineage Lvl 65+), use Danse Macabre (Tier 2 — amplifica o buff da Offering!) ou Meat Shield II (Tier 3 — mantém o totem vivo em mapas juiced).",
-    },
+  "Ailith's Chimes": {
+    "candidates": [
+      "Rapid Attacks II",
+      "Stun II",
+      "Impact Shockwave"
+    ],
+    "reason_pt": "Antes de comprar Ailith's Chimes (Lineage Lvl 65+), use este suporte no Wing Blast para mais velocidade/Stun e mantenha Devour + Charge Profusion II gerando seus Power Charges!"
+  },
+  "Arakaali's Lust": {
+    "candidates": [
+      "Bursting Plague",
+      "Swift Affliction II",
+      "Chaos Attunement",
+      "Deadly Poison II",
+      "Escalating Poison"
+    ],
+    "reason_pt": "Antes de adquirir Arakaali's Lust (Lineage Lvl 65+), use Bursting Plague, Swift Affliction II no mesmo socket mantendo 100% da sinergia da build."
+  },
+  "Arjun's Medal": {
+    "candidates": [
+      "Innervate",
+      "Elemental Penetration",
+      "Fresh Clip",
+      "Rapid Attacks II",
+      "Fork"
+    ],
+    "reason_pt": "Antes de adquirir Arjun's Medal (Lineage Lvl 65+), use Innervate, Elemental Penetration no mesmo socket mantendo 100% da sinergia da build."
+  },
+  "Atalui's Bloodletting": {
+    "candidates": [
+      "Lifetap",
+      "Brutality II",
+      "Prolonged Duration II",
+      "Elemental Penetration"
+    ],
+    "reason_pt": "Enquanto não compra Atalui's Bloodletting (Lineage Lvl 65+), use Lifetap (Tier 2) para pagar em Vida preservando 100% da Mana MoM/EB, ou um suporte de DPS/duração equivalente."
+  },
+  "Breachlord's Rift": {
+    "candidates": [
+      "Elemental Armament II",
+      "Close Combat II"
+    ],
+    "reason_pt": "Antes de adquirir Breachlord's Rift (Lineage Lvl 65+), use Elemental Armament II, Close Combat II no mesmo socket mantendo 100% da sinergia da build."
+  },
+  "Darktongue's Reproach": {
+    "candidates": [
+      "Concentrated Area",
+      "Fire Penetration II"
+    ],
+    "reason_pt": "Antes de adquirir Darktongue's Reproach (Lineage Lvl 65+), use Concentrated Area, Fire Penetration II no mesmo socket mantendo 100% da sinergia da build."
+  },
+  "Dialla's Desire": {
+    "candidates": [
+      "Zenith II",
+      "Chaos Mastery"
+    ],
+    "reason_pt": "Antes de adquirir Dialla's Desire (Lineage Lvl 65+), use Zenith II, Chaos Mastery no mesmo socket mantendo 100% da sinergia da build."
+  },
+  "Eonyr's Thunder": {
+    "candidates": [
+      "Longshot II",
+      "Electrocute"
+    ],
+    "reason_pt": "Antes de adquirir Eonyr's Thunder (Lineage Lvl 65+), use Longshot II, Electrocute no mesmo socket mantendo 100% da sinergia da build."
+  },
+  "Esh's Radiance": {
+    "candidates": [
+      "Elemental Armament II",
+      "Close Combat II",
+      "Chaos Attunement",
+      "Lightning Attunement",
+      "Innervate"
+    ],
+    "reason_pt": "Antes de adquirir Esh's Radiance (Lineage Lvl 65+), use Elemental Armament II, Close Combat II no mesmo socket mantendo 100% da sinergia da build."
+  },
+  "Guatelitzi's Ablation": {
+    "candidates": [
+      "Danse Macabre",
+      "Efficiency II",
+      "Meat Shield II",
+      "Minion Mastery"
+    ],
+    "reason_pt": "Antes de comprar Guatelitzi's Ablation (Lineage Lvl 65+), use Danse Macabre (Tier 2 — amplifica o buff da Offering!) ou Efficiency II no mesmo socket."
+  },
+  "Kaom's Madness": {
+    "candidates": [
+      "Magnified Area II",
+      "Fire Penetration II",
+      "Aftershock II",
+      "Fist of War II"
+    ],
+    "reason_pt": "Antes de adquirir Kaom's Madness (Lineage Lvl 65+), use Magnified Area II, Fire Penetration II no mesmo socket mantendo 100% da sinergia da build."
+  },
+  "Medved's Felling": {
+    "candidates": [
+      "Rage III",
+      "Rage II"
+    ],
+    "reason_pt": "Antes de adquirir Medved's Felling (Lineage Lvl 65+), use Rage III, Rage II no mesmo socket mantendo 100% da sinergia da build."
+  },
+  "Olroth's Conviction": {
+    "candidates": [
+      "Battershout",
+      "Exposing Cry"
+    ],
+    "reason_pt": "Antes de adquirir Olroth's Conviction (Lineage Lvl 65+), use Battershout, Exposing Cry no mesmo socket mantendo 100% da sinergia da build."
+  },
+  "Paquate's Pact": {
+    "candidates": [
+      "Corrupting Cry II",
+      "Cooldown Recovery II",
+      "Enraged Warcry II",
+      "Magnified Area II"
+    ],
+    "reason_pt": "Antes de adquirir Paquate's Pact (Lineage Lvl 65+), use Corrupting Cry II, Cooldown Recovery II no mesmo socket mantendo 100% da sinergia da build."
+  },
+  "Rakiata's Flow": {
+    "candidates": [
+      "Elemental Penetration",
+      "Biting Frost II",
+      "Lightning Attunement",
+      "Supercritical",
+      "Fire Penetration II",
+      "Cold Exposure"
+    ],
+    "reason_pt": "Antes de adquirir Rakiata's Flow (Lineage Lvl 65+), use Elemental Penetration, Biting Frost II no mesmo socket mantendo 100% da sinergia da build."
+  },
+  "Ratha's Assault": {
+    "candidates": [
+      "Rapid Attacks II",
+      "Supercritical",
+      "Fresh Clip",
+      "Elemental Armament II"
+    ],
+    "reason_pt": "Antes de adquirir Ratha's Assault (Lineage Lvl 65+), use Rapid Attacks II, Supercritical no mesmo socket mantendo 100% da sinergia da build."
+  },
+  "Rigwald's Ferocity": {
+    "candidates": [
+      "Rapid Attacks II",
+      "Close Combat II",
+      "Heft"
+    ],
+    "reason_pt": "Antes de adquirir Rigwald's Ferocity (Lineage Lvl 65+), use Rapid Attacks II, Close Combat II no mesmo socket mantendo 100% da sinergia da build."
+  },
+  "Silas' Hunger": {
+    "candidates": [
+      "Concentrated Area",
+      "Pinpoint Critical",
+      "Close Combat II",
+      "Elemental Focus"
+    ],
+    "reason_pt": "Antes de adquirir Silas' Hunger (Lineage Lvl 65+), use Concentrated Area, Pinpoint Critical no mesmo socket mantendo 100% da sinergia da build."
+  },
+  "Styrn's Ferocity": {
+    "candidates": [
+      "Heft",
+      "Armour Break II"
+    ],
+    "reason_pt": "Antes de adquirir Styrn's Ferocity (Lineage Lvl 65+), use Heft, Armour Break II no mesmo socket mantendo 100% da sinergia da build."
+  },
+  "Uruk's Smelting": {
+    "candidates": [
+      "Armour Explosion",
+      "Armour Demolisher II",
+      "Armour Break II",
+      "Exploit Weakness"
+    ],
+    "reason_pt": "Antes de adquirir Uruk's Smelting (Lineage Lvl 65+), use Armour Explosion, Armour Demolisher II no mesmo socket mantendo 100% da sinergia da build."
+  },
+  "Varashta's Blessing": {
+    "candidates": [
+      "Fire Penetration II",
+      "Supercritical",
+      "Considered Casting",
+      "Elemental Focus"
+    ],
+    "reason_pt": "Antes de adquirir Varashta's Blessing (Lineage Lvl 65+), use Fire Penetration II, Supercritical no mesmo socket mantendo 100% da sinergia da build."
+  },
+  "Vilenta's Propulsion": {
+    "candidates": [
+      "Projectile Acceleration",
+      "Prolonged Duration II",
+      "Rapid Casting II",
+      "Pierce II"
+    ],
+    "reason_pt": "Antes de adquirir Vilenta's Propulsion (Lineage Lvl 65+), use Projectile Acceleration, Prolonged Duration II no mesmo socket mantendo 100% da sinergia da build."
+  },
+  "Viridi's Lead": {
+    "candidates": [
+      "Loyalty",
+      "Efficiency II"
+    ],
+    "reason_pt": "Antes de adquirir Viridi's Lead (Lineage Lvl 65+), use Loyalty, Efficiency II no mesmo socket mantendo 100% da sinergia da build."
+  },
+  "Vorana's Siege": {
+    "candidates": [
+      "Magnified Area II",
+      "Concentrated Area"
+    ],
+    "reason_pt": "Antes de adquirir Vorana's Siege (Lineage Lvl 65+), use Magnified Area II, Concentrated Area no mesmo socket mantendo 100% da sinergia da build."
+  },
+  "Zarokh's Refrain": {
+    "candidates": [
+      "Spell Echo",
+      "Considered Casting",
+      "Concentrated Area",
+      "Unleash",
+      "Spell Cascade"
+    ],
+    "reason_pt": "Antes de adquirir Zarokh's Refrain (Lineage Lvl 65+), use Spell Echo, Considered Casting no mesmo socket mantendo 100% da sinergia da build."
+  }
 }
 
 EMBEDDED_GEM_METADATA: Dict[str, Dict[str, Any]] = {
+  "Abundant Remnants I": {
+    "kind": "support",
+    "tier": 2,
+    "uncut_label": "Uncut Support Gem — Tier 2 (Ato 2 • iLvl 16+)",
+    "attr": "Int",
+    "family": "Abundant Remnants",
+    "tags": "Remnant",
+    "spirit_cost": 0,
+    "desc": "Supports Skills which create Remnants, causing those Skills to create additional Remnants. "
+  },
+  "Abundant Remnants II": {
+    "kind": "support",
+    "tier": 4,
+    "uncut_label": "Uncut Support Gem — Tier 4 (Ato 4 • iLvl 45+)",
+    "attr": "Int",
+    "family": "Abundant Remnants",
+    "tags": "Remnant",
+    "spirit_cost": 0,
+    "desc": "Supports Skills which create Remnants, causing those Skills to create additional Remnants. "
+  },
   "Accelerated Growth": {
     "kind": "support",
     "tier": 2,
@@ -57,6 +276,16 @@ EMBEDDED_GEM_METADATA: Dict[str, Dict[str, Any]] = {
     "spirit_cost": 0,
     "desc": "Supports Slams you use yourself, giving them a chance to create an Aftershock."
   },
+  "Ahn's Citadel": {
+    "kind": "lineage",
+    "tier": 0,
+    "uncut_label": "Lineage Support • Mapas Lvl 65+ (Máx. 1/personagem)",
+    "attr": "Int",
+    "family": "Fortress",
+    "tags": "Lineage",
+    "spirit_cost": 0,
+    "desc": "Supports Skills that create walls in a line, causing them to instead be created along a fissure."
+  },
   "Ailith's Chimes": {
     "kind": "lineage",
     "tier": 0,
@@ -67,6 +296,16 @@ EMBEDDED_GEM_METADATA: Dict[str, Dict[str, Any]] = {
     "spirit_cost": 0,
     "desc": "Supports Skills which can expend Combo. On expending Combo with Supported Skills, you gain a Power Charge"
   },
+  "Amanamu's Tithe": {
+    "kind": "lineage",
+    "tier": 0,
+    "uncut_label": "Lineage Support • Mapas Lvl 65+ (Máx. 1/personagem)",
+    "attr": "Str",
+    "family": "Amanamu's Tithe",
+    "tags": "Lineage",
+    "spirit_cost": 0,
+    "desc": "Supports any Skill that Hits, granting an Abyssal Monster Modifier when it Culls a target."
+  },
   "Ancestral Warrior Totem": {
     "kind": "active",
     "tier": 13,
@@ -76,6 +315,26 @@ EMBEDDED_GEM_METADATA: Dict[str, Dict[str, Any]] = {
     "tags": "Attack, Melee, AoE, Duration, Conditional, Meta",
     "spirit_cost": 0,
     "desc": "Consume 3 Endurance Charges to Raise a Totem that conjures spirit warriors. Each warrior uses a socketed Mace Skill once, then disappears. Cannot use Channelling Skills or Skills with Cooldowns."
+  },
+  "Arakaali's Lust": {
+    "kind": "lineage",
+    "tier": 0,
+    "uncut_label": "Lineage Support • Mapas Lvl 65+ (Máx. 1/personagem)",
+    "attr": "Dex",
+    "family": "Arakaali's Lust",
+    "tags": "Lineage",
+    "spirit_cost": 0,
+    "desc": "Supports any Skill that Hits, causing it to deal more damage the more Poisons are on the target."
+  },
+  "Arbiter's Ignition": {
+    "kind": "lineage",
+    "tier": 0,
+    "uncut_label": "Lineage Support • Mapas Lvl 65+ (Máx. 1/personagem)",
+    "attr": "Int",
+    "family": "Arbiter's Ignition",
+    "tags": "Lineage, Spell, Fire",
+    "spirit_cost": 0,
+    "desc": "Supports Fire Spells, causing you to gain Elemental Archon when Igniting with them."
   },
   "Archmage": {
     "kind": "spirit",
@@ -96,6 +355,16 @@ EMBEDDED_GEM_METADATA: Dict[str, Dict[str, Any]] = {
     "tags": "Shapeshift, Buff, Werewolf, AoE, Cold, Duration, Nova",
     "spirit_cost": 0,
     "desc": "Shapeshift into a Werewolf and let out an icy howl that damages enemies and Freezes Primed enemies. If an enemy is Frozen or a Frozen enemy is Hit, this Skill Empowers your attacks with added Cold damage, causes Empowered Slams to create Chilled Ground, and grants your Allies added Cold damage. This Skill's cooldown can be bypassed by expending an Endurance Charge."
+  },
+  "Arjun's Medal": {
+    "kind": "lineage",
+    "tier": 0,
+    "uncut_label": "Lineage Support • Mapas Lvl 65+ (Máx. 1/personagem)",
+    "attr": "Dex",
+    "family": "Ammo Conservation",
+    "tags": "Lineage, Ammunition, Projectile",
+    "spirit_cost": 0,
+    "desc": "Supports Crossbow Skills, causing them to load a bolt into all Crossbow Ammunition on kill."
   },
   "Armour Break": {
     "kind": "support",
@@ -167,6 +436,36 @@ EMBEDDED_GEM_METADATA: Dict[str, Dict[str, Any]] = {
     "spirit_cost": 0,
     "desc": "Supports any Skill, turning a portion of its Mana cost into a Life cost. Supported Skills also Gain a portion of their Life cost as extra Physical damage. Cannot Support Skills which reserve Spirit."
   },
+  "Atziri's Allure": {
+    "kind": "lineage",
+    "tier": 0,
+    "uncut_label": "Lineage Support • Mapas Lvl 65+ (Máx. 1/personagem)",
+    "attr": "Int",
+    "family": "Atziri's Allure",
+    "tags": "Lineage, Curse",
+    "spirit_cost": 0,
+    "desc": "Supports Curse Spells you cast yourself, causing those Curses to ignore the usual Curse Limit, but be reflected back to you when inflicted."
+  },
+  "Atziri's Communion": {
+    "kind": "lineage",
+    "tier": 0,
+    "uncut_label": "Lineage Support • Mapas Lvl 65+ (Máx. 1/personagem)",
+    "attr": "Int",
+    "family": "Atziri's Communion",
+    "tags": "Lineage, Persistent",
+    "spirit_cost": 0,
+    "desc": "Supports Persistent Skills, making them Reserve Life instead of Spirit. Cannot Support Skills which create Minions."
+  },
+  "Atziri's Impatience": {
+    "kind": "lineage",
+    "tier": 0,
+    "uncut_label": "Lineage Support • Mapas Lvl 65+ (Máx. 1/personagem)",
+    "attr": "Dex",
+    "family": "Cooldown Recovery",
+    "tags": "Lineage",
+    "spirit_cost": 0,
+    "desc": "Supports Skills you use yourself that have Cooldowns, dramatically increasing the rate at which those Cooldowns Recover, but causing you to lose Life, Mana, and Energy Shield when they are used. Cannot Support Meta Skills or Persistent Skills, or Skills used by Minions."
+  },
   "Battershout": {
     "kind": "support",
     "tier": 1,
@@ -208,13 +507,13 @@ EMBEDDED_GEM_METADATA: Dict[str, Dict[str, Any]] = {
     "desc": "Cleave with your dagger, Triggering Grasp of Darkness on enemies Hit. When Ambushing, dash to your target and Hit all enemies within a wide swathe."
   },
   "Blasphemy": {
-    "kind": "spirit",
+    "kind": "active",
     "tier": 8,
-    "uncut_label": "Uncut Spirit Gem — Lv 8 (Lvl 26+) • 60 Spirit",
+    "uncut_label": "Uncut Skill Gem — Lv 8 (Lvl 26+)",
     "attr": "Int",
     "family": "",
     "tags": "Persistent, AoE, Aura, Meta",
-    "spirit_cost": 60,
+    "spirit_cost": 0,
     "desc": "Turn socketed Curse skills into vile Auras, applying their effects to all nearby enemies."
   },
   "Blazing Critical": {
@@ -296,6 +595,16 @@ EMBEDDED_GEM_METADATA: Dict[str, Dict[str, Any]] = {
     "tags": "",
     "spirit_cost": 0,
     "desc": "Supports Meta Skills. Supported Skills generate Energy significantly faster."
+  },
+  "Breachlord's Rift": {
+    "kind": "lineage",
+    "tier": 0,
+    "uncut_label": "Lineage Support • Mapas Lvl 65+ (Máx. 1/personagem)",
+    "attr": "",
+    "family": "Armour Break",
+    "tags": "Lineage, Lightning, Cold",
+    "spirit_cost": 0,
+    "desc": "Supports any Skill that Hits, causing it to Break Armour of targets it Freezes or Electrocutes, and also increases Cold and Lightning damage taken when Fully Breaking Armour."
   },
   "Brutality I": {
     "kind": "support",
@@ -417,14 +726,24 @@ EMBEDDED_GEM_METADATA: Dict[str, Dict[str, Any]] = {
     "spirit_cost": 0,
     "desc": "Consume all Power Charges to charge your Quarterstaff with electricity, adding Lightning damage and a Lightning shockwave to your Quarterstaff Attacks. Reusing this skill while the Buff is active adds to the Buff's duration and damage."
   },
+  "Cirel's Cultivation": {
+    "kind": "lineage",
+    "tier": 0,
+    "uncut_label": "Lineage Support • Mapas Lvl 65+ (Máx. 1/personagem)",
+    "attr": "Str",
+    "family": "Totemic Control",
+    "tags": "Lineage, Totem",
+    "spirit_cost": 0,
+    "desc": "Supports Skills which create Totems, preventing you from having more than one of that Totem but granting significant benefits for Supported Totems based how many allied Totems are near them. Does not Support Skills used by Minions."
+  },
   "Clarity I": {
     "kind": "support",
     "tier": 1,
-    "uncut_label": "Uncut Support Gem — Tier 1 (Ato 1 • Lvl 1+)",
+    "uncut_label": "Uncut Support Gem — Tier 1 (Ato 1 • Lvl 1+) • +10 Spirit",
     "attr": "Int",
     "family": "Clarity",
     "tags": "Buff, Persistent",
-    "spirit_cost": 0,
+    "spirit_cost": 10,
     "desc": "Supports Persistent Buff Skills, causing you to gain increased Mana Regeneration while the Skill is active."
   },
   "Close Combat I": {
@@ -567,16 +886,6 @@ EMBEDDED_GEM_METADATA: Dict[str, Dict[str, Any]] = {
     "spirit_cost": 0,
     "desc": "Supports any Skill that Hits, causing Poison it applies to also Break target Armour. Cannot Support Skills that Consume Fully Broken Armour."
   },
-  "Corrupting Cry I": {
-    "kind": "support",
-    "tier": 3,
-    "uncut_label": "Uncut Support Gem — Tier 3 (Ato 3 • iLvl 33+)",
-    "attr": "Str",
-    "family": "Corrupting Cry",
-    "tags": "Warcry, Trigger, Duration",
-    "spirit_cost": 0,
-    "desc": "Supports Warcries, Triggering Corrupted Cry to inflict Corrupted Blood on targets in their area of effect."
-  },
   "Corrupting Cry II": {
     "kind": "support",
     "tier": 5,
@@ -647,14 +956,24 @@ EMBEDDED_GEM_METADATA: Dict[str, Dict[str, Any]] = {
     "spirit_cost": 0,
     "desc": "Raise a Totem that bombards enemies afflicted by Chaos damage over time Debuffs."
   },
+  "Darktongue's Reproach": {
+    "kind": "lineage",
+    "tier": 0,
+    "uncut_label": "Lineage Support • Mapas Lvl 65+ (Máx. 1/personagem)",
+    "attr": "Int",
+    "family": "Darktongue's Reproach",
+    "tags": "Lineage, Spell, Trigger, AoE, Physical",
+    "spirit_cost": 0,
+    "desc": "Supports Skills which Hit enemies. Supported Skills cannot cause Pin buildup, but trigger Bone Spire when hitting Pinned enemies, Consuming their Pin and dealing heavy Physical Spell Damage."
+  },
   "Deadly Herald": {
     "kind": "support",
     "tier": 3,
-    "uncut_label": "Uncut Support Gem — Tier 3 (Ato 3 • iLvl 33+)",
+    "uncut_label": "Uncut Support Gem — Tier 3 (Ato 3 • iLvl 33+) • +20 Spirit",
     "attr": "Dex",
     "family": "Deadly Herald",
     "tags": "Herald",
-    "spirit_cost": 0,
+    "spirit_cost": 20,
     "desc": "Supports Herald Skills, causing them to deal more damage."
   },
   "Deadly Poison I": {
@@ -727,6 +1046,46 @@ EMBEDDED_GEM_METADATA: Dict[str, Dict[str, Any]] = {
     "spirit_cost": 0,
     "desc": "Shapeshift into a Wyvern and devour a Corpse or Cullable enemy, and additional nearby Corpses. For each enemy or corpse devoured, you regenerate life and gain a Power Charge. If the target is far enough away, you will leap to them and damage nearby enemies where you land. Targeting nearby enemies or corpses will not perform a leap or a Slam."
   },
+  "Dialla's Desire": {
+    "kind": "lineage",
+    "tier": 0,
+    "uncut_label": "Lineage Support • Mapas Lvl 65+ (Máx. 1/personagem)",
+    "attr": "Int",
+    "family": "Dialla's Desire",
+    "tags": "Lineage",
+    "spirit_cost": 0,
+    "desc": "Supports any Skill which has levels, increasing the level and Quality, while reducing the cost and Reservation."
+  },
+  "Efficiency I": {
+    "kind": "support",
+    "tier": 1,
+    "uncut_label": "Uncut Support Gem — Tier 1 (Ato 1 • Lvl 1+)",
+    "attr": "Str",
+    "family": "Efficiency",
+    "tags": "",
+    "spirit_cost": 0,
+    "desc": "Supports any Skill with a cost, making it cost less to use. Cannot Support Skills which reserve Spirit."
+  },
+  "Efficiency II": {
+    "kind": "support",
+    "tier": 4,
+    "uncut_label": "Uncut Support Gem — Tier 4 (Ato 4 • iLvl 45+)",
+    "attr": "Str",
+    "family": "Efficiency",
+    "tags": "",
+    "spirit_cost": 0,
+    "desc": "Supports any Skill with a cost, making it cost less to use. Cannot Support Skills which reserve Spirit."
+  },
+  "Electrocute": {
+    "kind": "support",
+    "tier": 2,
+    "uncut_label": "Uncut Support Gem — Tier 2 (Ato 2 • iLvl 16+)",
+    "attr": "Dex",
+    "family": "Electrocute",
+    "tags": "Lightning",
+    "spirit_cost": 0,
+    "desc": "Supports any Skill that Hits, causing its Lightning damage to Electrocute targets."
+  },
   "Elemental Armament I": {
     "kind": "support",
     "tier": 1,
@@ -777,6 +1136,16 @@ EMBEDDED_GEM_METADATA: Dict[str, Dict[str, Any]] = {
     "spirit_cost": 0,
     "desc": "Supports any Skill that Hits, making those Hits Penetrate target Elemental resistances."
   },
+  "Enduring Impact II": {
+    "kind": "support",
+    "tier": 4,
+    "uncut_label": "Uncut Support Gem — Tier 4 (Ato 4 • iLvl 45+)",
+    "attr": "Str",
+    "family": "Enduring Impact",
+    "tags": "",
+    "spirit_cost": 0,
+    "desc": "Supports any Skill that Hits, giving it a chance to grant an Endurance Charge when causing a Heavy Stun. "
+  },
   "Enraged Warcry I": {
     "kind": "support",
     "tier": 4,
@@ -807,6 +1176,16 @@ EMBEDDED_GEM_METADATA: Dict[str, Dict[str, Any]] = {
     "spirit_cost": 0,
     "desc": "Conjures a rootbound fissure that crawls forward, damaging enemies in its path. While the fissure persists, vines lash out from it and attach to nearby enemies, damaging and Slowing them."
   },
+  "Eonyr's Thunder": {
+    "kind": "lineage",
+    "tier": 0,
+    "uncut_label": "Lineage Support • Mapas Lvl 65+ (Máx. 1/personagem)",
+    "attr": "Dex",
+    "family": "Electrocute",
+    "tags": "Lineage, Spell, Trigger, AoE, Lightning",
+    "spirit_cost": 0,
+    "desc": "Supports any Skill that Hits, causing its Lightning damage to Electrocute targets but preventing it from inflicting Shock. Targets slain while Electrocuted by Supported Skills explode, dealing a percentage of their maximum Life as Lightning damage."
+  },
   "Escalating Poison": {
     "kind": "support",
     "tier": 1,
@@ -816,6 +1195,26 @@ EMBEDDED_GEM_METADATA: Dict[str, Dict[str, Any]] = {
     "tags": "Chaos",
     "spirit_cost": 0,
     "desc": "Supports any Skill that Hits, allowing it to inflict an extra Poison on targets but shortening the duration of those Poisons."
+  },
+  "Esh's Prowess": {
+    "kind": "lineage",
+    "tier": 0,
+    "uncut_label": "Lineage Support • Mapas Lvl 65+ (Máx. 1/personagem)",
+    "attr": "",
+    "family": "Mastery",
+    "tags": "Lineage, Lightning",
+    "spirit_cost": 0,
+    "desc": "Supports Lightning Skills that Hit, granting them an additional level and causing them to only roll the minimum or maximum value for Lightning damage. Does not Support Skills which do not have levels."
+  },
+  "Esh's Radiance": {
+    "kind": "lineage",
+    "tier": 0,
+    "uncut_label": "Lineage Support • Mapas Lvl 65+ (Máx. 1/personagem)",
+    "attr": "Int",
+    "family": "Breachlord",
+    "tags": "Lineage, Lightning, Chaos",
+    "spirit_cost": 0,
+    "desc": "Supports Skills that Hit, granting extra Chaos damage and causing Chaos damage to Contribute to Shock."
   },
   "Essence Drain": {
     "kind": "active",
@@ -846,6 +1245,16 @@ EMBEDDED_GEM_METADATA: Dict[str, Dict[str, Any]] = {
     "tags": "Projectile, AoE, Grenade, Fire, Detonator",
     "spirit_cost": 0,
     "desc": "Fire a bouncing Grenade that unleashes a devastating fiery blast when its fuse expires."
+  },
+  "Exposing Cry": {
+    "kind": "support",
+    "tier": 4,
+    "uncut_label": "Uncut Support Gem — Tier 4 (Ato 4 • iLvl 45+)",
+    "attr": "Str",
+    "family": "Exposing Cry",
+    "tags": "Warcry, Duration",
+    "spirit_cost": 0,
+    "desc": "Supports Warcries, causing them to apply Exposure on Hit."
   },
   "Feeding Frenzy II": {
     "kind": "support",
@@ -1017,6 +1426,16 @@ EMBEDDED_GEM_METADATA: Dict[str, Dict[str, Any]] = {
     "spirit_cost": 0,
     "desc": "Load your Crossbow with a clip of charged bolts which emit Chaining Lightning beams when they Hit enemies. Using this Skill again Reloads the clip."
   },
+  "Garukhan's Resolve": {
+    "kind": "lineage",
+    "tier": 0,
+    "uncut_label": "Lineage Support • Mapas Lvl 65+ (Máx. 1/personagem)",
+    "attr": "Dex",
+    "family": "Combo Finisher",
+    "tags": "Lineage, Attack, Conditional",
+    "spirit_cost": 0,
+    "desc": "Supports Attacks you use yourself that Hit and do not have a Usage Condition. Supported Skills cannot be used until enough Combo has been built up, have a maximum Critical Hit chance, and will Bifurcate Critical Hit Chance."
+  },
   "Gas Arrow": {
     "kind": "active",
     "tier": 7,
@@ -1076,6 +1495,16 @@ EMBEDDED_GEM_METADATA: Dict[str, Dict[str, Any]] = {
     "tags": "Melee, Strike, AoE, Chaos, Meta",
     "spirit_cost": 0,
     "desc": "Dash to an enemy and Strike them, triggering socketed Marks with increased effect and applying socketed Curses with increased duration."
+  },
+  "Harmonic Remnants II": {
+    "kind": "support",
+    "tier": 3,
+    "uncut_label": "Uncut Support Gem — Tier 3 (Ato 3 • iLvl 33+)",
+    "attr": "Int",
+    "family": "Harmonic Remnants",
+    "tags": "Remnant",
+    "spirit_cost": 0,
+    "desc": "Supports Skills which create Remnants, allowing those Remnants to be collected from further away. "
   },
   "Heavy Swing": {
     "kind": "support",
@@ -1160,11 +1589,11 @@ EMBEDDED_GEM_METADATA: Dict[str, Dict[str, Any]] = {
   "Herbalism I": {
     "kind": "support",
     "tier": 2,
-    "uncut_label": "Uncut Support Gem — Tier 2 (Ato 2 • iLvl 16+)",
+    "uncut_label": "Uncut Support Gem — Tier 2 (Ato 2 • iLvl 16+) • +15 Spirit",
     "attr": "Str",
     "family": "Herbalism",
     "tags": "Buff, Persistent",
-    "spirit_cost": 0,
+    "spirit_cost": 15,
     "desc": "Supports Persistent Buff Skills, causing you to gain increased Life recovery from Flasks while the Skill is active."
   },
   "Hexblast": {
@@ -1176,6 +1605,16 @@ EMBEDDED_GEM_METADATA: Dict[str, Dict[str, Any]] = {
     "tags": "AoE, Chaos, Payoff, Repeatable",
     "spirit_cost": 0,
     "desc": "Detonate a Curse on every enemy in an area, causing explosions of Chaos damage but removing the Curse. The explosions are larger and more damaging from Curses for which at least half of the duration has expired."
+  },
+  "Hyrri's Draw": {
+    "kind": "lineage",
+    "tier": 0,
+    "uncut_label": "Lineage Support • Mapas Lvl 65+ (Máx. 1/personagem)",
+    "attr": "Dex",
+    "family": "Additional Projectiles",
+    "tags": "Lineage, Projectile",
+    "spirit_cost": 0,
+    "desc": "Supports Bow Attacks, making them fire extra Projectiles but lowering their Attack speed and Projectile speed."
   },
   "Ice Bite I": {
     "kind": "support",
@@ -1267,6 +1706,36 @@ EMBEDDED_GEM_METADATA: Dict[str, Dict[str, Any]] = {
     "spirit_cost": 0,
     "desc": "Supports Spells that deal non-Ailment damage over time, causing them to have a shorter duration but deal substantially more damage over time with Debuffs inflicted against targets on full Life."
   },
+  "Kalisa's Crescendo": {
+    "kind": "lineage",
+    "tier": 0,
+    "uncut_label": "Lineage Support • Mapas Lvl 65+ (Máx. 1/personagem)",
+    "attr": "Int",
+    "family": "Kalisa's Crescendo",
+    "tags": "Lineage",
+    "spirit_cost": 0,
+    "desc": "Supports Curse Skills. Targets Cursed by Supported Skills are Pacified for the final portion of the Supported Curse's duration."
+  },
+  "Kaom's Madness": {
+    "kind": "lineage",
+    "tier": 0,
+    "uncut_label": "Lineage Support • Mapas Lvl 65+ (Máx. 1/personagem)",
+    "attr": "Str",
+    "family": "Fissures",
+    "tags": "Lineage, Attack, Melee",
+    "spirit_cost": 0,
+    "desc": "Supports Skills which create fissures in the ground, causing them to create many additional fissures at the cost of damage, speed, and area of effect."
+  },
+  "Kurgal's Leash": {
+    "kind": "lineage",
+    "tier": 0,
+    "uncut_label": "Lineage Support • Mapas Lvl 65+ (Máx. 1/personagem)",
+    "attr": "Int",
+    "family": "Kurgal's Leash",
+    "tags": "Lineage, Minion, Chaos",
+    "spirit_cost": 0,
+    "desc": "Supports Commandable Minions, causing you and the Supported Minion to gain Unholy Might when you Command them."
+  },
   "Lifetap": {
     "kind": "support",
     "tier": 2,
@@ -1337,6 +1806,16 @@ EMBEDDED_GEM_METADATA: Dict[str, Dict[str, Any]] = {
     "spirit_cost": 0,
     "desc": "Supports Attacks that Hit, causing them to deal more damage from farther away."
   },
+  "Loyalty": {
+    "kind": "support",
+    "tier": 2,
+    "uncut_label": "Uncut Support Gem — Tier 2 (Ato 2 • iLvl 16+)",
+    "attr": "Int",
+    "family": "Loyalty",
+    "tags": "Minion",
+    "spirit_cost": 0,
+    "desc": "Supports Skills that create damageable Companions. Minions created by Supported Skills take a portion of Hit damage you would otherwise have taken, but have lowered maximum Life."
+  },
   "Lunar Assault": {
     "kind": "active",
     "tier": 1,
@@ -1356,6 +1835,26 @@ EMBEDDED_GEM_METADATA: Dict[str, Dict[str, Any]] = {
     "tags": "Attack, Shapeshift, Buff, Werewolf, Trigger, AoE, Cold, Duration",
     "spirit_cost": 0,
     "desc": "Shapeshift into a Werewolf and offer your Rage to the moon to receive a blessing, gaining bonus Cold damage for yourself and any Wolf Minions you have from Wolf Pack or Predator's Mark. Spends all Rage to extend the Buff's duration. While the Buff is active, your Werewolf Melee Attacks call down Moonbeams on Hit."
+  },
+  "Lunar Bombardment": {
+    "kind": "support",
+    "tier": 2,
+    "uncut_label": "Uncut Support Gem — Tier 2 (Ato 2 • iLvl 16+)",
+    "attr": "Int",
+    "family": "Lunar Bombardment",
+    "tags": "Attack, Trigger, AoE, Cold",
+    "spirit_cost": 0,
+    "desc": "Supports Skills which generate Charges. Generating a Frenzy Charge with Supported Skills provides a Buff that causes your next Attacks to Trigger Moonbeams."
+  },
+  "Magnetic Remnants": {
+    "kind": "support",
+    "tier": 0,
+    "uncut_label": "Uncut Support Gem — Tier 1 (Ato 1 • Lvl 1+)",
+    "attr": "Int",
+    "family": "Magnetism",
+    "tags": "",
+    "spirit_cost": 0,
+    "desc": "Supports Skills which create Remnants, allowing those Remnants to be collected from further away."
   },
   "Magnified Area I": {
     "kind": "support",
@@ -1406,6 +1905,16 @@ EMBEDDED_GEM_METADATA: Dict[str, Dict[str, Any]] = {
     "tags": "Minion",
     "spirit_cost": 0,
     "desc": "Supports Skills which create damageable Minions, making those Minions both take and deal less damage."
+  },
+  "Medved's Felling": {
+    "kind": "lineage",
+    "tier": 0,
+    "uncut_label": "Lineage Support • Mapas Lvl 65+ (Máx. 1/personagem)",
+    "attr": "",
+    "family": "Rage",
+    "tags": "Lineage, Attack, Melee",
+    "spirit_cost": 0,
+    "desc": "Supports Melee Attacks you use yourself, causing them to attack faster the more Rage you have and grant Rage on Hit, but also making you lose Life based on your Rage when using them. "
   },
   "Minion Mastery": {
     "kind": "support",
@@ -1470,11 +1979,11 @@ EMBEDDED_GEM_METADATA: Dict[str, Dict[str, Any]] = {
   "Mysticism I": {
     "kind": "support",
     "tier": 2,
-    "uncut_label": "Uncut Support Gem — Tier 2 (Ato 2 • iLvl 16+)",
+    "uncut_label": "Uncut Support Gem — Tier 2 (Ato 2 • iLvl 16+) • +15 Spirit",
     "attr": "Int",
     "family": "Mysticism",
     "tags": "Buff, Persistent",
-    "spirit_cost": 0,
+    "spirit_cost": 15,
     "desc": "Supports Persistent Buff Skills, causing you to deal more Spell damage while on full Energy Shield while the Supported Skill is active."
   },
   "Oil Barrage": {
@@ -1486,6 +1995,16 @@ EMBEDDED_GEM_METADATA: Dict[str, Dict[str, Any]] = {
     "tags": "Shapeshift, Wyvern, Projectile, AoE, Sustained, Duration, Channelling",
     "spirit_cost": 0,
     "desc": "Shapeshift into a Wyvern and spit Oil at enemies, creating Oil Ground where the Projectiles land. Consumes Power Charges if possible to instead Channel a sustained barrage of electrified Oil that does not create Oil Ground. Projectiles are fired in sequence, allowing multiple Projectiles to Hit the same target."
+  },
+  "Olroth's Conviction": {
+    "kind": "lineage",
+    "tier": 0,
+    "uncut_label": "Lineage Support • Mapas Lvl 65+ (Máx. 1/personagem)",
+    "attr": "",
+    "family": "Olroth's Conviction",
+    "tags": "Lineage",
+    "spirit_cost": 0,
+    "desc": "Supports Skills that can Empower a specific number of other Skills, causing them to apply to more Skill uses."
   },
   "Overabundance I": {
     "kind": "support",
@@ -1517,6 +2036,16 @@ EMBEDDED_GEM_METADATA: Dict[str, Dict[str, Any]] = {
     "spirit_cost": 0,
     "desc": "Skewer a Skeleton on a bone spike to send nearby Minions into a frenzy as long as the spike remains, making their skills faster and harder hitting. \\nThe bone spike is itself a Minion. If it dies, the effect ends immediately."
   },
+  "Paquate's Pact": {
+    "kind": "lineage",
+    "tier": 0,
+    "uncut_label": "Lineage Support • Mapas Lvl 65+ (Máx. 1/personagem)",
+    "attr": "Str",
+    "family": "Corrupting Cry",
+    "tags": "Lineage, Warcry, Trigger, Duration",
+    "spirit_cost": 0,
+    "desc": "Supports Warcries, Triggering Twisted Pact to inflict Corrupted Blood on targets in their area of effect, at the cost of your Life."
+  },
   "Payload": {
     "kind": "support",
     "tier": 4,
@@ -1526,6 +2055,16 @@ EMBEDDED_GEM_METADATA: Dict[str, Dict[str, Any]] = {
     "tags": "Grenade",
     "spirit_cost": 0,
     "desc": "Supports Skills which fire Grenades, giving fired Grenades a chance to activate again, but lengthening their Cooldowns."
+  },
+  "Physical Mastery": {
+    "kind": "support",
+    "tier": 5,
+    "uncut_label": "Uncut Support Gem — Tier 5 (Endgame • iLvl 55+)",
+    "attr": "Int",
+    "family": "Mastery",
+    "tags": "Physical",
+    "spirit_cost": 0,
+    "desc": "Supports Physical Skills, granting them an additional level. Cannot Support Skills which do not have levels."
   },
   "Pierce I": {
     "kind": "support",
@@ -1590,11 +2129,11 @@ EMBEDDED_GEM_METADATA: Dict[str, Dict[str, Any]] = {
   "Precision I": {
     "kind": "support",
     "tier": 1,
-    "uncut_label": "Uncut Support Gem — Tier 1 (Ato 1 • Lvl 1+)",
+    "uncut_label": "Uncut Support Gem — Tier 1 (Ato 1 • Lvl 1+) • +10 Spirit",
     "attr": "Dex",
     "family": "Precision",
     "tags": "Buff, Persistent",
-    "spirit_cost": 0,
+    "spirit_cost": 10,
     "desc": "Supports Persistent Buff Skills, causing you to gain increased Accuracy while the Skill is active."
   },
   "Projectile Acceleration": {
@@ -1647,6 +2186,26 @@ EMBEDDED_GEM_METADATA: Dict[str, Dict[str, Any]] = {
     "spirit_cost": 0,
     "desc": "Supports Melee Attacks that Hit, causing them to grant Rage on Hit."
   },
+  "Rage III": {
+    "kind": "support",
+    "tier": 5,
+    "uncut_label": "Uncut Support Gem — Tier 5 (Endgame • iLvl 55+)",
+    "attr": "Str",
+    "family": "Rage",
+    "tags": "Attack, Melee",
+    "spirit_cost": 0,
+    "desc": "Supports Melee Attacks, causing them to grant Rage on Hit. Supported Skills have signficantly higher Attack speed while the user is not at maximum Rage."
+  },
+  "Rakiata's Flow": {
+    "kind": "lineage",
+    "tier": 0,
+    "uncut_label": "Lineage Support • Mapas Lvl 65+ (Máx. 1/personagem)",
+    "attr": "Dex",
+    "family": "Rakiata's Flow",
+    "tags": "Lineage",
+    "spirit_cost": 0,
+    "desc": "Supports Skills that Hit, causing those Hits to treat target Elemental Resistances as inverted."
+  },
   "Rampage": {
     "kind": "active",
     "tier": 11,
@@ -1697,6 +2256,16 @@ EMBEDDED_GEM_METADATA: Dict[str, Dict[str, Any]] = {
     "spirit_cost": 0,
     "desc": "Supports Spells, causing them to cast faster."
   },
+  "Ratha's Assault": {
+    "kind": "lineage",
+    "tier": 0,
+    "uncut_label": "Lineage Support • Mapas Lvl 65+ (Máx. 1/personagem)",
+    "attr": "Dex",
+    "family": "Double Barrel",
+    "tags": "Lineage, Ammunition, Projectile",
+    "spirit_cost": 0,
+    "desc": "Supports Crossbow Ammunition Skills, causing them to load multiple extra bolts and Attack faster. Supported Skills cannot Reload normally, instead loading bolts when you Dodge Roll."
+  },
   "Ravenous Swarm": {
     "kind": "spirit",
     "tier": 4,
@@ -1717,6 +2286,16 @@ EMBEDDED_GEM_METADATA: Dict[str, Dict[str, Any]] = {
     "spirit_cost": 0,
     "desc": "Shapeshift into a Wyvern and perform a wide slash with your wingtip claws. Consumes a Power Charge if possible to grant you a Buff that gives you extra Lightning damage. While you have the Buff, Rend covers a much larger area but is slower."
   },
+  "Rigwald's Ferocity": {
+    "kind": "lineage",
+    "tier": 0,
+    "uncut_label": "Lineage Support • Mapas Lvl 65+ (Máx. 1/personagem)",
+    "attr": "Dex",
+    "family": "Rapid Attacks",
+    "tags": "Lineage, Attack",
+    "spirit_cost": 0,
+    "desc": "Supports Attacks, granting them Attack speed at the cost of damage or damage at the cost of Attack speed depending on the Weapon Set they are used in. Cannot Support Skills used by Minions."
+  },
   "Rolling Slam": {
     "kind": "active",
     "tier": 1,
@@ -1726,6 +2305,16 @@ EMBEDDED_GEM_METADATA: Dict[str, Dict[str, Any]] = {
     "tags": "Melee, Slam, AoE",
     "spirit_cost": 0,
     "desc": "Slam the ground to Stun enemies and knock them away, then continue forward and perform a devastating second Slam."
+  },
+  "Romira's Requital": {
+    "kind": "lineage",
+    "tier": 0,
+    "uncut_label": "Lineage Support • Mapas Lvl 65+ (Máx. 1/personagem)",
+    "attr": "Int",
+    "family": "Loyalty",
+    "tags": "Lineage, Minion",
+    "spirit_cost": 0,
+    "desc": "Supports Skills that create damageable Companions. Minions created by Supported Skills take a portion of Hit damage you would otherwise have taken, but have lowered maximum Life. A percentage of the redirected damage is Recouped by you as Life."
   },
   "Ruthless": {
     "kind": "support",
@@ -1806,6 +2395,26 @@ EMBEDDED_GEM_METADATA: Dict[str, Dict[str, Any]] = {
     "tags": "Shapeshift, Werewolf, Trigger, Melee, Strike, Projectile, AoE, Cold, Payoff, Fragment",
     "spirit_cost": 0,
     "desc": "Shapeshift into a Werewolf and lash out with a flurry of claw swipes. The first Attack can dash to faraway enemies and the final Attack Strikes twice. Attacking a Frozen enemy will Trigger Ice Fragments."
+  },
+  "Silas' Hunger": {
+    "kind": "lineage",
+    "tier": 0,
+    "uncut_label": "Lineage Support • Mapas Lvl 65+ (Máx. 1/personagem)",
+    "attr": "Dex",
+    "family": "Boosted Strike",
+    "tags": "Lineage, Attack, Melee, Strike",
+    "spirit_cost": 0,
+    "desc": "Supports Strikes you use yourself, providing them a powerful Vampiric Boost at the cost of inflicting Corrupted Blood on you.\\nCannot Support Skills used by Minions."
+  },
+  "Sione's Temper": {
+    "kind": "lineage",
+    "tier": 0,
+    "uncut_label": "Lineage Support • Mapas Lvl 65+ (Máx. 1/personagem)",
+    "attr": "Int",
+    "family": "Additional Projectiles",
+    "tags": "Lineage, Spell, Projectile",
+    "spirit_cost": 0,
+    "desc": "Supports Projectile Spells. Supported Spells have an increasingly higher chance to fire many additional Projectiles in a circle, resetting when they do."
   },
   "Skeletal Arsonist": {
     "kind": "spirit",
@@ -1937,6 +2546,16 @@ EMBEDDED_GEM_METADATA: Dict[str, Dict[str, Any]] = {
     "spirit_cost": 0,
     "desc": "Supports any Skill that Hits, causing it to build up Stun more quickly."
   },
+  "Styrn's Ferocity": {
+    "kind": "lineage",
+    "tier": 0,
+    "uncut_label": "Lineage Support • Mapas Lvl 65+ (Máx. 1/personagem)",
+    "attr": "",
+    "family": "Armour Break",
+    "tags": "Lineage, Physical",
+    "spirit_cost": 0,
+    "desc": "Supports Shield Skills that Hit, causing those Hits to Crush their targets, and Physical Hits against those targets while Crushed to Break their Armour."
+  },
   "Sunder": {
     "kind": "active",
     "tier": 9,
@@ -1977,15 +2596,45 @@ EMBEDDED_GEM_METADATA: Dict[str, Dict[str, Any]] = {
     "spirit_cost": 0,
     "desc": "Supports any Skill that deals damage, causing it to deal more damage over time but have a shorter duration."
   },
+  "Tacati's Ire": {
+    "kind": "lineage",
+    "tier": 0,
+    "uncut_label": "Lineage Support • Mapas Lvl 65+ (Máx. 1/personagem)",
+    "attr": "Dex",
+    "family": "Tacati's Ire",
+    "tags": "Lineage, Chaos",
+    "spirit_cost": 0,
+    "desc": "Supports Skills which Hit. Poison inflicted with Supported Skills deals damage faster the higher your Rage."
+  },
   "Tame Beast": {
     "kind": "spirit",
     "tier": 7,
-    "uncut_label": "Uncut Spirit Gem — Lv 7 (Lvl 22+) • Spirit",
+    "uncut_label": "Uncut Spirit Gem — Lv 7 (Lvl 22+)",
     "attr": "Dex",
     "family": "",
     "tags": "Companion, Persistent, Duration",
     "spirit_cost": 0,
     "desc": "Conjure Azmeri wisps to engulf a Rare Beast for a duration, Hindering them. If you defeat the Beast while it is engulfed in wisps, it will be captured by this gem, transforming the gem to instead allow you to summon the Beast as a Reviving Companion."
+  },
+  "Tawhoa's Tending": {
+    "kind": "lineage",
+    "tier": 0,
+    "uncut_label": "Lineage Support • Mapas Lvl 65+ (Máx. 1/personagem)",
+    "attr": "Str",
+    "family": "Hardy Totems",
+    "tags": "Lineage, Totem, Trigger, AoE, Physical",
+    "spirit_cost": 0,
+    "desc": "Supports Skills which create Totems, causing those Totems to have more Life. Totems created by Supported Skills explode on death, dealing Physical damage based on their Life."
+  },
+  "Tecrod's Revenge": {
+    "kind": "lineage",
+    "tier": 0,
+    "uncut_label": "Lineage Support • Mapas Lvl 65+ (Máx. 1/personagem)",
+    "attr": "Int",
+    "family": "Last Gasp",
+    "tags": "Lineage, Minion, Persistent, Duration",
+    "spirit_cost": 0,
+    "desc": "Supports Skills that create Reviving Minions, causing those Minions to fight on when they are fatally wounded, gaining Soul Eater and a burst of speed then dying after a short delay."
   },
   "Tempest Bell": {
     "kind": "active",
@@ -2067,6 +2716,46 @@ EMBEDDED_GEM_METADATA: Dict[str, Dict[str, Any]] = {
     "spirit_cost": 0,
     "desc": "Fire a rain of Toxic Pustules into the air. The Pustules deal damage on impact, then Detonate after a delay. They can also be Poisoned, causing them to Detonate faster and more violently."
   },
+  "Tul's Stillness": {
+    "kind": "lineage",
+    "tier": 0,
+    "uncut_label": "Lineage Support • Mapas Lvl 65+ (Máx. 1/personagem)",
+    "attr": "Dex",
+    "family": "Breachlord",
+    "tags": "Lineage, Cold, Chaos",
+    "spirit_cost": 0,
+    "desc": "Supports Skills that Hit, granting extra Chaos damage and causing Chaos damage to Contribute to Freeze Buildup."
+  },
+  "Uhtred's Augury": {
+    "kind": "lineage",
+    "tier": 0,
+    "uncut_label": "Lineage Support • Mapas Lvl 65+ (Máx. 1/personagem)",
+    "attr": "Str",
+    "family": "Uhtred of Kalguur",
+    "tags": "Lineage",
+    "spirit_cost": 0,
+    "desc": "Supports Skills which have levels, granting them many additional levels as long as exactly two other Support Gems are Supporting the Skill."
+  },
+  "Uhtred's Exodus": {
+    "kind": "lineage",
+    "tier": 0,
+    "uncut_label": "Lineage Support • Mapas Lvl 65+ (Máx. 1/personagem)",
+    "attr": "Str",
+    "family": "Uhtred of Kalguur",
+    "tags": "Lineage",
+    "spirit_cost": 0,
+    "desc": "Supports Skills which have levels, granting them many additional levels as long as no other Support Gems are Supporting the Skill."
+  },
+  "Uhtred's Omen": {
+    "kind": "lineage",
+    "tier": 0,
+    "uncut_label": "Lineage Support • Mapas Lvl 65+ (Máx. 1/personagem)",
+    "attr": "Str",
+    "family": "Uhtred of Kalguur",
+    "tags": "Lineage",
+    "spirit_cost": 0,
+    "desc": "Supports Skills which have levels, granting them many additional levels as long as exactly one other Support Gem is Supporting the Skill."
+  },
   "Unearth": {
     "kind": "active",
     "tier": 1,
@@ -2087,14 +2776,64 @@ EMBEDDED_GEM_METADATA: Dict[str, Dict[str, Any]] = {
     "spirit_cost": 0,
     "desc": "Supports Repeatable Spells you cast yourself, Sealing them over time. The Seals are broken when cast, each causing the Spell to Repeat. Cannot Support Skills with a Cooldown or which already gain Seals."
   },
+  "Uruk's Smelting": {
+    "kind": "lineage",
+    "tier": 0,
+    "uncut_label": "Lineage Support • Mapas Lvl 65+ (Máx. 1/personagem)",
+    "attr": "Str",
+    "family": "Armour Demolisher",
+    "tags": "Lineage, Physical",
+    "spirit_cost": 0,
+    "desc": "Supports any Skill, causing Armour Break it inflicts to be stronger. Fully Breaking Armour with Supported Skills permanently increases the Physical damage taken by the target, up to a cap."
+  },
+  "Uul-Netol's Embrace": {
+    "kind": "lineage",
+    "tier": 0,
+    "uncut_label": "Lineage Support • Mapas Lvl 65+ (Máx. 1/personagem)",
+    "attr": "Str",
+    "family": "Breachlord",
+    "tags": "Lineage, Physical, Chaos",
+    "spirit_cost": 0,
+    "desc": "Supports Skills that Hit, granting extra Chaos damage and causing Chaos damage to Break Armour."
+  },
+  "Varashta's Blessing": {
+    "kind": "lineage",
+    "tier": 0,
+    "uncut_label": "Lineage Support • Mapas Lvl 65+ (Máx. 1/personagem)",
+    "attr": "Int",
+    "family": "Varashta's Blessing",
+    "tags": "Lineage",
+    "spirit_cost": 0,
+    "desc": "Supports any Skill that can deal damage, causing it to deal more damage for each different Command Skill you have used in the past few seconds. Cannot Support Skills used by Minions."
+  },
+  "Vilenta's Propulsion": {
+    "kind": "lineage",
+    "tier": 0,
+    "uncut_label": "Lineage Support • Mapas Lvl 65+ (Máx. 1/personagem)",
+    "attr": "Int",
+    "family": "Projectile Speed",
+    "tags": "Lineage, Spell, Projectile",
+    "spirit_cost": 0,
+    "desc": "Supports Spells that fire Projectiles, causing increases and reductions to cast speed to also apply to Projectile speed."
+  },
+  "Viridi's Lead": {
+    "kind": "lineage",
+    "tier": 0,
+    "uncut_label": "Lineage Support • Mapas Lvl 65+ (Máx. 1/personagem)",
+    "attr": "Dex",
+    "family": "Viridi's Lead",
+    "tags": "Lineage",
+    "spirit_cost": 0,
+    "desc": "Supports Companion Skills, causing the Companion to gain Critical Hit Chance and Critical damage Bonus when you Critically Hit with an attack."
+  },
   "Vitality I": {
     "kind": "support",
     "tier": 1,
-    "uncut_label": "Uncut Support Gem — Tier 1 (Ato 1 • Lvl 1+)",
+    "uncut_label": "Uncut Support Gem — Tier 1 (Ato 1 • Lvl 1+) • +20 Spirit",
     "attr": "Str",
     "family": "Vitality",
     "tags": "Buff, Persistent",
-    "spirit_cost": 0,
+    "spirit_cost": 20,
     "desc": "Supports Persistent Buff Skills, causing you to gain Life Regeneration while the Skill is active."
   },
   "Volcanic Fissure": {
@@ -2126,6 +2865,16 @@ EMBEDDED_GEM_METADATA: Dict[str, Dict[str, Any]] = {
     "tags": "Attack, Projectile, Lightning",
     "spirit_cost": 0,
     "desc": "Supports Projectile Attack Skills you use yourself that Hit. Supported Skills gain Voltaic Charge as you move, up to a maximum. When used, Supported Skills expend that Charge to gain extra Lightning damage."
+  },
+  "Vorana's Siege": {
+    "kind": "lineage",
+    "tier": 0,
+    "uncut_label": "Lineage Support • Mapas Lvl 65+ (Máx. 1/personagem)",
+    "attr": "",
+    "family": "Increased Area of Effect, Concentrated Area",
+    "tags": "Lineage, AoE",
+    "spirit_cost": 0,
+    "desc": "Supports Skills which Hit targets and have an area of effect, increasing the affected area and causing it to Hit Isolated targets harder."
   },
   "Walking Calamity": {
     "kind": "active",
@@ -2186,6 +2935,26 @@ EMBEDDED_GEM_METADATA: Dict[str, Dict[str, Any]] = {
     "tags": "Chaos, Duration",
     "spirit_cost": 0,
     "desc": "Supports any Skill that Hits, giving it a chance to Wither targets on Hit."
+  },
+  "Xoph's Pyre": {
+    "kind": "lineage",
+    "tier": 0,
+    "uncut_label": "Lineage Support • Mapas Lvl 65+ (Máx. 1/personagem)",
+    "attr": "Str",
+    "family": "Breachlord",
+    "tags": "Lineage, Fire, Chaos",
+    "spirit_cost": 0,
+    "desc": "Supports Skills thatHit, granting extra Chaos damage and causing Chaos damage to Contribute to Ignite."
+  },
+  "Zarokh's Refrain": {
+    "kind": "lineage",
+    "tier": 0,
+    "uncut_label": "Lineage Support • Mapas Lvl 65+ (Máx. 1/personagem)",
+    "attr": "Int",
+    "family": "Spell Echo",
+    "tags": "Lineage, Spell, AoE",
+    "spirit_cost": 0,
+    "desc": "Supports Cascadable Spells you cast yourself. Supported Spells Echo thrice, but gain a Cooldown. Cannot Support Skills which already have a Cooldown."
   },
   "Zenith II": {
     "kind": "support",

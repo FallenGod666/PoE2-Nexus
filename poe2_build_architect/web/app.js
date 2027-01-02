@@ -1442,6 +1442,86 @@
           '<ul>' + cons.map((c) => '<li>' + escapeHtml(c) + '</li>').join('') + '</ul>' +
         '</div>';
     }
+
+    renderLineageAcquisitionSection(b, gemMetaMap);
+  }
+
+  function lineageRarityClass(tier) {
+    const t = String(tier || '').toLowerCase();
+    if (t.indexOf('pinnacle') !== -1 || t.indexOf('chase') !== -1) return 'lineage-rarity-pinnacle';
+    if (t.indexOf('acess') !== -1 || t.indexOf('barat') !== -1) return 'lineage-rarity-accessible';
+    return 'lineage-rarity-rare';
+  }
+
+  function renderLineageAcquisitionSection(b, gemMetaMap) {
+    const sectionEl = $('lineage-acquisition-section');
+    const listEl = $('lineage-acquisition-list');
+    const countEl = $('lineage-acq-count');
+    if (!sectionEl || !listEl) return;
+
+    const entries = (b && b.minmax_blueprint && Array.isArray(b.minmax_blueprint.lineage_acquisition))
+      ? b.minmax_blueprint.lineage_acquisition
+      : [];
+
+    if (!entries.length) {
+      sectionEl.classList.add('hidden');
+      listEl.innerHTML = '';
+      if (countEl) countEl.textContent = '0';
+      return;
+    }
+
+    sectionEl.classList.remove('hidden');
+    if (countEl) countEl.textContent = String(entries.length);
+
+    listEl.innerHTML = entries.map((entry) => {
+      const name = String(entry.name || 'Lineage Support');
+      const rarity = String(entry.rarity_tier || 'Rara');
+      const inLinks = Boolean(entry.in_build_links);
+      const usageText = String(entry.usage_badge_pt || (inLinks ? 'Equipada nos links' : 'Upgrade Min-Max'));
+      const alts = Array.isArray(entry.budget_alternatives) ? entry.budget_alternatives : [];
+
+      const altPillsHtml = alts.length
+        ? alts.map((aname) => {
+            const am = (gemMetaMap && gemMetaMap[aname]) ? gemMetaMap[aname] : {};
+            const tBadge = am.tier ? (' <span class="gem-alt-tier">T' + escapeHtml(am.tier) + '</span>') : '';
+            return '<span class="gem-alt-pill gem-pill-hoverable" data-gem-name="' + escapeHtml(aname) + '">' + escapeHtml(aname) + tBadge + '</span>';
+          }).join('<span class="gem-alt-or">ou</span>')
+        : '<span class="muted-xs">Suporte Tier 3–5 equivalente compatível com a skill</span>';
+
+      return (
+        '<article class="lineage-acq-card' + (inLinks ? ' is-equipped' : ' is-upgrade') + '">' +
+          '<div class="lineage-acq-card-top">' +
+            '<span class="gem-support-pill gem-lineage-pill gem-pill-hoverable" data-gem-name="' + escapeHtml(name) + '">' +
+              '👑 ' + escapeHtml(name) + ' <span class="gem-lineage-tag">Lineage</span>' +
+            '</span>' +
+            '<div class="lineage-acq-badges">' +
+              '<span class="lineage-rarity-badge ' + lineageRarityClass(rarity) + '">' + escapeHtml(rarity) + '</span>' +
+              '<span class="lineage-usage-badge ' + (inLinks ? 'lineage-usage-equipped' : 'lineage-usage-upgrade') + '">' +
+                (inLinks ? '✓ ' : '⚡ ') + escapeHtml(usageText) +
+              '</span>' +
+            '</div>' +
+          '</div>' +
+          '<div class="lineage-acq-details">' +
+            (entry.drop_source_pt
+              ? '<div class="lineage-info-row"><span class="lineage-info-lbl">📍 Onde Dropa:</span><span class="lineage-info-val">' + escapeHtml(entry.drop_source_pt) + '</span></div>'
+              : '') +
+            (entry.farm_tip_pt
+              ? '<div class="lineage-info-row"><span class="lineage-info-lbl">🧭 Como Farmar / Conseguir:</span><span class="lineage-info-val">' + escapeHtml(entry.farm_tip_pt) + '</span></div>'
+              : '') +
+            (entry.power_note_pt
+              ? '<div class="lineage-info-row lineage-info-power"><span class="lineage-info-lbl">⚡ Por que é OP:</span><span class="lineage-info-val">' + escapeHtml(entry.power_note_pt) + '</span></div>'
+              : '') +
+          '</div>' +
+          '<div class="lineage-acq-budget">' +
+            '<div class="gem-lineage-alt-hdr">' +
+              '<span class="gem-alt-label">♻️ Alternativa Barata:</span>' +
+              '<span class="gem-alt-pills">' + altPillsHtml + '</span>' +
+            '</div>' +
+            (entry.budget_reason_pt ? '<p class="gem-alt-reason">' + escapeHtml(entry.budget_reason_pt) + '</p>' : '') +
+          '</div>' +
+        '</article>'
+      );
+    }).join('');
   }
 
   /* ========================================================================
@@ -1778,10 +1858,132 @@
             );
           }).join('');
 
+    const minmaxHtml = (b.minmax_blueprint && (filter === 'all' || filter === 'endgame'))
+      ? (renderMinMaxApexSectionHtml(b.minmax_blueprint) + renderCraftingGuidesSectionHtml(b.minmax_blueprint))
+      : '';
+
     const combined = (filter === 'leveling')
       ? levelingRegexHtml
-      : (twinkHtml + levelingRegexHtml + gearHtml);
+      : (twinkHtml + levelingRegexHtml + gearHtml + minmaxHtml);
     container.innerHTML = combined || '<div class="empty-state">Nenhum item nesta fase. Selecione "Todos" acima.</div>';
+  }
+
+  function renderMinMaxApexSectionHtml(bp) {
+    if (!bp || typeof bp !== 'object') return '';
+
+    const statTargets = Array.isArray(bp.stat_targets) ? bp.stat_targets : [];
+    const chaseUniques = Array.isArray(bp.chase_uniques) ? bp.chase_uniques : [];
+
+    const statsHtml = statTargets.length
+      ? '<div class="minmax-subblock">' +
+          '<div class="minmax-subblock-hdr"><h4>🎯 Metas de Stats no Ápice</h4></div>' +
+          '<div class="minmax-stats-grid">' +
+            statTargets.map((st) =>
+              '<div class="minmax-stat-chip">' +
+                '<span class="minmax-stat-lbl">' + escapeHtml(st.label || 'Stat') + '</span>' +
+                '<strong class="minmax-stat-val mono">' + escapeHtml(st.target || '--') + '</strong>' +
+              '</div>'
+            ).join('') +
+          '</div>' +
+        '</div>'
+      : '';
+
+    const anointHtml = bp.anoint_pt
+      ? '<div class="minmax-anoint-banner">' +
+          '<span class="minmax-anoint-ico" aria-hidden="true">🔮</span>' +
+          '<div class="minmax-anoint-body">' +
+            '<strong>Anoint de Amuleto (Delirium Distilled Emotions):</strong> ' +
+            '<span>' + escapeHtml(bp.anoint_pt) + '</span>' +
+          '</div>' +
+        '</div>'
+      : '';
+
+    const chaseHtml = chaseUniques.length
+      ? '<div class="minmax-subblock">' +
+          '<div class="minmax-subblock-hdr">' +
+            '<h4>💎 Únicos Chase do Ápice</h4>' +
+            '<span class="count-pill count-pill-xs">' + chaseUniques.length + '</span>' +
+          '</div>' +
+          '<div class="minmax-chase-grid">' +
+            chaseUniques.map((u) =>
+              '<article class="minmax-chase-card">' +
+                '<div class="gear-card-top">' +
+                  '<span class="slot-pill">' + escapeHtml(u.slot || 'Unique') + '</span>' +
+                  '<span class="chase-unique-badge">💎 ÚNICO CHASE</span>' +
+                '</div>' +
+                '<h5 class="minmax-chase-name">' + escapeHtml(u.name || 'Unique') + '</h5>' +
+                (u.why_pt ? '<p class="minmax-chase-why">' + escapeHtml(u.why_pt) + '</p>' : '') +
+              '</article>'
+            ).join('') +
+          '</div>' +
+        '</div>'
+      : '';
+
+    return (
+      '<section class="gear-phase-section minmax-apex-showcase">' +
+        '<div class="minmax-apex-hdr">' +
+          '<div class="minmax-apex-title-col">' +
+            '<span class="minmax-kicker">🏆 MIN-MAX — ÁPICE DE PODER (ENDGAME T15/T16 &amp; UBER BOSSES)</span>' +
+            '<h3 class="minmax-apex-headline">' + escapeHtml(bp.apex_headline_pt || 'Ápice Min-Max Endgame') + '</h3>' +
+          '</div>' +
+          '<span class="badge-pill badge-gold">PoE 2 1.0 • Verificado PoB2</span>' +
+        '</div>' +
+        (bp.apex_synergy_pt
+          ? '<div class="minmax-synergy-box"><p>' + escapeHtml(bp.apex_synergy_pt) + '</p></div>'
+          : '') +
+        statsHtml +
+        anointHtml +
+        chaseHtml +
+      '</section>'
+    );
+  }
+
+  function renderCraftingGuidesSectionHtml(bp) {
+    if (!bp || !Array.isArray(bp.crafting_guides) || !bp.crafting_guides.length) return '';
+
+    const guides = bp.crafting_guides;
+    const cardsHtml = guides.map((cg) => {
+      const steps = Array.isArray(cg.steps_pt) ? cg.steps_pt : [];
+      const stepsHtml = steps.map((rawStep, idx) => {
+        const cleanText = String(rawStep || '').replace(/^\s*\d+[.)]\s*/, '');
+        return (
+          '<li>' +
+            '<span class="craft-step-num mono">' + (idx + 1) + '</span>' +
+            '<span class="craft-step-text">' + escapeHtml(cleanText) + '</span>' +
+          '</li>'
+        );
+      }).join('');
+
+      return (
+        '<article class="crafting-card">' +
+          '<div class="crafting-card-hdr">' +
+            '<div class="crafting-card-top">' +
+              '<span class="craft-slot-badge">' + escapeHtml(cg.slot || 'Item') + '</span>' +
+              (cg.base_ilvl ? '<span class="craft-ilvl-chip mono">' + escapeHtml(cg.base_ilvl) + '</span>' : '') +
+            '</div>' +
+            '<h4 class="craft-item-goal">🎯 ' + escapeHtml(cg.item_goal || 'Craft Endgame') + '</h4>' +
+          '</div>' +
+          (stepsHtml ? '<ol class="craft-steps-list">' + stepsHtml + '</ol>' : '') +
+          (cg.finish_pt
+            ? '<div class="craft-finish-bar">' +
+                '<span class="craft-finish-lbl">✨ Finalização (Catalysts / Runes / Soul Cores / Vaal):</span> ' +
+                '<span class="craft-finish-val">' + escapeHtml(cg.finish_pt) + '</span>' +
+              '</div>'
+            : '') +
+        '</article>'
+      );
+    }).join('');
+
+    return (
+      '<section class="gear-phase-section crafting-guides-showcase">' +
+        '<div class="gear-phase-hdr crafting-phase-hdr">' +
+          '<h3>⚒️ Guia de Crafting Passo-a-Passo (PoE 2 1.0)</h3>' +
+          '<span class="count-pill count-pill-xs">' + guides.length + '</span>' +
+          '<span class="muted-xs">Essences • Fracturing Orb • Ritual Omens • Abyssal Bones • Catalysts &amp; Soul Cores</span>' +
+        '</div>' +
+        '<div class="crafting-cards-grid">' + cardsHtml + '</div>' +
+      '</section>'
+    );
   }
 
   function renderGearCardHtml(it) {
@@ -2645,7 +2847,19 @@
     function showGemTooltip(gemName, clientX, clientY) {
       const b = state.activeBuild;
       const map = (b && b.gem_metadata && typeof b.gem_metadata === 'object') ? b.gem_metadata : {};
-      const m = map[gemName];
+      let m = map[gemName];
+      if (!m && b && b.minmax_blueprint && Array.isArray(b.minmax_blueprint.lineage_acquisition)) {
+        const foundLin = b.minmax_blueprint.lineage_acquisition.find((e) => e && e.name === gemName);
+        if (foundLin) {
+          m = {
+            kind: 'lineage',
+            uncut_label: '👑 Lineage Support • Endgame (Lvl 65+)',
+            family: foundLin.rarity_tier || 'Lineage',
+            desc: foundLin.gem_desc || foundLin.power_note_pt || '',
+            budget_alternatives: Array.isArray(foundLin.budget_alternatives) ? foundLin.budget_alternatives : [],
+          };
+        }
+      }
       if (!m) {
         tipEl.classList.add('hidden');
         currentGem = '';
